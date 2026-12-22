@@ -31,22 +31,26 @@ class IndexSnapshot(
             ?.takeIf(::isSnapshot)
             ?: return emptyList()
         var localPath: String? = null
-        telegramClient.downloadDocument(document.remoteFileId).collect { event ->
-            if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
-        }
-        val file = localPath?.let(::File)?.takeIf { it.exists() } ?: return emptyList()
-        val snapshot = runCatching {
-            GZIPInputStream(file.inputStream()).use { input ->
-                json.decodeFromString(
-                    IndexSnapshotFile.serializer(),
-                    input.readBytes().toString(Charsets.UTF_8)
-                )
+        return try {
+            telegramClient.downloadDocument(document.remoteFileId).collect { event ->
+                if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
             }
-        }.getOrNull() ?: return emptyList()
-        if (snapshot.version != IndexSnapshotFile.VERSION || snapshot.chatId != chatId) {
-            return emptyList()
+            val file = localPath?.let(::File)?.takeIf { it.exists() } ?: return emptyList()
+            val snapshot = runCatching {
+                GZIPInputStream(file.inputStream()).use { input ->
+                    json.decodeFromString(
+                        IndexSnapshotFile.serializer(),
+                        input.readBytes().toString(Charsets.UTF_8)
+                    )
+                }
+            }.getOrNull() ?: return emptyList()
+            if (snapshot.version != IndexSnapshotFile.VERSION || snapshot.chatId != chatId) {
+                return emptyList()
+            }
+            snapshot.entries.map { it.toDocument(chatId) }
+        } finally {
+            runCatching { telegramClient.deleteLocalCopy(document.remoteFileId) }
         }
-        return snapshot.entries.map { it.toDocument(chatId) }
     }
 
     suspend fun refresh(

@@ -18,6 +18,7 @@ import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
@@ -50,6 +51,7 @@ class PartUploader(
         thumbnailPath: String? = null
     ): Flow<PartUploadEvent> = flow {
         val totalSize = source.length()
+        val initialLastModified = source.lastModified()
         val partCount = FileParts.countFor(totalSize)
         val recorded = filePartDao.partsOf(entity.id).filter { it.messageId != null }
         val sourceChanged = entity.messageId == null && recorded.any { part ->
@@ -69,6 +71,10 @@ class PartUploader(
 
         for (index in 0 until partCount) {
             if (done.containsKey(index)) continue
+            if (source.length() != totalSize || source.lastModified() != initialLastModified) {
+                discardParts(entity.id)
+                throw IOException("Source file changed during upload")
+            }
 
             val plainOffset = FileParts.offsetOf(index)
             val plainSize = FileParts.sizeOf(index, totalSize)
@@ -139,6 +145,11 @@ class PartUploader(
             } finally {
                 withContext(NonCancellable + dispatchers.io) { scratch.delete() }
             }
+        }
+
+        if (source.length() != totalSize || source.lastModified() != initialLastModified) {
+            discardParts(entity.id)
+            throw IOException("Source file changed during upload")
         }
 
         emit(PartUploadEvent.Completed(done.values.sortedBy { it.partIndex }, hasher?.result()))

@@ -186,14 +186,18 @@ class FolderStateSynchronizer(
 
     private suspend fun read(document: RemoteDocument, chatId: Long): RemoteFolderRead {
         var localPath: String? = null
-        telegramClient.downloadDocument(document.remoteFileId).collect { event ->
-            if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
+        return try {
+            telegramClient.downloadDocument(document.remoteFileId).collect { event ->
+                if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
+            }
+            val blob = localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
+                ?: return RemoteFolderRead.Unavailable
+            val payload = unseal(blob, chatId) ?: return RemoteFolderRead.Unreadable
+            runCatching { FolderStateCodec.decode(payload) }
+                .fold({ RemoteFolderRead.Ok(it) }, { RemoteFolderRead.Unreadable })
+        } finally {
+            runCatching { telegramClient.deleteLocalCopy(document.remoteFileId) }
         }
-        val blob = localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
-            ?: return RemoteFolderRead.Unavailable
-        val payload = unseal(blob, chatId) ?: return RemoteFolderRead.Unreadable
-        return runCatching { FolderStateCodec.decode(payload) }
-            .fold({ RemoteFolderRead.Ok(it) }, { RemoteFolderRead.Unreadable })
     }
 
     private fun combined(first: RemoteFolderState?, next: RemoteFolderState): RemoteFolderState =

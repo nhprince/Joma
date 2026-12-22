@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.desktop.tray
 
 import com.drdisagree.teledrive.core.media.LocalStreamServer
+import com.drdisagree.teledrive.desktop.media.MediaStreamServer
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import kotlin.time.Duration.Companion.seconds
@@ -14,7 +15,8 @@ import kotlinx.coroutines.flow.map
 class DesktopBackgroundPolicy(
     settingsRepository: SettingsRepository,
     transferRepository: TransferRepository,
-    private val streamServer: LocalStreamServer
+    private val streamServer: LocalStreamServer,
+    private val mediaStreamServer: MediaStreamServer
 ) {
 
     val keepRunning: Flow<Boolean> = combine(
@@ -32,9 +34,12 @@ class DesktopBackgroundPolicy(
     }.distinctUntilChanged()
 
     private fun streamActive(): Boolean {
-        if (!streamServer.isServing) return false
-        val idleFor = System.currentTimeMillis() - streamServer.lastActivityAt
-        return streamServer.isBusy || idleFor < STREAM_IDLE_MS
+        val now = System.currentTimeMillis()
+        val localActive = streamServer.isServing &&
+            (streamServer.isBusy || (now - streamServer.lastActivityAt) < STREAM_IDLE_MS)
+        val mediaActive = mediaStreamServer.isServing &&
+            (now - mediaStreamServer.lastActivityAt) < STREAM_IDLE_MS
+        return localActive || mediaActive
     }
 
     private companion object {

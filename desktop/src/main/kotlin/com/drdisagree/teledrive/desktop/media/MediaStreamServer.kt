@@ -24,6 +24,13 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
     private var server: HttpServer? = null
     private var active: ActiveStream? = null
 
+    @Volatile
+    var lastActivityAt: Long = 0L
+        private set
+
+    val isServing: Boolean
+        get() = active?.let { !it.closed } == true
+
     @Synchronized
     fun serve(fileName: String, fileMimeType: String, factory: () -> MediaByteSource): String {
         val running = server ?: HttpServer.create(InetSocketAddress(LOOPBACK, 0), 0).also {
@@ -36,6 +43,7 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
         }
         active?.shutdown()
         val token = UUID.randomUUID().toString().replace("-", "")
+        lastActivityAt = System.currentTimeMillis()
         active = ActiveStream(factory(), fileMimeType.ifBlank { FALLBACK_MIME }, token)
         val encodedName = URLEncoder.encode(fileName, StandardCharsets.UTF_8)
             .replace("+", "%20")
@@ -67,6 +75,7 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
             exchange.close()
             return
         }
+        lastActivityAt = System.currentTimeMillis()
         runCatching { respond(exchange, stream) }
             .onFailure {
                 SafeLog.d(TAG, "stream connection ended: ${it::class.simpleName} ${it.message}")

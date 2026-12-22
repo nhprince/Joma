@@ -334,6 +334,8 @@ class TransferExecutor(
             TransferOutcome.Failed(e.message, e.retryAfterSeconds)
         } finally {
             stagingFile?.delete()
+            previewPath?.let { runCatching { File(it).delete() } }
+            preview.thumbnailPath?.let { runCatching { File(it).delete() } }
         }
     }
 
@@ -398,6 +400,7 @@ class TransferExecutor(
 
         return try {
             partUploader.upload(entity, sourceFile, chatId, manifest, encrypt, previewPath)
+                .failWhenIdle(messages.uploadStalled)
                 .collect { event ->
                     currentCoroutineContext().ensureActive()
                     when (event) {
@@ -475,7 +478,12 @@ class TransferExecutor(
                             }
                             finishPreview(preview, first.messageId)
                             if (check == UploadCheck.VERIFIED) {
-                                releaseLocalCopy(transfer.type, entity, localPath, contentHash)
+                                releaseLocalCopy(
+                                    transfer.type,
+                                    entity,
+                                    localPath,
+                                    event.contentHash ?: contentHash
+                                )
                             }
                             transferDao.setCompleted(transfer.id, System.currentTimeMillis())
                             outcome = TransferOutcome.Completed
@@ -495,6 +503,9 @@ class TransferExecutor(
         } catch (e: TelegramException) {
             fileDao.setBackupStateIfLocalOnly(entity.id, BackupState.FAILED)
             TransferOutcome.Failed(e.message, e.retryAfterSeconds)
+        } finally {
+            previewPath?.let { runCatching { File(it).delete() } }
+            preview.thumbnailPath?.let { runCatching { File(it).delete() } }
         }
     }
 
@@ -759,9 +770,7 @@ class TransferExecutor(
 
         val source = File(localPath)
         if (!source.isFile || source.length() != entity.sizeBytes) return
-        if (source.length() <= EAGER_HASH_LIMIT &&
-            (contentHash == null || Hashing.sha256(source) != contentHash)
-        ) {
+        if (contentHash == null || Hashing.sha256(source) != contentHash) {
             return
         }
         val cleanup = localCopyDeleter.delete(listOf(localPath))

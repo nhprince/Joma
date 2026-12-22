@@ -59,7 +59,11 @@ class PreviewUploader(
     ) {
         val entity = fileDao.byId(fileId) ?: return
         val wanted = encrypt || MimeTypes.isApk(entity.mimeType, entity.name)
-        var icon = thumbnailPath?.takeIf { wanted }?.let { upload(chatId, encrypt, it) }
+        var icon = try {
+            thumbnailPath?.takeIf { wanted }?.let { upload(chatId, encrypt, it) }
+        } finally {
+            thumbnailPath?.let { runCatching { File(it).delete() } }
+        }
         if (icon != null || entity.iconFileId != null) fileDao.setIconFileId(fileId, icon)
         if (icon != null) {
             val published = fileDao.byId(fileId)?.let { manifestPublisher.publish(it) }
