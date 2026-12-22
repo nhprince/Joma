@@ -466,6 +466,19 @@ class BackupScanTest {
         return id
     }
 
+    private fun testPartUploader() = PartUploader(
+        storagePaths = unused(),
+        telegramClient = unused(),
+        filePartDao = database.filePartDao(),
+        manifestCodec = ManifestCodec(StreamCrypto(), testDriveKeys()),
+        streamCrypto = StreamCrypto(),
+        driveKeys = testDriveKeys(),
+        thumbnailStore = unused(),
+        dispatchers = unused(),
+        pendingDeleteDao = database.pendingDeleteDao(),
+        publishScheduler = unused()
+    )
+
     private fun transfers() = TransferRepositoryImpl(
         transferDao = database.transferDao(),
         fileDao = database.fileDao(),
@@ -491,25 +504,15 @@ class BackupScanTest {
             fileDao = database.fileDao(),
             transferDao = database.transferDao(),
             backupDao = database.backupDao(),
-            partUploader = PartUploader(
-                storagePaths = unused(),
-                telegramClient = unused(),
-                filePartDao = database.filePartDao(),
-                manifestCodec = ManifestCodec(StreamCrypto(), testDriveKeys()),
-                streamCrypto = StreamCrypto(),
-                driveKeys = testDriveKeys(),
-                thumbnailStore = unused(),
-                dispatchers = unused(),
-                pendingDeleteDao = database.pendingDeleteDao(),
-                publishScheduler = unused()
-            ),
+            partUploader = testPartUploader(),
             thumbnailDao = database.thumbnailDao(),
             secureFileDeleter = SecureFileDeleter(),
             backupSessionTracker = CountingBackupSessionTracker(
                 database.transferDao(),
                 database.backupDao()
             )
-        )
+        ),
+        partUploader = testPartUploader()
     )
 
     private val paths = object : AppStoragePaths by unused() {
@@ -578,7 +581,8 @@ class BackupScanTest {
         ),
         downloadWriter = object : DownloadWriter by unused() {
             override fun downloadRoot() = downloads
-        }
+        },
+        partUploader = testPartUploader()
     )
 
     private fun channel(chatId: Long, folder: File, replacing: Boolean) = DriveChannel(

@@ -163,9 +163,11 @@ class PublishOutboxDrainer(
         }
     }
 
-    /** A rejected edit never succeeds on retry, unlike a rate limit or an outage. */
+    /** A rejected edit never succeeds on retry, unlike a rate limit, caption overflow, or outage. */
     private fun isPermanent(error: AppError): Boolean =
-        error is AppError.TelegramError && error.code in PERMANENT_CODES
+        error is AppError.TelegramError &&
+            error.code in PERMANENT_CODES &&
+            !error.message.contains(CAPTION_TOO_LONG, ignoreCase = true)
 
     private companion object {
         const val TAG = "PublishOutbox"
@@ -173,6 +175,7 @@ class PublishOutboxDrainer(
         const val INLINE_WAIT_LIMIT = 900
         const val WAIT_TICK_SECONDS = 15
         const val MAX_FOLDER_PUSHES = 3
+        const val CAPTION_TOO_LONG = "MEDIA_CAPTION_TOO_LONG"
         val PERMANENT_CODES = 400..499
     }
 }

@@ -226,7 +226,8 @@ class BackupHoldDrainTest {
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys()),
-            publishScheduler = CountingScheduler()
+            publishScheduler = CountingScheduler(),
+            database = database
         )
         return TransferQueueDrainer(
             transferDao = transfers,

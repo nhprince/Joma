@@ -5,11 +5,13 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
+import com.drdisagree.teledrive.core.telegram.TelegramLimits
 import com.drdisagree.teledrive.core.transfer.FileParts
 import com.drdisagree.teledrive.data.local.dao.CaptionOverrideDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.entity.CaptionOverrideEntity
 import com.drdisagree.teledrive.data.local.entity.FileEntity
+import com.drdisagree.teledrive.data.remote.telegram.CaptionTooLongException
 import com.drdisagree.teledrive.data.remote.telegram.ExtraFields
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
@@ -28,7 +30,17 @@ class FileManifestPublisher(
     suspend fun publish(entity: FileEntity, manifest: RemoteFileManifest): AppResult<Unit> {
         val chatId = entity.chatId ?: return AppResult.Success(Unit)
         val messageId = entity.messageId ?: return AppResult.Success(Unit)
-        return publishCaption(chatId, messageId, manifestCodec.encode(manifest, entity.isEncrypted, chatId))
+        val maxCaptionLength = runCatching { telegramClient.getLimits().maxCaptionLength }
+            .getOrDefault(TelegramLimits.REGULAR.maxCaptionLength)
+        val caption = try {
+            manifestCodec.encodeChecked(manifest, entity.isEncrypted, chatId, maxCaptionLength)
+        } catch (e: CaptionTooLongException) {
+            SafeLog.w(TAG, "${e.message}; keeping manifest in folder state")
+            val fullCaption = manifestCodec.encode(manifest, entity.isEncrypted, chatId)
+            saveOverride(chatId, messageId, fullCaption)
+            return AppResult.Success(Unit)
+        }
+        return publishCaption(chatId, messageId, caption)
     }
 
     suspend fun manifestOf(entity: FileEntity): RemoteFileManifest {

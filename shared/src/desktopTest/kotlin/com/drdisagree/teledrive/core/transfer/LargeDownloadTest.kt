@@ -236,7 +236,8 @@ class LargeDownloadTest {
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys()),
-            publishScheduler = CountingScheduler()
+            publishScheduler = CountingScheduler(),
+            database = database
         )
     }
 }

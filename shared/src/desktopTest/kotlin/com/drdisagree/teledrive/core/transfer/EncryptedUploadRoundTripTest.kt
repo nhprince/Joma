@@ -343,7 +343,8 @@ class EncryptedUploadRoundTripTest {
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), driveKeys),
-            publishScheduler = scheduler
+            publishScheduler = scheduler,
+            database = database
         )
     }
 }

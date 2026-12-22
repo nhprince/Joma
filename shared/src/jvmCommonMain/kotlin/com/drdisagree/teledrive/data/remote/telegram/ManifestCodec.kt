@@ -7,6 +7,11 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 
+class CaptionTooLongException(
+    val actualLength: Int,
+    val maxLength: Int
+) : IllegalArgumentException("Manifest caption length $actualLength exceeds limit $maxLength")
+
 /**
  * Captions are "td1:" plus JSON, or "tde1:" plus base64 AES-GCM of it, so a leak reveals nothing
  * about encrypted files. "tdk1:" is the same, sealed with a drive's own key.
@@ -67,6 +72,19 @@ class ManifestCodec(
         return json.decodeFromJsonElement(RemoteFileManifest.serializer(), fields).copy(
             extra = ExtraFields.unknownIn(fields, RemoteFileManifest.serializer().descriptor)
         )
+    }
+
+    fun encodeChecked(
+        manifest: RemoteFileManifest,
+        encrypt: Boolean,
+        chatId: Long?,
+        maxLength: Int
+    ): String {
+        val encoded = encode(manifest, encrypt, chatId)
+        if (encoded.length > maxLength) {
+            throw CaptionTooLongException(encoded.length, maxLength)
+        }
+        return encoded
     }
 
     fun isEncryptedManifest(caption: String): Boolean =

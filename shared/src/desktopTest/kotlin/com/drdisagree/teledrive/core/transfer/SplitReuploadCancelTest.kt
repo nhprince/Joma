@@ -184,7 +184,8 @@ class SplitReuploadCancelTest {
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys()),
-            publishScheduler = CountingScheduler()
+            publishScheduler = CountingScheduler(),
+            database = database
         )
     }
 }

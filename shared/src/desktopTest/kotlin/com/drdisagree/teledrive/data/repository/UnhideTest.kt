@@ -90,6 +90,7 @@ class UnhideTest {
         driveKeys = testDriveKeys(),
         settingsRepository = harness.settings,
         fileImporter = unused(),
-        mediaMetadataExtractor = unused()
+        mediaMetadataExtractor = unused(),
+        pendingDeleteDao = database.pendingDeleteDao()
     )
 }

@@ -11,6 +11,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramLimits
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
 import com.drdisagree.teledrive.core.transfer.FileParts
 import com.drdisagree.teledrive.core.transfer.MissingSourceCleaner
+import com.drdisagree.teledrive.core.transfer.PartUploader
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
@@ -47,7 +48,8 @@ class TransferRepositoryImpl(
     private val storageInspector: StorageInspector,
     private val backupSessionTracker: BackupSessionTracker,
     private val driveKeys: DriveKeys,
-    private val missingSourceCleaner: MissingSourceCleaner
+    private val missingSourceCleaner: MissingSourceCleaner,
+    private val partUploader: PartUploader
 ) : TransferRepository {
 
     private val enqueueLock = Mutex()
@@ -369,7 +371,12 @@ class TransferRepositoryImpl(
             transferDao.deleteByIds(listOf(id))
         } else {
             transferDao.setState(id, TransferState.CANCELLED, System.currentTimeMillis())
-            transfer.fileId?.let { fileDao.setBackupStateIfLocalOnly(it, BackupState.NONE) }
+            transfer.fileId?.let { fileId ->
+                fileDao.setBackupStateIfLocalOnly(fileId, BackupState.NONE)
+                if (fileDao.byId(fileId)?.messageId == null) {
+                    partUploader.discardParts(fileId)
+                }
+            }
         }
         syncFileStates()
         backupSessionTracker.refresh(transfer.backupSessionId)

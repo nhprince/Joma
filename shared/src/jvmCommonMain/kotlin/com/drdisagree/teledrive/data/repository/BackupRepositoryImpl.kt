@@ -12,6 +12,7 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
+import com.drdisagree.teledrive.core.transfer.PartUploader
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
@@ -63,7 +64,8 @@ class BackupRepositoryImpl(
     private val storagePaths: AppStoragePaths,
     private val dispatchers: DispatcherProvider,
     private val emptyBackupFolders: EmptyBackupFolders,
-    private val downloadWriter: DownloadWriter
+    private val downloadWriter: DownloadWriter,
+    private val partUploader: PartUploader
 ) : BackupRepository {
 
     private val scanLock = Mutex()
@@ -435,7 +437,12 @@ class BackupRepositoryImpl(
 
     private suspend fun cancelTransfer(transfer: TransferEntity) {
         transferDao.setState(transfer.id, TransferState.CANCELLED, System.currentTimeMillis())
-        transfer.fileId?.let { fileDao.setBackupStateIfLocalOnly(it, BackupState.NONE) }
+        transfer.fileId?.let { fileId ->
+            fileDao.setBackupStateIfLocalOnly(fileId, BackupState.NONE)
+            if (fileDao.byId(fileId)?.messageId == null) {
+                partUploader.discardParts(fileId)
+            }
+        }
     }
 
     private fun isInsideFolder(path: String, folder: String): Boolean =

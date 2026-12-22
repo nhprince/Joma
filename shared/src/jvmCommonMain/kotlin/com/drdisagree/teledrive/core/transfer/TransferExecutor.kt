@@ -22,6 +22,8 @@ import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
+import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
+import com.drdisagree.teledrive.data.local.database.inImmediateTransaction
 import com.drdisagree.teledrive.data.local.entity.BackupRecordEntity
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FilePartEntity
@@ -78,7 +80,8 @@ class TransferExecutor(
     private val previewUploader: PreviewUploader,
     private val localCopyDeleter: LocalCopyDeleter,
     private val uploadVerifier: UploadVerifier,
-    private val publishScheduler: PublishScheduler
+    private val publishScheduler: PublishScheduler,
+    private val database: TeleDriveDatabase
 ) {
 
     /**
@@ -281,31 +284,35 @@ class TransferExecutor(
                             outcome = TransferOutcome.Failed(messages.uploadDamaged, damaged = true)
                             return@collect
                         }
-                        fileDao.setRemoteMapping(
-                            id = entity.id,
-                            chatId = document.chatId,
-                            messageId = document.messageId,
-                            remoteFileId = document.remoteFileId,
-                            remoteUniqueId = document.uniqueFileId,
-                            state = BackupState.BACKED_UP,
-                            encrypted = encrypt
-                        )
-                        fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
-                        publishChangesMadeDuringUpload(entity.id, manifest)
-                        if (transfer.type == TransferType.BACKUP) {
-                            backupDao.upsertRecord(
-                                BackupRecordEntity(
-                                    id = UUID.randomUUID().toString(),
-                                    sourcePath = localPath,
-                                    fileId = entity.id,
-                                    sizeBytes = uploadSize,
-                                    modifiedAt = sourceFile.lastModified(),
-                                    contentHash = contentHash,
-                                    backedUpAt = System.currentTimeMillis(),
-                                    chatId = document.chatId
-                                )
+                        val needsPublish = database.inImmediateTransaction {
+                            fileDao.setRemoteMapping(
+                                id = entity.id,
+                                chatId = document.chatId,
+                                messageId = document.messageId,
+                                remoteFileId = document.remoteFileId,
+                                remoteUniqueId = document.uniqueFileId,
+                                state = BackupState.BACKED_UP,
+                                encrypted = encrypt
                             )
+                            fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
+                            val changedDuringUpload = markIfChangedDuringUpload(entity.id, manifest)
+                            if (transfer.type == TransferType.BACKUP) {
+                                backupDao.upsertRecord(
+                                    BackupRecordEntity(
+                                        id = UUID.randomUUID().toString(),
+                                        sourcePath = localPath,
+                                        fileId = entity.id,
+                                        sizeBytes = uploadSize,
+                                        modifiedAt = sourceFile.lastModified(),
+                                        contentHash = contentHash,
+                                        backedUpAt = System.currentTimeMillis(),
+                                        chatId = document.chatId
+                                    )
+                                )
+                            }
+                            changedDuringUpload
                         }
+                        if (needsPublish) publishScheduler.kick()
                         supersededMessageId
                             ?.takeIf { it != document.messageId }
                             ?.let { stale ->
@@ -339,11 +346,11 @@ class TransferExecutor(
         }
     }
 
-    private suspend fun publishChangesMadeDuringUpload(id: String, uploaded: RemoteFileManifest) {
-        val current = fileDao.byId(id) ?: return
-        if (FileBase.of(current) == FileBase.of(uploaded)) return
+    private suspend fun markIfChangedDuringUpload(id: String, uploaded: RemoteFileManifest): Boolean {
+        val current = fileDao.byId(id) ?: return false
+        if (FileBase.of(current) == FileBase.of(uploaded)) return false
         fileDao.markPendingPublish(listOf(id))
-        publishScheduler.kick()
+        return true
     }
 
     private suspend fun finishPreview(preview: PendingPreview, messageId: Long?) {
@@ -442,35 +449,39 @@ class TransferExecutor(
                             }
                             val first = event.parts.firstOrNull()
                                 ?: error("Upload finished with no parts")
-                            event.contentHash
-                                ?.takeIf { it != entity.contentHash }
-                                ?.let { fileDao.setContentHash(entity.id, it) }
-                            fileDao.setPartCount(entity.id, event.parts.size)
-                            fileDao.setRemoteMapping(
-                                id = entity.id,
-                                chatId = first.chatId,
-                                messageId = first.messageId,
-                                remoteFileId = first.remoteFileId,
-                                remoteUniqueId = first.remoteUniqueId,
-                                state = BackupState.BACKED_UP,
-                                encrypted = encrypt
-                            )
-                            fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
-                            publishChangesMadeDuringUpload(entity.id, manifest)
-                            if (transfer.type == TransferType.BACKUP) {
-                                backupDao.upsertRecord(
-                                    BackupRecordEntity(
-                                        id = UUID.randomUUID().toString(),
-                                        sourcePath = localPath,
-                                        fileId = entity.id,
-                                        sizeBytes = manifest.sizeBytes,
-                                        modifiedAt = sourceFile.lastModified(),
-                                        contentHash = event.contentHash ?: contentHash,
-                                        backedUpAt = System.currentTimeMillis(),
-                                        chatId = first.chatId
-                                    )
+                            val needsPublish = database.inImmediateTransaction {
+                                event.contentHash
+                                    ?.takeIf { it != entity.contentHash }
+                                    ?.let { fileDao.setContentHash(entity.id, it) }
+                                fileDao.setPartCount(entity.id, event.parts.size)
+                                fileDao.setRemoteMapping(
+                                    id = entity.id,
+                                    chatId = first.chatId,
+                                    messageId = first.messageId,
+                                    remoteFileId = first.remoteFileId,
+                                    remoteUniqueId = first.remoteUniqueId,
+                                    state = BackupState.BACKED_UP,
+                                    encrypted = encrypt
                                 )
+                                fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
+                                val changedDuringUpload = markIfChangedDuringUpload(entity.id, manifest)
+                                if (transfer.type == TransferType.BACKUP) {
+                                    backupDao.upsertRecord(
+                                        BackupRecordEntity(
+                                            id = UUID.randomUUID().toString(),
+                                            sourcePath = localPath,
+                                            fileId = entity.id,
+                                            sizeBytes = manifest.sizeBytes,
+                                            modifiedAt = sourceFile.lastModified(),
+                                            contentHash = event.contentHash ?: contentHash,
+                                            backedUpAt = System.currentTimeMillis(),
+                                            chatId = first.chatId
+                                        )
+                                    )
+                                }
+                                changedDuringUpload
                             }
+                            if (needsPublish) publishScheduler.kick()
                             supersededMessageId?.let { stale ->
                                 runCatching {
                                     telegramClient.deleteMessages(chatId, listOf(stale))

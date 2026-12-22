@@ -29,6 +29,8 @@ import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.data.local.OffsetRefreshPagingSource
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
+import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
+import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.data.mapper.toDomain
@@ -77,7 +79,8 @@ class FileRepositoryImpl(
     private val driveKeys: DriveKeys,
     private val settingsRepository: SettingsRepository,
     private val fileImporter: FileImporter,
-    private val mediaMetadataExtractor: MediaMetadataExtractor
+    private val mediaMetadataExtractor: MediaMetadataExtractor,
+    private val pendingDeleteDao: PendingDeleteDao
 ) : FileRepository {
 
     override suspend fun resolveImportFolder(relativePath: String, parentId: String?): String? =
@@ -675,7 +678,13 @@ class FileRepositoryImpl(
             ?.takeIf { fileDao.iconReferences(listOf(it)).size <= 1 }
             ?.let(PreviewUploader::messageIdOf)
         if (chatId != null && messageId != null) {
-            runCatching { telegramClient.deleteMessages(chatId, listOfNotNull(messageId, icon)) }
+            val toDelete = listOfNotNull(messageId, icon)
+            pendingDeleteDao.upsertAll(
+                toDelete.map { PendingDeleteEntity(chatId, it, PendingDeleteEntity.NO_FILE) }
+            )
+            runCatching { telegramClient.deleteMessages(chatId, toDelete) }
+                .onSuccess { pendingDeleteDao.clear(chatId, toDelete) }
+                .onFailure { publishScheduler.kick() }
         }
         fileDao.upsert(
             existing.copy(
