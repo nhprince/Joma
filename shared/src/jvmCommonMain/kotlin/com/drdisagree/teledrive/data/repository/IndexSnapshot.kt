@@ -134,7 +134,7 @@ class IndexSnapshot(
         return MAGIC + streamCrypto.encryptBytes(key, payload)
     }
 
-    private fun unseal(blob: ByteArray, chatId: Long): ByteArray? {
+    private suspend fun unseal(blob: ByteArray, chatId: Long): ByteArray? {
         val hasMagic = blob.size >= MAGIC.size &&
             blob.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)
         if (!hasMagic) {

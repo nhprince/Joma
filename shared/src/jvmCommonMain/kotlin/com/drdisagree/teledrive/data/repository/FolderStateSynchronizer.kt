@@ -120,7 +120,7 @@ class FolderStateSynchronizer(
         return MAGIC + streamCrypto.encryptBytes(key, payload)
     }
 
-    private fun unseal(blob: ByteArray, chatId: Long): String? {
+    private suspend fun unseal(blob: ByteArray, chatId: Long): String? {
         if (!blob.copyOfRange(0, minOf(MAGIC.size, blob.size)).contentEquals(MAGIC)) {
             return if (driveKeys.shouldEncrypt(chatId)) {
                 SafeLog.w(TAG, "Rejecting unencrypted folder state on encrypted drive")
