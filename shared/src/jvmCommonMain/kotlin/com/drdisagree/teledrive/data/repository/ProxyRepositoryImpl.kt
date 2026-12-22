@@ -64,7 +64,10 @@ class ProxyRepositoryImpl(
 
     private fun unseal(value: String?): String? {
         if (value == null) return null
-        if (!value.startsWith(SEALED_PREFIX)) return value
+        if (!value.startsWith(SEALED_PREFIX)) {
+            SafeLog.w(TAG, "Rejecting unsealed proxy credential pending migration")
+            return null
+        }
         return runCatching {
             credentialCipher.decrypt(Base64.decode(value.removePrefix(SEALED_PREFIX)))
                 .decodeToString()

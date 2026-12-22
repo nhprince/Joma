@@ -35,8 +35,8 @@ class AndroidLocalDataWiper(
     private companion object {
         const val TAG = "LocalDataWiper"
 
-        /** Import staging and generated previews; the key store is left alone. */
-        val APP_DIRECTORIES = listOf("imports", "previews", "notes")
-        val CACHE_ENTRIES = listOf("drive-photos", "teledrive-log.txt")
+        /** Import staging, logs, and generated previews; the key store is left alone. */
+        val APP_DIRECTORIES = listOf("imports", "previews", "notes", "logs")
+        val CACHE_ENTRIES = listOf("drive-photos", "teledrive-log.txt", "joma-log.txt")
     }
 }

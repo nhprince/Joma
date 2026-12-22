@@ -1,0 +1,95 @@
+# Joma Engineering Progress Tracker
+
+> **Last updated:** 2026-12-22  
+> **Branch:** `master` (`origin/master` on `https://github.com/nhprince/Joma.git`)  
+> **Workflow policy:** CI-first via GitHub Actions (`gh workflow run build.yml` — note that `push` does not auto-trigger CI on this fork, so dispatch manually and verify all 4 jobs green).
+
+This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG.md`](./AGENT_BACKLOG.md) so any AI agent or chat session can resume accurately without repeating work.
+
+---
+
+## Completed Milestones
+
+| Commit | CI Run | Scope | Status |
+|---|---|---|---|
+| `1a7ffaa2` | Verified | Baseline engineering audit docs & CI workflow setup (`DX-01`) | Done |
+| `f430b8ed` | [`51060032244`](https://github.com/nhprince/Joma/actions/runs/51060032244) | **Batch 1:** `FIX-01`, `FIX-02`, `FIX-03`, `FIX-05`, `REL-01`, `REL-03` | Done (4/4 green) |
+| `192cdfff` | [`51062405076`](https://github.com/nhprince/Joma/actions/runs/51062405076) | **Batch 2:** `REL-02`, `REL-07a` | Done (4/4 green) |
+| `ac858e5b` | [`51065754347`](https://github.com/nhprince/Joma/actions/runs/51065754347) | **Phase 1 Rebrand (`CORE-01`):** Joma branding (38 `strings.xml`), isolated data paths/DB (`joma.db`), warm yellow notebook theme; built `joma-android-debug` & `joma-windows-installers` | Done (4/4 green) |
+| `688ab540` | [`51072484771`](https://github.com/nhprince/Joma/actions/runs/51072484771) | **Batch 3:** `REL-04`, `REL-05`, `REL-06`, `REL-07b` | Done (4/4 green) |
+| *pending commit* | *pending* | **Security Quick Wins:** `SEC-03`, `SEC-04`, `SEC-05`, `SEC-06` (core subset) | Ready for CI |
+
+---
+
+## Detailed Checklist
+
+### 1. CI/CD & Developer Experience
+- [x] **DX-01** — Verify live Joma CI run on `origin/master` (all 4 jobs pass)
+- [x] **DX-02** — Manual `workflow_dispatch` smoke build with `build_artifacts: true` (run `51065754347` uploaded Android debug APK & Windows installers)
+- [ ] **DX-03** — Remove duplicate `implementation(libs.telephoto.zoomable)` and update stale `README.md` / `DesktopPreviewScreen.kt` KDoc
+- [ ] **DX-04** — Update `.github/workflows/release.yml` for Joma branding, strict failure checks, and protected environment secrets
+- [ ] **DX-05** — Add automated SBOM / license report step & `THIRD_PARTY_NOTICES.md`
+
+### 2. Immediate Fixes
+- [x] **FIX-01** — Wrap `TransferExecutor.uploadInParts()` in `.failWhenIdle(messages.uploadStalled)` (`f430b8ed`)
+- [x] **FIX-02** — Delete plaintext `upload-thumbs` JPEGs in `finally` after preview upload (`f430b8ed`)
+- [x] **FIX-03** — `DesktopBackgroundPolicy` observes `MediaStreamServer` (`f430b8ed`)
+- [ ] **FIX-04** — Wire `onEditNote` in `DesktopPlatformScreens`
+- [x] **FIX-05** — Call `telegramClient.deleteLocalCopy()` in `FolderStateSynchronizer` & `IndexSnapshot` (`f430b8ed`)
+
+### 3. Reliability & Data Integrity Hardening
+- [x] **REL-01** — Remove `<= 512 MiB` hash-check bypass in `TransferExecutor.releaseLocalCopy()` (`f430b8ed`)
+- [x] **REL-02** — Compute full-file SHA-256 `contentHash` on resumed multipart uploads (`192cdfff`)
+- [x] **REL-03** — Check `source.length()` / `source.lastModified()` before/after each part in `PartUploader.upload()` (`f430b8ed`)
+- [x] **REL-04** — Call `partUploader.discardParts()` on local-only cancellation in `BackupRepositoryImpl.cancelTransfer()` & `TransferRepositoryImpl.cancel()` (`688ab540`)
+- [x] **REL-05** — Wrap post-upload DB commit in `database.inImmediateTransaction` in `TransferExecutor` (`688ab540`)
+- [x] **REL-06** — Add `ManifestCodec.encodeChecked()`, route oversized captions to `saveOverride()`, exclude `MEDIA_CAPTION_TOO_LONG` from silent permanent drops (`688ab540`)
+- [x] **REL-07a** — Store exact owning `fileId` on each `PendingDeleteEntity` in `TrashRepositoryImpl.deleteFilesPermanently()` (`192cdfff`)
+- [x] **REL-07b** — Record `PendingDeleteEntity(..., PendingDeleteEntity.NO_FILE)` in `FileRepositoryImpl.saveNote()` (`688ab540`)
+- [ ] **REL-08** — Surface `FolderStateSynchronizer` missing-key skip, `partial` 200k scan cap, and Desktop `onTerminalFailure` notifications
+- [ ] **REL-09** — Guard `CacheRepositoryImpl.clearThumbnails()` against active uploads
+- [ ] **REL-10** — Read-only Storage Health audit & repair preview
+
+### 4. Branding & Core Product Development
+- [x] **CORE-01** — Rebrand identity to Joma, isolate data dirs/`joma.db`/installer settings, warm yellow notebook theme (`ac858e5b`)
+- [ ] **CORE-02** — Add Bangla (`bn`) localization resources & `AppLanguage` entry
+- [ ] **CORE-03** — Add redacted diagnostic-bundle export
+- [ ] **CORE-04** — Named backup profiles (Room migration v30→v31)
+- [ ] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts, metadata panel
+- [ ] **CORE-06** — Gallery/media polish (audio queue/shuffle, playback resume parity, HEIC validation, thumbnail rebuild)
+- [ ] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, and `docs/adr/`
+
+### 5. Security & Privacy Hardening
+- [ ] **SEC-01** — Integrate macOS Keychain & Linux Secret Service/libsecret
+- [ ] **SEC-02** — Versioned AAD hardening (`TDKB` v3, `TDE2` / `ManifestCodec` AAD binding)
+- [x] **SEC-03** — Encrypt `IndexSnapshot` with `TDI1` header on encrypted drives & reject plaintext on encrypted drives (`IndexSnapshot.kt`)
+- [x] **SEC-04** — Remove silent plaintext fallbacks in `FolderStateSynchronizer.unseal()` (reject unsealed on encrypted drives) & `ProxyRepositoryImpl.unseal()` (reject unsealed pending migration)
+- [x] **SEC-05** — Complete logout/wipe: wipe `logs/` & `joma-log.txt`, `VACUUM` after desktop table clear, zero evicted/cleared keys in `FileWrappedKeyRepository`
+- [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()` *(follow-up: narrow `file_paths.xml` after auditing external share callers & zero passphrase `CharArray` buffers in `KeyBackupCodec`)*
+- [ ] **SEC-07** — Encrypted local staging/cache for mounted & encrypted transfers
+
+### 6. Windows Filesystem Integration
+- [ ] **FS-01** — Write/approve ADRs 004–007
+- [ ] **FS-02** — Define `MountService`, `FilesystemOperations`, `StagedWriteRepository` interfaces in `:shared`
+- [ ] **FS-03** — Build authenticated loopback bridge (`127.0.0.1:0`, CSPRNG token, constant-time auth)
+- [ ] **FS-04** — Read-only Windows mount PoC (WinFsp)
+- [ ] **FS-05** — Durable staged read/write pipeline
+- [ ] **FS-06** — Tray controls, drive-letter picker, auto-mount, WinFsp attribution
+
+### 7. Future Platform Expansion
+- [ ] **FUT-01** — Optional self-hosted share-link relay
+- [ ] **FUT-02** — Read-only Telegram chat/channel browser & selective import picker
+- [ ] **FUT-03** — Multi-account profiles
+- [ ] **FUT-04** — Linux FUSE mount adapter
+- [ ] **FUT-05** — macOS mount evaluation, signed/notarized builds, iOS spike
+
+---
+
+## How to Resume in a New Chat
+1. Read this file (`docs/engineering/PROGRESS.md`) and check `git log -n 5 --oneline`.
+2. Pick the next unchecked item from Section 1–6 (recommended order: **Product & DX** `FIX-04`, `DX-03`, `DX-04`, `CORE-02`, then **Reliability** `REL-08`/`REL-09`, then **FS-01..FS-03**).
+3. After committing and pushing, dispatch CI manually:
+   ```powershell
+   gh workflow run build.yml -f build_artifacts=false -f build_ffmpeg_decoder=false -f package_linux=false
+   ```
+4. Update this file's table and checkboxes once CI is green.

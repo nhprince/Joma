@@ -11,6 +11,7 @@ import java.net.Socket
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -85,9 +86,22 @@ class LocalStreamServer {
         }
     }
 
+    private fun findStream(rawToken: String): LocalStream? {
+        val candidate = runCatching {
+            URLDecoder.decode(rawToken, StandardCharsets.UTF_8.name())
+        }.getOrNull()?.toByteArray(StandardCharsets.UTF_8) ?: return null
+        var matched: LocalStream? = null
+        for ((key, value) in streams) {
+            if (MessageDigest.isEqual(key.toByteArray(StandardCharsets.UTF_8), candidate)) {
+                matched = value
+            }
+        }
+        return matched
+    }
+
     private fun respond(request: StreamRequest, output: OutputStream) {
         val token = request.path.trimStart('/').substringBefore('/')
-        val stream = streams[URLDecoder.decode(token, StandardCharsets.UTF_8.name())]
+        val stream = findStream(token)
         if (stream == null || (request.method != "GET" && request.method != "HEAD")) {
             writeHead(output, "404 Not Found", listOf("Content-Length" to "0"))
             return

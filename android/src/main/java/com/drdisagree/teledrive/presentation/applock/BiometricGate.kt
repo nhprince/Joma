@@ -14,7 +14,7 @@ fun requireDeviceOwner(
     onConfirmed: () -> Unit
 ) {
     val host = activity ?: run {
-        onConfirmed()
+        onDenied(null)
         return
     }
     val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or

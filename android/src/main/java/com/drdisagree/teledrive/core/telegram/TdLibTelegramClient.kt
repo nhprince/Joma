@@ -742,10 +742,10 @@ class TdLibTelegramClient(
         SafeLog.d(TAG, "Validating stored storage chat")
         val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatching false
         if (!type.isChannel) return@runCatching false
+        if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching false
         val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
         if (fullInfo.description.contains(STORAGE_CHAT_MARKER)) return@runCatching true
         if (!isDriveTitle(chat.title)) return@runCatching false
-        if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching false
         writeMarker(chatId, fullInfo.description)
         true
     }.onFailure { SafeLog.d(TAG, "Stored storage chat rejected: ${it.message}") }

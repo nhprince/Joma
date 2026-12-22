@@ -37,10 +37,11 @@ class DesktopLocalDataWiper(
                 execSQL("PRAGMA defer_foreign_keys = TRUE")
                 tables.forEach { execSQL("DELETE FROM `$it`") }
             }
+            execSQL("VACUUM")
         }
     }
 
     private companion object {
-        val WIPED_DIRS = listOf("tdlib", "keys", "datastore", "notes", "import")
+        val WIPED_DIRS = listOf("tdlib", "keys", "datastore", "notes", "import", "logs")
     }
 }

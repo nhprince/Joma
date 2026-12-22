@@ -1,5 +1,8 @@
 package com.drdisagree.teledrive.data.repository
 
+import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.crypto.DriveKeys
+import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -7,6 +10,8 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.remote.telegram.IndexSnapshotEntry
 import com.drdisagree.teledrive.data.remote.telegram.IndexSnapshotFile
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.security.MessageDigest
 import java.util.zip.GZIPInputStream
@@ -16,7 +21,9 @@ import kotlinx.serialization.json.Json
 class IndexSnapshot(
     private val storagePaths: AppStoragePaths,
     private val telegramClient: TelegramClient,
-    private val folderStateSynchronizer: FolderStateSynchronizer
+    private val folderStateSynchronizer: FolderStateSynchronizer,
+    private val streamCrypto: StreamCrypto,
+    private val driveKeys: DriveKeys
 ) {
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
@@ -36,8 +43,10 @@ class IndexSnapshot(
                 if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
             }
             val file = localPath?.let(::File)?.takeIf { it.exists() } ?: return emptyList()
+            val raw = file.readBytes()
+            val gzipBytes = unseal(raw, chatId) ?: return emptyList()
             val snapshot = runCatching {
-                GZIPInputStream(file.inputStream()).use { input ->
+                GZIPInputStream(ByteArrayInputStream(gzipBytes)).use { input ->
                     json.decodeFromString(
                         IndexSnapshotFile.serializer(),
                         input.readBytes().toString(Charsets.UTF_8)
@@ -76,7 +85,19 @@ class IndexSnapshot(
                     entries = documents.sortedBy { it.messageId }.map(IndexSnapshotEntry::of)
                 )
             )
-            GZIPOutputStream(staging.outputStream()).use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+            val gzipped = ByteArrayOutputStream().use { out ->
+                GZIPOutputStream(out).use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+                out.toByteArray()
+            }
+            val bytes = if (driveKeys.shouldEncrypt(chatId)) {
+                seal(gzipped, chatId) ?: run {
+                    SafeLog.w(TAG, "Skipping index snapshot upload: encryption key unavailable")
+                    return
+                }
+            } else {
+                gzipped
+            }
+            staging.writeBytes(bytes)
             var uploaded: RemoteDocument? = null
             telegramClient.uploadDocument(
                 chatId = chatId,
@@ -108,7 +129,32 @@ class IndexSnapshot(
         return digest.digest().take(FINGERPRINT_BYTES).joinToString("") { "%02x".format(it) }
     }
 
+    private fun seal(payload: ByteArray, chatId: Long): ByteArray? {
+        val key = driveKeys.get(chatId) ?: return null
+        return MAGIC + streamCrypto.encryptBytes(key, payload)
+    }
+
+    private fun unseal(blob: ByteArray, chatId: Long): ByteArray? {
+        val hasMagic = blob.size >= MAGIC.size &&
+            blob.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)
+        if (!hasMagic) {
+            return if (driveKeys.shouldEncrypt(chatId)) {
+                SafeLog.w(TAG, "Rejecting unencrypted index snapshot on encrypted drive")
+                null
+            } else {
+                blob
+            }
+        }
+        val sealed = blob.copyOfRange(MAGIC.size, blob.size)
+        return listOfNotNull(driveKeys.ownKey(chatId), driveKeys.sharedKey())
+            .firstNotNullOfOrNull { key ->
+                runCatching { streamCrypto.decryptBytes(key, sealed) }.getOrNull()
+            }
+    }
+
     private companion object {
+        const val TAG = "IndexSnapshot"
+        val MAGIC = byteArrayOf(0x54, 0x44, 0x49, 0x31) // "TDI1"
         const val MIN_ENTRIES = 100
         const val REFRESH_SECONDS = 24L * 60 * 60
         const val FINGERPRINT_BYTES = 8

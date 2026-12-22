@@ -66,8 +66,16 @@ class FileWrappedKeyRepository(
     private fun cachedOrNull(name: String): ByteArray? {
         val cached = cache[name] ?: return null
         if (keyFile(name).exists()) return cached
-        cache.remove(name)
+        cache.remove(name)?.fill(0)
+        recreated.remove(name)
         return null
+    }
+
+    @Synchronized
+    fun clearCache() {
+        cache.values.forEach { it.fill(0) }
+        cache.clear()
+        recreated.clear()
     }
 
     @Synchronized

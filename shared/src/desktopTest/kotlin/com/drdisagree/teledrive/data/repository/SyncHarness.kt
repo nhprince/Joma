@@ -61,7 +61,7 @@ internal class SyncHarness(
         folderMerger,
         database.captionOverrideDao()
     )
-    val indexSnapshot = IndexSnapshot(storagePaths, telegram, folderState)
+    val indexSnapshot = IndexSnapshot(storagePaths, telegram, folderState, StreamCrypto(), driveKeys)
     val noteStore = NoteStore(storagePaths)
 
     fun newSync() = SyncRepositoryImpl(

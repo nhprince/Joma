@@ -122,7 +122,12 @@ class FolderStateSynchronizer(
 
     private fun unseal(blob: ByteArray, chatId: Long): String? {
         if (!blob.copyOfRange(0, minOf(MAGIC.size, blob.size)).contentEquals(MAGIC)) {
-            return String(blob, Charsets.UTF_8)
+            return if (driveKeys.shouldEncrypt(chatId)) {
+                SafeLog.w(TAG, "Rejecting unencrypted folder state on encrypted drive")
+                null
+            } else {
+                String(blob, Charsets.UTF_8)
+            }
         }
         val sealed = blob.copyOfRange(MAGIC.size, blob.size)
         return listOfNotNull(driveKeys.ownKey(chatId), driveKeys.sharedKey())
