@@ -63,4 +63,19 @@ class KeyBackupCodecTest {
     fun `garbage blob returns null`() {
         assertNull(codec.decode(ByteArray(64) { 1 }, "pw".toCharArray()))
     }
+
+    @Test
+    fun `encode and decode zero passphrase buffers`() {
+        val encodePw = "secret-passphrase".toCharArray()
+        val blob = codec.encode(contentKey, encodePw, hint = null)
+        assertTrue(encodePw.all { it == '\u0000' })
+
+        val decodePw = "secret-passphrase".toCharArray()
+        assertArrayEquals(contentKey, codec.decode(blob, decodePw))
+        assertTrue(decodePw.all { it == '\u0000' })
+
+        val wrongPw = "wrong-passphrase".toCharArray()
+        assertNull(codec.decode(blob, wrongPw))
+        assertTrue(wrongPw.all { it == '\u0000' })
+    }
 }

@@ -20,8 +20,16 @@ class KeyBackupCodec(
         ownKey: Boolean = false
     ): ByteArray {
         val salt = passphraseKdf.newSalt()
-        val kek = passphraseKdf.deriveKey(passphrase, salt)
-        val sealed = streamCrypto.encryptBytes(kek, contentKey)
+        val kek = try {
+            passphraseKdf.deriveKey(passphrase, salt)
+        } finally {
+            passphrase.fill('\u0000')
+        }
+        val sealed = try {
+            streamCrypto.encryptBytes(kek, contentKey)
+        } finally {
+            kek.fill(0)
+        }
         val hintBytes = hint.orEmpty().take(MAX_HINT_LENGTH).toByteArray(StandardCharsets.UTF_8)
         return ByteBuffer.allocate(
             MAGIC.size + 2 + 4 + salt.size + 2 + hintBytes.size + sealed.size
@@ -48,21 +56,29 @@ class KeyBackupCodec(
     }.getOrNull()
 
     /** Returns null when the passphrase is wrong or the blob is corrupt. */
-    fun decode(blob: ByteArray, passphrase: CharArray): ByteArray? = runCatching {
-        val buffer = ByteBuffer.wrap(blob)
-        val magic = ByteArray(MAGIC.size).also(buffer::get)
-        require(magic.contentEquals(MAGIC)) { "Not a key backup" }
-        readVersion(buffer)
-        val iterations = buffer.int
-        require(iterations in 10_000..10_000_000) { "Implausible iteration count" }
-        val salt = ByteArray(SALT_LENGTH).also(buffer::get)
-        val hintLength = buffer.short.toInt()
-        require(hintLength in 0..MAX_HINT_LENGTH * 4) { "Invalid hint length" }
-        buffer.position(buffer.position() + hintLength)
-        val sealed = ByteArray(buffer.remaining()).also(buffer::get)
-        val kek = passphraseKdf.deriveKey(passphrase, salt, iterations)
-        streamCrypto.decryptBytes(kek, sealed)
-    }.getOrNull()
+    fun decode(blob: ByteArray, passphrase: CharArray): ByteArray? = try {
+        runCatching {
+            val buffer = ByteBuffer.wrap(blob)
+            val magic = ByteArray(MAGIC.size).also(buffer::get)
+            require(magic.contentEquals(MAGIC)) { "Not a key backup" }
+            readVersion(buffer)
+            val iterations = buffer.int
+            require(iterations in 10_000..10_000_000) { "Implausible iteration count" }
+            val salt = ByteArray(SALT_LENGTH).also(buffer::get)
+            val hintLength = buffer.short.toInt()
+            require(hintLength in 0..MAX_HINT_LENGTH * 4) { "Invalid hint length" }
+            buffer.position(buffer.position() + hintLength)
+            val sealed = ByteArray(buffer.remaining()).also(buffer::get)
+            val kek = passphraseKdf.deriveKey(passphrase, salt, iterations)
+            try {
+                streamCrypto.decryptBytes(kek, sealed)
+            } finally {
+                kek.fill(0)
+            }
+        }.getOrNull()
+    } finally {
+        passphrase.fill('\u0000')
+    }
 
     private fun header(blob: ByteArray): ByteBuffer {
         val buffer = ByteBuffer.wrap(blob)
