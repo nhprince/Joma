@@ -242,6 +242,9 @@ class SyncRepositoryImpl(
         }
 
         if (captionRepairsQueued.size > repairsBefore) publishScheduler.kick()
+        if (!incremental && !reachedEnd) {
+            SafeLog.w(TAG, "Sync scan hit MAX_PAGES=$MAX_PAGES (${MAX_PAGES * PAGE_SIZE} docs); skipping stale-row pruning")
+        }
         val complete = reachedEnd && seenMessageIds.isNotEmpty()
         val result = finishSync(
             chatId, seenMessageIds, mappedBeforeScan, inserted, updated, locked,

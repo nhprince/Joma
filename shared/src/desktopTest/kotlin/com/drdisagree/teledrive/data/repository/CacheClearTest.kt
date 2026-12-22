@@ -53,6 +53,32 @@ class CacheClearTest {
     }
 
     @Test
+    fun `clearing thumbnails keeps thumbnail files while a transfer is running`() = runBlocking {
+        val thumb = File(workDir, "thumbnails/f1.jpg").apply {
+            parentFile.mkdirs()
+            writeBytes(ByteArray(8))
+        }
+        transfer(TransferState.RUNNING)
+
+        repository().clearThumbnails()
+
+        assertTrue(thumb.isFile)
+    }
+
+    @Test
+    fun `clearing thumbnails with nothing running removes thumbnail files`() = runBlocking {
+        val thumb = File(workDir, "thumbnails/f1.jpg").apply {
+            parentFile.mkdirs()
+            writeBytes(ByteArray(8))
+        }
+        transfer(TransferState.QUEUED)
+
+        repository().clearThumbnails()
+
+        assertFalse(thumb.exists())
+    }
+
+    @Test
     fun `a cache file that cannot be deleted keeps its row and the rest is still trimmed`() = runBlocking {
         val stuck = File(workDir, "stuck").apply {
             mkdirs()

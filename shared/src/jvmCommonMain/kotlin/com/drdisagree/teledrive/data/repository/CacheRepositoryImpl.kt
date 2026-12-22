@@ -43,6 +43,10 @@ class CacheRepositoryImpl(
     }
 
     override suspend fun clearThumbnails(): Unit = withContext(Dispatchers.IO) {
+        if (transferDao.hasRunning()) {
+            SafeLog.d(TAG, "Skipping thumbnail clear while a transfer is running")
+            return@withContext
+        }
         thumbnailDir().deleteRecursively()
         thumbnailDao.deleteAll()
         thumbnailMemoryCache.clear()

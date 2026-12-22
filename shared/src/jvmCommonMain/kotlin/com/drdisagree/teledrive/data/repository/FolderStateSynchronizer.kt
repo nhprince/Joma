@@ -84,7 +84,10 @@ class FolderStateSynchronizer(
         val staging = File(storagePaths.cacheDir, RemoteFolderState.FILE_NAME)
         val payload = FolderStateCodec.encode(state).toByteArray(Charsets.UTF_8)
         val sealed = if (driveKeys.shouldEncrypt(chatId)) {
-            seal(payload, chatId) ?: return
+            seal(payload, chatId) ?: run {
+                SafeLog.w(TAG, "Skipping folder state publish: encryption key missing for chat=$chatId")
+                return
+            }
         } else {
             payload
         }

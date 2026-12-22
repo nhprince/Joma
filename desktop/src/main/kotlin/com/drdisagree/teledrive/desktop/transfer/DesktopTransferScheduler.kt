@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.desktop.transfer
 
+import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.transfer.TransferDrainResult
 import com.drdisagree.teledrive.core.transfer.TransferQueueDrainer
@@ -28,7 +29,12 @@ class DesktopTransferScheduler(
                 while (requested.getAndSet(false)) {
                     while (drainer.drain(
                             isStopped = { false },
-                            onTerminalFailure = { }
+                            onTerminalFailure = { transfer ->
+                                SafeLog.w(
+                                    TAG,
+                                    "Transfer failed permanently: type=${transfer.type} name=${transfer.displayName} id=${transfer.id}"
+                                )
+                            }
                         ) == TransferDrainResult.INTERRUPTED
                     ) {
                         delay(RETRY_DELAY_SECONDS.seconds)
@@ -46,6 +52,7 @@ class DesktopTransferScheduler(
     }
 
     private companion object {
+        const val TAG = "DesktopTransferSched"
         const val RETRY_DELAY_SECONDS = 15
     }
 }

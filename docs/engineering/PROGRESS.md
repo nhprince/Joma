@@ -18,6 +18,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `ac858e5b` | [`51065754347`](https://github.com/nhprince/Joma/actions/runs/51065754347) | **Phase 1 Rebrand (`CORE-01`):** Joma branding (38 `strings.xml`), isolated data paths/DB (`joma.db`), warm yellow notebook theme; built `joma-android-debug` & `joma-windows-installers` | Done (4/4 green) |
 | `688ab540` | [`51072484771`](https://github.com/nhprince/Joma/actions/runs/51072484771) | **Batch 3:** `REL-04`, `REL-05`, `REL-06`, `REL-07b` | Done (4/4 green) |
 | `c93008c6` | [`51084710854`](https://github.com/nhprince/Joma/actions/runs/51084710854) | **Security Quick Wins:** `SEC-03`, `SEC-04`, `SEC-05`, `SEC-06` (core subset) (`5aa2db5f`, `5158a399`, `c93008c6`) | Done (4/4 green) |
+| `b3251dfa` | [`51105227312`](https://github.com/nhprince/Joma/actions/runs/51105227312) | **Product & DX Quick Wins:** `FIX-04`, `DX-03`, `DX-04` | Done (4/4 green) |
 
 ---
 
@@ -26,15 +27,15 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 ### 1. CI/CD & Developer Experience
 - [x] **DX-01** — Verify live Joma CI run on `origin/master` (all 4 jobs pass)
 - [x] **DX-02** — Manual `workflow_dispatch` smoke build with `build_artifacts: true` (run `51065754347` uploaded Android debug APK & Windows installers)
-- [ ] **DX-03** — Remove duplicate `implementation(libs.telephoto.zoomable)` and update stale `README.md` / `DesktopPreviewScreen.kt` KDoc
-- [ ] **DX-04** — Update `.github/workflows/release.yml` for Joma branding, strict failure checks, and protected environment secrets
+- [x] **DX-03** — Verified single `telephoto.zoomable` entry in `desktop/build.gradle.kts` & updated stale `DesktopPreviewScreen.kt` KDoc (`b3251dfa`)
+- [x] **DX-04** — Updated `.github/workflows/release.yml` for Joma branding, `environment: release`, and strict `KEYSTORE` secret check (`b3251dfa`)
 - [ ] **DX-05** — Add automated SBOM / license report step & `THIRD_PARTY_NOTICES.md`
 
 ### 2. Immediate Fixes
 - [x] **FIX-01** — Wrap `TransferExecutor.uploadInParts()` in `.failWhenIdle(messages.uploadStalled)` (`f430b8ed`)
 - [x] **FIX-02** — Delete plaintext `upload-thumbs` JPEGs in `finally` after preview upload (`f430b8ed`)
 - [x] **FIX-03** — `DesktopBackgroundPolicy` observes `MediaStreamServer` (`f430b8ed`)
-- [ ] **FIX-04** — Wire `onEditNote` in `DesktopPlatformScreens`
+- [x] **FIX-04** — Wire `onEditNote` in `DesktopPlatformScreens` & add text edit button in `DesktopPreviewScreen` (`b3251dfa`)
 - [x] **FIX-05** — Call `telegramClient.deleteLocalCopy()` in `FolderStateSynchronizer` & `IndexSnapshot` (`f430b8ed`)
 
 ### 3. Reliability & Data Integrity Hardening
