@@ -37,6 +37,6 @@ class AndroidLocalDataWiper(
 
         /** Import staging, logs, and generated previews; the key store is left alone. */
         val APP_DIRECTORIES = listOf("imports", "previews", "notes", "logs")
-        val CACHE_ENTRIES = listOf("drive-photos", "teledrive-log.txt", "joma-log.txt")
+        val CACHE_ENTRIES = listOf("drive-photos", "exports", "teledrive-log.txt", "joma-log.txt")
     }
 }

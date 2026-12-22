@@ -36,23 +36,35 @@ class DebugLogRecorder(private val storagePaths: AppStoragePaths) : LogSink {
     fun export(): File? = synchronized(lock) {
         val sources = listOf(previous, current).filter { it.isFile && it.length() > 0 }
         if (sources.isEmpty()) return null
-        val target = File(storagePaths.cacheDir, EXPORT_FILE)
-        target.outputStream().use { output ->
-            sources.forEach { source -> source.inputStream().use { it.copyTo(output) } }
+        val exportDir = File(storagePaths.cacheDir, EXPORT_DIR).apply { mkdirs() }
+        val target = File(exportDir, EXPORT_FILE)
+        target.bufferedWriter(Charsets.UTF_8).use { writer ->
+            sources.forEach { source ->
+                source.bufferedReader(Charsets.UTF_8).useLines { lines ->
+                    lines.forEach { line ->
+                        writer.write(DiagnosticRedactor.redact(line))
+                        writer.newLine()
+                    }
+                }
+            }
         }
         target
     }
 
     fun clear() = synchronized(lock) {
         directory.deleteRecursively()
+        File(storagePaths.cacheDir, EXPORT_DIR).deleteRecursively()
         File(storagePaths.cacheDir, EXPORT_FILE).delete()
+        File(storagePaths.cacheDir, LEGACY_EXPORT_FILE).delete()
     }
 
     private companion object {
         const val LOG_DIR = "logs"
-        const val CURRENT_FILE = "teledrive.log"
-        const val PREVIOUS_FILE = "teledrive.1.log"
-        const val EXPORT_FILE = "teledrive-log.txt"
+        const val EXPORT_DIR = "exports"
+        const val CURRENT_FILE = "joma.log"
+        const val PREVIOUS_FILE = "joma.1.log"
+        const val EXPORT_FILE = "joma-log.txt"
+        const val LEGACY_EXPORT_FILE = "teledrive-log.txt"
         const val MAX_FILE_BYTES = 1024L * 1024
     }
 }

@@ -59,4 +59,31 @@ class DebugLogRecorderTest {
         assertNull(recorder.export())
         assertEquals(false, File(root, "files/logs").exists())
     }
+
+    @Test
+    fun `exported log writes under exports dir and redacts sensitive values`() {
+        recorder.write(
+            'W',
+            "Auth",
+            "chatId=-1001234567890 token=supersecret123 path=C:\\Users\\Alice\\doc.txt unix=/home/bob/f.bin phone=+8801712345678 email=alice@example.com",
+            null
+        )
+
+        val exported = recorder.export()!!
+        val text = exported.readText()
+
+        assertEquals("exports", exported.parentFile.name)
+        assertEquals(false, text.contains("-1001234567890"))
+        assertEquals(false, text.contains("supersecret123"))
+        assertEquals(false, text.contains("Alice"))
+        assertEquals(false, text.contains("bob"))
+        assertEquals(false, text.contains("+8801712345678"))
+        assertEquals(false, text.contains("alice@example.com"))
+        assertTrue(text.contains("chatId=[REDACTED]"))
+        assertTrue(text.contains("token=[REDACTED]"))
+        assertTrue(text.contains("C:\\Users\\[USER]\\doc.txt"))
+        assertTrue(text.contains("/home/[USER]/f.bin"))
+        assertTrue(text.contains("[PHONE]"))
+        assertTrue(text.contains("[EMAIL]"))
+    }
 }
