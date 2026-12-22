@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">더보기</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">다운로드한 파일이 원본과 일치하지 않습니다. 다시 다운로드하세요.</string>
     <string name="transfer_error_unexpected">예기치 않은 오류로 전송이 중단되었습니다. 다시 시도하세요.</string>
     <string name="transfer_error_destination_full">다운로드 저장 위치의 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
-    <string name="transfer_error_cache_full">TeleDrive 임시 파일을 위한 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
+    <string name="transfer_error_cache_full">Joma 임시 파일을 위한 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
     <string name="transfer_error_upload_ended">업로드가 예기치 않게 종료되었습니다</string>
     <string name="transfer_error_upload_stalled">업로드가 응답하지 않습니다</string>
     <string name="transfer_error_upload_damaged">업로드한 파일이 원본과 일치하지 않습니다. 다시 시도하여 업로드하세요.</string>

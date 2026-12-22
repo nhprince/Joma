@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">その他の操作</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">ダウンロードしたファイルが元のファイルと一致しません。もう一度ダウンロードしてください。</string>
     <string name="transfer_error_unexpected">予期しないエラーにより転送が停止しました。もう一度お試しください。</string>
     <string name="transfer_error_destination_full">ダウンロード先の空き容量が不足しています。%1$s 必要です。</string>
-    <string name="transfer_error_cache_full">TeleDrive の一時ファイル用の空き容量が不足しています。%1$s 必要です。</string>
+    <string name="transfer_error_cache_full">Joma の一時ファイル用の空き容量が不足しています。%1$s 必要です。</string>
     <string name="transfer_error_upload_ended">アップロードが予期せず終了しました</string>
     <string name="transfer_error_upload_stalled">アップロードが応答しなくなりました</string>
     <string name="transfer_error_upload_damaged">アップロードされたファイルが元のファイルと一致しません。再試行してもう一度アップロードしてください。</string>

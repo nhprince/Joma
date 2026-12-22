@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">और विकल्प</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">डाउनलोड की गई फ़ाइल मूल फ़ाइल से मेल नहीं खाती। इसे फिर से डाउनलोड करके देखें।</string>
     <string name="transfer_error_unexpected">किसी गड़बड़ी की वजह से ट्रांसफ़र रुक गया। फिर कोशिश करें।</string>
     <string name="transfer_error_destination_full">जहां डाउनलोड सेव होते हैं वहां जगह कम है। %1$s चाहिए।</string>
-    <string name="transfer_error_cache_full">TeleDrive की अस्थायी फ़ाइलों के लिए जगह कम है। %1$s चाहिए।</string>
+    <string name="transfer_error_cache_full">Joma की अस्थायी फ़ाइलों के लिए जगह कम है। %1$s चाहिए।</string>
     <string name="transfer_error_upload_ended">अपलोड अचानक बंद हो गया</string>
     <string name="transfer_error_upload_stalled">अपलोड ने जवाब देना बंद कर दिया</string>
     <string name="transfer_error_upload_damaged">अपलोड मूल फ़ाइल से मेल नहीं खाया। इसे फिर से अपलोड करने के लिए दोबारा कोशिश करें।</string>

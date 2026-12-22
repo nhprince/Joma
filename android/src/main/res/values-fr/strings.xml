@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">Plus d\'actions</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">Le fichier téléchargé ne correspond pas à l\'original. Essayez de le télécharger à nouveau.</string>
     <string name="transfer_error_unexpected">Le transfert s\'est arrêté à cause d\'une erreur inattendue. Réessayez.</string>
     <string name="transfer_error_destination_full">Espace libre insuffisant à l\'emplacement des téléchargements. %1$s nécessaires.</string>
-    <string name="transfer_error_cache_full">Espace libre insuffisant pour les fichiers temporaires de TeleDrive. %1$s nécessaires.</string>
+    <string name="transfer_error_cache_full">Espace libre insuffisant pour les fichiers temporaires de Joma. %1$s nécessaires.</string>
     <string name="transfer_error_upload_ended">L\'importation s\'est arrêtée de façon inattendue</string>
     <string name="transfer_error_upload_stalled">L\'importation ne répond plus</string>
     <string name="transfer_error_upload_damaged">L\'importation ne correspond pas au fichier d\'origine. Réessayez pour l\'importer à nouveau.</string>

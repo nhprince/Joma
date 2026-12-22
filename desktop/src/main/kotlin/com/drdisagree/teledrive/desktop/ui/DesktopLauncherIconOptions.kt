@@ -41,7 +41,7 @@ object DesktopLauncherIconOptions : LauncherIconOptions {
         thread {
             val extension = IconFileEncoder.extensionFor(System.getProperty("os.name").orEmpty())
             val dialog = FileDialog(null as Frame?, "", FileDialog.SAVE)
-            dialog.file = "TeleDrive.$extension"
+            dialog.file = "Joma.$extension"
             dialog.isVisible = true
             val name = dialog.file ?: return@thread
             val target = File(

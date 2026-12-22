@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">المزيد من الإجراءات</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">الملف المنزّل لا يطابق الملف الأصلي. حاول تنزيله مجددًا.</string>
     <string name="transfer_error_unexpected">توقف النقل بسبب خطأ غير متوقع. حاول مجددًا.</string>
     <string name="transfer_error_destination_full">لا توجد مساحة كافية حيث تُحفظ التنزيلات. المطلوب %1$s.</string>
-    <string name="transfer_error_cache_full">لا توجد مساحة كافية لملفات TeleDrive المؤقتة. المطلوب %1$s.</string>
+    <string name="transfer_error_cache_full">لا توجد مساحة كافية لملفات Joma المؤقتة. المطلوب %1$s.</string>
     <string name="transfer_error_upload_ended">انتهى الرفع بشكل غير متوقع</string>
     <string name="transfer_error_upload_stalled">توقف الرفع عن الاستجابة</string>
     <string name="transfer_error_upload_damaged">الملف المرفوع لا يطابق الملف الأصلي. أعد المحاولة لرفعه مجددًا.</string>

@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">Інші дії</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">Завантажений файл не збігається з оригіналом. Спробуйте завантажити його ще раз.</string>
     <string name="transfer_error_unexpected">Передавання зупинилося через неочікувану помилку. Спробуйте ще раз.</string>
     <string name="transfer_error_destination_full">Недостатньо вільного місця там, де зберігаються завантаження. Потрібно %1$s.</string>
-    <string name="transfer_error_cache_full">Недостатньо вільного місця для тимчасових файлів TeleDrive. Потрібно %1$s.</string>
+    <string name="transfer_error_cache_full">Недостатньо вільного місця для тимчасових файлів Joma. Потрібно %1$s.</string>
     <string name="transfer_error_upload_ended">Вивантаження несподівано перервалося</string>
     <string name="transfer_error_upload_stalled">Вивантаження не відповідає</string>
     <string name="transfer_error_upload_damaged">Вивантажений файл не збігається з оригіналом. Повторіть спробу, щоб вивантажити його знову.</string>

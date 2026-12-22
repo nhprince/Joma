@@ -115,7 +115,7 @@ class SettingsRepositoryImpl(
             launcherIcon = enumOrDefault(this[PreferenceKeys.LAUNCHER_ICON], defaults.launcherIcon),
             themeColor = this[PreferenceKeys.THEME_COLOR]
                 ?.let { runCatching { enumValueOf<ThemeColor>(it) }.getOrNull() }
-                ?: ThemeColor.BLUE.takeIf { this[PreferenceKeys.DYNAMIC_COLOR] == false },
+                ?: ThemeColor.YELLOW.takeIf { this[PreferenceKeys.DYNAMIC_COLOR] == false },
             themeStyle = enumOrDefault(this[PreferenceKeys.THEME_STYLE], defaults.themeStyle),
             pureBlack = this[PreferenceKeys.PURE_BLACK] ?: defaults.pureBlack,
             liquidGlass = this[PreferenceKeys.LIQUID_GLASS] ?: defaults.liquidGlass,

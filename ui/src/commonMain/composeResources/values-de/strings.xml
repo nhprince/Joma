@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">Gesichert</string>
     <string name="app_drive_recreated">Ihr Laufwerk wurde in Telegram gelöscht, daher wurde ein neues, leeres Laufwerk erstellt</string>
     <string name="app_no_results">Keine Ergebnisse</string>
@@ -172,8 +172,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Auf diesem Gerät ist keine Displaysperre verfügbar. Wird entsperrt.</string>
-    <string name="lock_prompt_title">TeleDrive entsperren</string>
-    <string name="lock_screen_title">TeleDrive ist gesperrt</string>
+    <string name="lock_prompt_title">Joma entsperren</string>
+    <string name="lock_screen_title">Joma ist gesperrt</string>
     <string name="lock_too_many_attempts">Zu viele Versuche. Versuchen Sie es später erneut.</string>
     <string name="lock_unlock">Entsperren</string>
     <string name="session_broken_action">Erneut anmelden</string>
@@ -202,7 +202,7 @@
     <string name="onboarding_api_id">API-ID</string>
     <string name="onboarding_api_id_number">API-ID muss eine Zahl sein</string>
     <string name="onboarding_choose_api_dev_tools">Wählen Sie &quot;API development tools&quot; und erstellen Sie eine App. Der Name ist egal.</string>
-    <string name="onboarding_copy_api_keys">Kopieren Sie api_id und api_hash in TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">Kopieren Sie api_id und api_hash in Joma.</string>
     <string name="onboarding_get_api_keys">API-Schlüssel erhalten</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">Einmalige Einrichtung. Ihre Schlüssel bleiben verschlüsselt auf diesem Gerät.</string>
@@ -266,7 +266,7 @@
     <string name="onboarding_allow_media">Medienzugriff erlauben</string>
     <string name="onboarding_files_access_covers_documents">Der Zugriff auf alle Dateien umfasst Dokumente, Downloads und Ordner auf der SD-Karte. Ohne ihn können diese Ordner nicht gesichert werden.</string>
     <string name="onboarding_storage_access">Speicherzugriff</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive braucht Zugriff auf Ihre Medien und Dateien, um sie zu sichern, und auf Benachrichtigungen, um den Übertragungsfortschritt anzuzeigen.</string>
+    <string name="onboarding_teledrive_needs_media_files">Joma braucht Zugriff auf Ihre Medien und Dateien, um sie zu sichern, und auf Benachrichtigungen, um den Übertragungsfortschritt anzuzeigen.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d Dateien in diesem Kanal</string>
@@ -275,7 +275,7 @@
     <string name="onboarding_drive_ready">Ihr Laufwerk ist bereit</string>
     <string name="onboarding_looking_for_drives">Ihre Laufwerke werden gesucht</string>
     <string name="onboarding_no_drive_yet">Es konnte kein Laufwerk erstellt werden</string>
-    <string name="onboarding_pick_drive_desc">Ihr Konto hat bereits TeleDrive-Kanäle. Wählen Sie den aus, der auf diesem Gerät geöffnet werden soll; in den Einstellungen können Sie wechseln oder weitere hinzufügen.</string>
+    <string name="onboarding_pick_drive_desc">Ihr Konto hat bereits Joma-Kanäle. Wählen Sie den aus, der auf diesem Gerät geöffnet werden soll; in den Einstellungen können Sie wechseln oder weitere hinzufügen.</string>
     <string name="onboarding_single_drive_desc">Dateien werden in diesem privaten Kanal Ihres Kontos gesichert. Weitere Laufwerke können Sie später in den Einstellungen hinzufügen.</string>
 
     <!-- Onboarding: backup setup -->
@@ -643,7 +643,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Erstellen Sie eines, und TeleDrive speichert Ihre Dateien in diesem privaten Kanal.</string>
+    <string name="channels_create_one_teledrive_store">Erstellen Sie eines, und Joma speichert Ihre Dateien in diesem privaten Kanal.</string>
     <string name="channels_creates_private_channel_account">Erstellt einen privaten Kanal in Ihrem Konto. Der Name hilft Ihnen, Ihre Laufwerke zu unterscheiden.</string>
     <string name="channels_creating_drive">Laufwerk wird erstellt</string>
     <string name="channels_delete_confirm_hint">Geben Sie %1$s zur Bestätigung ein</string>
@@ -703,7 +703,7 @@
     <string name="settings_rebuild_index_telegram">Index aus Telegram neu erstellen</string>
     <string name="settings_removes_session_stored_api">Entfernt die Sitzung und die gespeicherten API-Zugangsdaten</string>
     <string name="settings_restores_file_list">Stellt die Dateiliste aus Ihrem Speicherkanal wieder her</string>
-    <string name="settings_shown_channels_private_owned">Angezeigte Kanäle sind privat, gehören Ihnen und heißen TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Angezeigte Kanäle sind privat, gehören Ihnen und heißen Joma.</string>
     <string name="settings_state_connected">Verbunden</string>
     <string name="settings_state_connecting">Verbindung wird hergestellt</string>
     <string name="settings_state_syncing">Wird synchronisiert</string>
@@ -752,7 +752,7 @@
     <string name="settings_clear_cache_action">Cache leeren</string>
     <string name="settings_clear_cache_title">Cache leeren?</string>
     <string name="settings_download_location">Download-Speicherort</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">Download-Speicherort zurücksetzen</string>
     <string name="settings_free_up_subtitle">%1$s an gesicherten Dateien lokal gespeichert</string>
     <string name="settings_free_up_none">Keine gesicherten Dateien belegen lokalen Speicher</string>
@@ -761,7 +761,7 @@
     <string name="settings_free_up_space_started">Speicherplatz wird im Hintergrund freigegeben</string>
     <string name="settings_free_up_space_title">%1$s freigeben?</string>
     <string name="settings_keep_folder_structure">Ordnerstruktur beibehalten</string>
-    <string name="settings_keep_folder_structure_summary">Erstellt beim Herunterladen Ihre TeleDrive-Ordner neu. Wenn aus, werden Dateien direkt im TeleDrive-Ordner gespeichert.</string>
+    <string name="settings_keep_folder_structure_summary">Erstellt beim Herunterladen Ihre Joma-Ordner neu. Wenn aus, werden Dateien direkt im Joma-Ordner gespeichert.</string>
     <string name="settings_auto_download">Beim Öffnen automatisch herunterladen</string>
     <string name="settings_auto_download_wifi_only">Nur über WLAN automatisch herunterladen</string>
     <string name="settings_delete_after_upload">Lokale Kopie nach der Sicherung löschen</string>
@@ -839,7 +839,7 @@
     <string name="settings_pure_black">Reines Schwarz</string>
     <string name="settings_pure_black_summary">Schwarzen Hintergrund im dunklen Modus verwenden.</string>
     <string name="settings_app_icon_note_android">Manche Launcher entfernen die Verknüpfung auf dem Startbildschirm, wenn sich das Symbol ändert.</string>
-    <string name="settings_app_icon_note_desktop">Ändert das Fenster- und Taskleistensymbol, während TeleDrive läuft.</string>
+    <string name="settings_app_icon_note_desktop">Ändert das Fenster- und Taskleistensymbol, während Joma läuft.</string>
     <string name="settings_export_icon">Symbol exportieren</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_light">Hell</string>
@@ -958,9 +958,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">Erforderlich, um Dokumente, Downloads und Ordner auf der SD-Karte zu sichern</string>
     <string name="permission_all_files_title">Zugriff auf alle Dateien</string>
-    <string name="permission_battery_rationale">Hält Uploads und Synchronisierung am Laufen, nachdem Sie TeleDrive geschlossen haben</string>
+    <string name="permission_battery_rationale">Hält Uploads und Synchronisierung am Laufen, nachdem Sie Joma geschlossen haben</string>
     <string name="permission_battery_title">Uneingeschränkte Akkunutzung</string>
-    <string name="permission_missing_message">TeleDrive kann ohne Berechtigung nicht auf Ihre %1$s zugreifen.</string>
+    <string name="permission_missing_message">Joma kann ohne Berechtigung nicht auf Ihre %1$s zugreifen.</string>
     <string name="permission_not_allowed">Nicht erlaubt \u00b7 %1$s</string>
     <string name="permission_notifications_rationale">Zeigt den Fortschritt von Übertragungen und Sicherungen an</string>
     <string name="permission_notifications_title">Benachrichtigungen</string>

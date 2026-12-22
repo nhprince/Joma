@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">Weitere Aktionen</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">Die heruntergeladene Datei stimmt nicht mit dem Original überein. Laden Sie sie erneut herunter.</string>
     <string name="transfer_error_unexpected">Die Übertragung wurde wegen eines unerwarteten Fehlers gestoppt. Versuchen Sie es erneut.</string>
     <string name="transfer_error_destination_full">Nicht genug freier Speicher am Download-Speicherort. Benötigt: %1$s.</string>
-    <string name="transfer_error_cache_full">Nicht genug freier Speicher für die temporären Dateien von TeleDrive. Benötigt: %1$s.</string>
+    <string name="transfer_error_cache_full">Nicht genug freier Speicher für die temporären Dateien von Joma. Benötigt: %1$s.</string>
     <string name="transfer_error_upload_ended">Upload unerwartet beendet</string>
     <string name="transfer_error_upload_stalled">Upload reagiert nicht mehr</string>
     <string name="transfer_error_upload_damaged">Der Upload stimmte nicht mit der Originaldatei überein. Wiederholen Sie ihn, um die Datei erneut hochzuladen.</string>

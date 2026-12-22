@@ -10,7 +10,7 @@ val ThemeColor.seedColor: Color
         ThemeColor.AUTO, ThemeColor.BLUE -> Color(0xFF2397FB)
         ThemeColor.TEAL -> Color(0xFF009688)
         ThemeColor.GREEN -> Color(0xFF4CAF50)
-        ThemeColor.YELLOW -> Color(0xFFFFC107)
+        ThemeColor.YELLOW -> Color(0xFFC89600)
         ThemeColor.ORANGE -> Color(0xFFF57C00)
         ThemeColor.RED -> Color(0xFFE53935)
         ThemeColor.PINK -> Color(0xFFEC407A)

@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">עוד פעולות</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">הקובץ שהורד לא תואם למקור. נסו להוריד אותו שוב.</string>
     <string name="transfer_error_unexpected">ההעברה נעצרה בגלל שגיאה לא צפויה. נסו שוב.</string>
     <string name="transfer_error_destination_full">אין מספיק מקום פנוי במקום שבו נשמרות ההורדות. נדרש %1$s.</string>
-    <string name="transfer_error_cache_full">אין מספיק מקום פנוי לקבצים הזמניים של TeleDrive. נדרש %1$s.</string>
+    <string name="transfer_error_cache_full">אין מספיק מקום פנוי לקבצים הזמניים של Joma. נדרש %1$s.</string>
     <string name="transfer_error_upload_ended">ההעלאה הסתיימה באופן לא צפוי</string>
     <string name="transfer_error_upload_stalled">ההעלאה הפסיקה להגיב</string>
     <string name="transfer_error_upload_damaged">ההעלאה לא תאמה לקובץ המקורי. נסו להעלות אותו שוב.</string>

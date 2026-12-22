@@ -95,8 +95,8 @@ class DesktopAutoStart {
         private const val TAG = "DesktopAutoStart"
         private const val APP_PATH_PROPERTY = "jpackage.app-path"
         private const val RUN_KEY = "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
-        private const val ENTRY_NAME = "TeleDrive"
+        private const val ENTRY_NAME = "Joma"
         private const val MAC_LABEL = "com.drdisagree.teledrive"
-        private const val LINUX_ENTRY = "teledrive.desktop"
+        private const val LINUX_ENTRY = "joma.desktop"
     }
 }

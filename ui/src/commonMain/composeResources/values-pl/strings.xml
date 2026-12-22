@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">Kopia zapasowa utworzona</string>
     <string name="app_drive_recreated">Twój dysk został usunięty w Telegramie, więc utworzono nowy, pusty</string>
     <string name="app_no_results">Brak wyników</string>
@@ -212,8 +212,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Blokada ekranu jest niedostępna na tym urządzeniu. Odblokowywanie.</string>
-    <string name="lock_prompt_title">Odblokuj TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive jest zablokowany</string>
+    <string name="lock_prompt_title">Odblokuj Joma</string>
+    <string name="lock_screen_title">Joma jest zablokowany</string>
     <string name="lock_too_many_attempts">Zbyt wiele prób. Spróbuj później.</string>
     <string name="lock_unlock">Odblokuj</string>
     <string name="session_broken_action">Zaloguj się ponownie</string>
@@ -242,7 +242,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">API ID musi być liczbą</string>
     <string name="onboarding_choose_api_dev_tools">Wybierz „API development tools” i utwórz aplikację. Nazwa może być dowolna.</string>
-    <string name="onboarding_copy_api_keys">Skopiuj api_id i api_hash do TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">Skopiuj api_id i api_hash do Joma.</string>
     <string name="onboarding_get_api_keys">Zdobądź klucze API</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">Jednorazowa konfiguracja. Klucze zostają na tym urządzeniu, zaszyfrowane.</string>
@@ -306,7 +306,7 @@
     <string name="onboarding_allow_media">Zezwól na dostęp do multimediów</string>
     <string name="onboarding_files_access_covers_documents">Dostęp do wszystkich plików obejmuje dokumenty, pobrane pliki i foldery na karcie SD. Bez niego nie da się utworzyć kopii zapasowej tych folderów.</string>
     <string name="onboarding_storage_access">Dostęp do pamięci</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive potrzebuje dostępu do multimediów i plików, aby tworzyć ich kopię zapasową, oraz powiadomień, aby pokazywać postęp przesyłania.</string>
+    <string name="onboarding_teledrive_needs_media_files">Joma potrzebuje dostępu do multimediów i plików, aby tworzyć ich kopię zapasową, oraz powiadomień, aby pokazywać postęp przesyłania.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">Plików w tym kanale: %1$d</string>
@@ -315,7 +315,7 @@
     <string name="onboarding_drive_ready">Twój dysk jest gotowy</string>
     <string name="onboarding_looking_for_drives">Szukam Twoich dysków</string>
     <string name="onboarding_no_drive_yet">Nie udało się utworzyć dysku</string>
-    <string name="onboarding_pick_drive_desc">Twoje konto ma już kanały TeleDrive. Wybierz ten, który chcesz otworzyć na tym urządzeniu; możesz zmienić go lub dodać kolejne w Ustawieniach.</string>
+    <string name="onboarding_pick_drive_desc">Twoje konto ma już kanały Joma. Wybierz ten, który chcesz otworzyć na tym urządzeniu; możesz zmienić go lub dodać kolejne w Ustawieniach.</string>
     <string name="onboarding_single_drive_desc">Kopia zapasowa plików trafia do tego prywatnego kanału na Twoim koncie. Więcej dysków możesz dodać później w Ustawieniach.</string>
 
     <!-- Onboarding: backup setup -->
@@ -687,7 +687,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Utwórz go, a TeleDrive będzie przechowywać Twoje pliki w tym prywatnym kanale.</string>
+    <string name="channels_create_one_teledrive_store">Utwórz go, a Joma będzie przechowywać Twoje pliki w tym prywatnym kanale.</string>
     <string name="channels_creates_private_channel_account">Tworzy prywatny kanał na Twoim koncie. Nazwa pomaga odróżnić dyski.</string>
     <string name="channels_creating_drive">Tworzenie dysku</string>
     <string name="channels_delete_confirm_hint">Wpisz %1$s, aby potwierdzić</string>
@@ -747,7 +747,7 @@
     <string name="settings_rebuild_index_telegram">Odbuduj indeks z Telegrama</string>
     <string name="settings_removes_session_stored_api">Usuwa sesję i zapisane dane API</string>
     <string name="settings_restores_file_list">Przywraca listę plików z kanału przechowywania</string>
-    <string name="settings_shown_channels_private_owned">Pokazane kanały są prywatne, należą do Ciebie i mają nazwę TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Pokazane kanały są prywatne, należą do Ciebie i mają nazwę Joma.</string>
     <string name="settings_state_connected">Połączono</string>
     <string name="settings_state_connecting">Łączenie</string>
     <string name="settings_state_syncing">Synchronizacja</string>
@@ -796,7 +796,7 @@
     <string name="settings_clear_cache_action">Wyczyść pamięć podręczną</string>
     <string name="settings_clear_cache_title">Wyczyścić pamięć podręczną?</string>
     <string name="settings_download_location">Miejsce pobierania</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">Przywróć domyślne miejsce pobierania</string>
     <string name="settings_free_up_subtitle">%1$s plików z kopią zapisanych lokalnie</string>
     <string name="settings_free_up_none">Żadne pliki z kopią nie zajmują miejsca lokalnie</string>
@@ -805,7 +805,7 @@
     <string name="settings_free_up_space_started">Zwalnianie miejsca w tle</string>
     <string name="settings_free_up_space_title">Zwolnić %1$s?</string>
     <string name="settings_keep_folder_structure">Zachowaj strukturę folderów</string>
-    <string name="settings_keep_folder_structure_summary">Odtwarza foldery TeleDrive przy pobieraniu. Gdy wyłączone, pliki trafiają bezpośrednio do folderu TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Odtwarza foldery Joma przy pobieraniu. Gdy wyłączone, pliki trafiają bezpośrednio do folderu Joma.</string>
     <string name="settings_auto_download">Automatyczne pobieranie przy otwieraniu</string>
     <string name="settings_auto_download_wifi_only">Automatyczne pobieranie tylko przez Wi-Fi</string>
     <string name="settings_delete_after_upload">Usuń kopię lokalną po utworzeniu kopii zapasowej</string>
@@ -883,7 +883,7 @@
     <string name="settings_pure_black">Czysta czerń</string>
     <string name="settings_pure_black_summary">Czarne tło w trybie ciemnym.</string>
     <string name="settings_app_icon_note_android">Niektóre launchery usuwają skrót z ekranu głównego, gdy zmienia się ikona.</string>
-    <string name="settings_app_icon_note_desktop">Zmienia ikonę okna i paska zadań, gdy TeleDrive działa.</string>
+    <string name="settings_app_icon_note_desktop">Zmienia ikonę okna i paska zadań, gdy Joma działa.</string>
     <string name="settings_export_icon">Eksportuj ikonę</string>
     <string name="theme_dark">Ciemny</string>
     <string name="theme_light">Jasny</string>
@@ -1002,9 +1002,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">Potrzebne do kopii zapasowej dokumentów, pobranych plików i folderów na karcie SD</string>
     <string name="permission_all_files_title">Dostęp do wszystkich plików</string>
-    <string name="permission_battery_rationale">Przesyłanie i synchronizacja działają po zamknięciu TeleDrive</string>
+    <string name="permission_battery_rationale">Przesyłanie i synchronizacja działają po zamknięciu Joma</string>
     <string name="permission_battery_title">Nieograniczone użycie baterii</string>
-    <string name="permission_missing_message">TeleDrive nie może bez uprawnień odczytać tych elementów: %1$s.</string>
+    <string name="permission_missing_message">Joma nie może bez uprawnień odczytać tych elementów: %1$s.</string>
     <string name="permission_not_allowed">Niedozwolone \u00b7 %1$s</string>
     <string name="permission_notifications_rationale">Pokazuje postęp transferów i kopii zapasowej</string>
     <string name="permission_notifications_title">Powiadomienia</string>

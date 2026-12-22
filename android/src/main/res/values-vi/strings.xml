@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">Thao tác khác</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">Tệp đã tải xuống không khớp với tệp gốc. Hãy thử tải xuống lại.</string>
     <string name="transfer_error_unexpected">Lượt truyền đã dừng do lỗi không mong muốn. Hãy thử lại.</string>
     <string name="transfer_error_destination_full">Không đủ dung lượng trống ở nơi lưu tải xuống. Cần %1$s.</string>
-    <string name="transfer_error_cache_full">Không đủ dung lượng trống cho tệp tạm của TeleDrive. Cần %1$s.</string>
+    <string name="transfer_error_cache_full">Không đủ dung lượng trống cho tệp tạm của Joma. Cần %1$s.</string>
     <string name="transfer_error_upload_ended">Tải lên kết thúc bất ngờ</string>
     <string name="transfer_error_upload_stalled">Tải lên không phản hồi</string>
     <string name="transfer_error_upload_damaged">Bản tải lên không khớp với tệp gốc. Hãy thử lại để tải lên lần nữa.</string>

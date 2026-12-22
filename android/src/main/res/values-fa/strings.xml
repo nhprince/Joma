@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">کارهای بیشتر</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">فایل بارگیری‌شده با فایل اصلی یکسان نیست. دوباره بارگیری کنید.</string>
     <string name="transfer_error_unexpected">انتقال به دلیل یک خطای غیرمنتظره متوقف شد. دوباره امتحان کنید.</string>
     <string name="transfer_error_destination_full">در محل ذخیره بارگیری‌ها فضای کافی نیست. %1$s لازم است.</string>
-    <string name="transfer_error_cache_full">برای فایل‌های موقت TeleDrive فضای کافی نیست. %1$s لازم است.</string>
+    <string name="transfer_error_cache_full">برای فایل‌های موقت Joma فضای کافی نیست. %1$s لازم است.</string>
     <string name="transfer_error_upload_ended">بارگذاری به‌طور غیرمنتظره پایان یافت</string>
     <string name="transfer_error_upload_stalled">بارگذاری دیگر پاسخ نمی‌دهد</string>
     <string name="transfer_error_upload_damaged">فایل بارگذاری‌شده با فایل اصلی یکسان نبود. برای بارگذاری دوباره، تلاش دوباره را بزنید.</string>

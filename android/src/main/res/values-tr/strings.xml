@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">Diğer işlemler</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">İndirilen dosya orijinaliyle eşleşmiyor. Tekrar indirmeyi deneyin.</string>
     <string name="transfer_error_unexpected">Aktarım beklenmedik bir hata nedeniyle durdu. Tekrar deneyin.</string>
     <string name="transfer_error_destination_full">İndirmelerin kaydedildiği yerde yeterli boş alan yok. %1$s gerekli.</string>
-    <string name="transfer_error_cache_full">TeleDrive\'ın geçici dosyaları için yeterli boş alan yok. %1$s gerekli.</string>
+    <string name="transfer_error_cache_full">Joma\'ın geçici dosyaları için yeterli boş alan yok. %1$s gerekli.</string>
     <string name="transfer_error_upload_ended">Yükleme beklenmedik şekilde sona erdi</string>
     <string name="transfer_error_upload_stalled">Yükleme yanıt vermeyi durdurdu</string>
     <string name="transfer_error_upload_damaged">Yüklenen dosya orijinaliyle eşleşmedi. Yeniden yüklemek için tekrar deneyin.</string>

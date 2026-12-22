@@ -72,6 +72,6 @@ abstract class TeleDriveDatabase : RoomDatabase() {
     abstract fun captionOverrideDao(): CaptionOverrideDao
 
     companion object {
-        const val NAME = "teledrive.db"
+        const val NAME = "joma.db"
     }
 }

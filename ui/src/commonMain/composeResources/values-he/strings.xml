@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">מגובה</string>
     <string name="app_drive_recreated">הכונן שלך נמחק ב־Telegram, אז נוצר כונן ריק חדש</string>
     <string name="app_no_results">אין תוצאות</string>
@@ -172,8 +172,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">נעילת המסך אינה זמינה במכשיר הזה. פותח נעילה.</string>
-    <string name="lock_prompt_title">פתיחת TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive נעולה</string>
+    <string name="lock_prompt_title">פתיחת Joma</string>
+    <string name="lock_screen_title">Joma נעולה</string>
     <string name="lock_too_many_attempts">יותר מדי ניסיונות. נסה שוב מאוחר יותר.</string>
     <string name="lock_unlock">פתיחת נעילה</string>
     <string name="session_broken_action">התחברות מחדש</string>
@@ -202,7 +202,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">API ID חייב להיות מספר</string>
     <string name="onboarding_choose_api_dev_tools">בחר &quot;API development tools&quot; וצור אפליקציה. כל שם עובד.</string>
-    <string name="onboarding_copy_api_keys">העתק את ה־api_id וה־api_hash לתוך TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">העתק את ה־api_id וה־api_hash לתוך Joma.</string>
     <string name="onboarding_get_api_keys">קבל את מפתחות ה-API שלך</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">הגדרה חד־פעמית. המפתחות שלך נשארים במכשיר הזה, מוצפנים.</string>
@@ -266,7 +266,7 @@
     <string name="onboarding_allow_media">אישור גישה למדיה</string>
     <string name="onboarding_files_access_covers_documents">גישה לכל הקבצים מכסה מסמכים, הורדות ותיקיות בכרטיס SD. בלי זה אי אפשר לגבות את התיקיות האלה.</string>
     <string name="onboarding_storage_access">גישה לאחסון</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive צריך את המדיה והקבצים שלך כדי לגבות אותם, והתראות כדי להציג את התקדמות ההעברות.</string>
+    <string name="onboarding_teledrive_needs_media_files">Joma צריך את המדיה והקבצים שלך כדי לגבות אותם, והתראות כדי להציג את התקדמות ההעברות.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d קבצים בערוץ הזה</string>
@@ -275,7 +275,7 @@
     <string name="onboarding_drive_ready">הכונן שלך מוכן</string>
     <string name="onboarding_looking_for_drives">מחפש את הכוננים שלך</string>
     <string name="onboarding_no_drive_yet">לא ניתן היה ליצור כונן</string>
-    <string name="onboarding_pick_drive_desc">בחשבון שלך כבר יש ערוצי TeleDrive. בחר את הערוץ שייפתח במכשיר הזה; אפשר להחליף או להוסיף עוד בהגדרות.</string>
+    <string name="onboarding_pick_drive_desc">בחשבון שלך כבר יש ערוצי Joma. בחר את הערוץ שייפתח במכשיר הזה; אפשר להחליף או להוסיף עוד בהגדרות.</string>
     <string name="onboarding_single_drive_desc">קבצים מגובים לערוץ הפרטי הזה בחשבון שלך. אפשר להוסיף עוד כוננים בהמשך בהגדרות.</string>
 
     <!-- Onboarding: backup setup -->
@@ -643,7 +643,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">צור אחד ו-TeleDrive ישמור את הקבצים שלך בערוץ הפרטי הזה.</string>
+    <string name="channels_create_one_teledrive_store">צור אחד ו-Joma ישמור את הקבצים שלך בערוץ הפרטי הזה.</string>
     <string name="channels_creates_private_channel_account">יוצר ערוץ פרטי בחשבון שלך. השם עוזר לך להבדיל בין הכוננים.</string>
     <string name="channels_creating_drive">יוצר כונן</string>
     <string name="channels_delete_confirm_hint">הקלד %1$s כדי לאשר</string>
@@ -703,7 +703,7 @@
     <string name="settings_rebuild_index_telegram">בניית אינדקס מחדש מ־Telegram</string>
     <string name="settings_removes_session_stored_api">מסיר את ההפעלה ואת פרטי ה־API השמורים</string>
     <string name="settings_restores_file_list">משחזר את רשימת הקבצים מערוץ האחסון שלך</string>
-    <string name="settings_shown_channels_private_owned">הערוצים המוצגים פרטיים, בבעלותך, ונקראים TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">הערוצים המוצגים פרטיים, בבעלותך, ונקראים Joma.</string>
     <string name="settings_state_connected">מחובר</string>
     <string name="settings_state_connecting">מתחבר</string>
     <string name="settings_state_syncing">מסנכרן</string>
@@ -752,7 +752,7 @@
     <string name="settings_clear_cache_action">ניקוי מטמון</string>
     <string name="settings_clear_cache_title">לנקות מטמון?</string>
     <string name="settings_download_location">מיקום הורדה</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">איפוס מיקום הורדה</string>
     <string name="settings_free_up_subtitle">%1$s של קבצים מגובים מאוחסנים מקומית</string>
     <string name="settings_free_up_none">אין קבצים מגובים שתופסים מקום במכשיר</string>
@@ -761,7 +761,7 @@
     <string name="settings_free_up_space_started">מפנה מקום ברקע</string>
     <string name="settings_free_up_space_title">לפנות %1$s?</string>
     <string name="settings_keep_folder_structure">שמירת מבנה תיקיות</string>
-    <string name="settings_keep_folder_structure_summary">משחזר את תיקיות ה־TeleDrive שלך בהורדה. כשהאפשרות כבויה, קבצים נשמרים ישירות בתיקיית TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">משחזר את תיקיות ה־Joma שלך בהורדה. כשהאפשרות כבויה, קבצים נשמרים ישירות בתיקיית Joma.</string>
     <string name="settings_auto_download">הורדה אוטומטית בעת פתיחה</string>
     <string name="settings_auto_download_wifi_only">הורדה אוטומטית רק ב־Wi-Fi</string>
     <string name="settings_delete_after_upload">מחק עותק מקומי אחרי גיבוי</string>
@@ -839,7 +839,7 @@
     <string name="settings_pure_black">שחור מוחלט</string>
     <string name="settings_pure_black_summary">השתמש ברקע שחור במצב כהה.</string>
     <string name="settings_app_icon_note_android">חלק מהמשגרים מסירים את קיצור הדרך במסך הבית כשהאייקון משתנה.</string>
-    <string name="settings_app_icon_note_desktop">משנה את סמל החלון ושורת המשימות בזמן ש־TeleDrive פועלת.</string>
+    <string name="settings_app_icon_note_desktop">משנה את סמל החלון ושורת המשימות בזמן ש־Joma פועלת.</string>
     <string name="settings_export_icon">ייצא סמל</string>
     <string name="theme_dark">כהה</string>
     <string name="theme_light">בהיר</string>
@@ -958,9 +958,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">נדרש כדי לגבות מסמכים, הורדות ותיקיות בכרטיס SD</string>
     <string name="permission_all_files_title">גישה לכל הקבצים</string>
-    <string name="permission_battery_rationale">שומר על המשך ההעלאות והסנכרון אחרי סגירת TeleDrive</string>
+    <string name="permission_battery_rationale">שומר על המשך ההעלאות והסנכרון אחרי סגירת Joma</string>
     <string name="permission_battery_title">שימוש בסוללה בלי הגבלה</string>
-    <string name="permission_missing_message">TeleDrive לא יכול לקרוא את %1$s שלך בלי הרשאה.</string>
+    <string name="permission_missing_message">Joma לא יכול לקרוא את %1$s שלך בלי הרשאה.</string>
     <string name="permission_not_allowed">לא מותר \\u00b7 %1$s</string>
     <string name="permission_notifications_rationale">מציג התקדמות העברות וגיבוי</string>
     <string name="permission_notifications_title">התראות</string>

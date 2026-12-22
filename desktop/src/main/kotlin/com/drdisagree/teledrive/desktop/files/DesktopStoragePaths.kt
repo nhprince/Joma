@@ -16,7 +16,7 @@ class DesktopStoragePaths : AppStoragePaths {
             else -> System.getenv("XDG_DATA_HOME")?.let(::File)
                 ?: File(home, ".local/share")
         }
-        File(base, "TeleDrive").apply { mkdirs() }
+        File(base, "Joma").apply { mkdirs() }
     }
 
     override val filesDir: File

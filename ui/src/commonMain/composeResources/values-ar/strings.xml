@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">تم النسخ الاحتياطي</string>
     <string name="app_drive_recreated">حُذف محرك الأقراص في Telegram، لذا أُنشئ محرك جديد فارغ</string>
     <string name="app_no_results">لا توجد نتائج</string>
@@ -252,8 +252,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">قفل الشاشة غير متاح على هذا الجهاز. جارٍ فتح القفل.</string>
-    <string name="lock_prompt_title">فتح قفل TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive مقفل</string>
+    <string name="lock_prompt_title">فتح قفل Joma</string>
+    <string name="lock_screen_title">Joma مقفل</string>
     <string name="lock_too_many_attempts">محاولات كثيرة جدًا. حاول لاحقًا.</string>
     <string name="lock_unlock">فتح القفل</string>
     <string name="session_broken_action">سجّل الدخول مجددًا</string>
@@ -282,7 +282,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">يجب أن يكون API ID رقمًا</string>
     <string name="onboarding_choose_api_dev_tools">اختر &quot;API development tools&quot; وأنشئ تطبيقًا. أي اسم يفي بالغرض.</string>
-    <string name="onboarding_copy_api_keys">انسخ api_id و api_hash إلى TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">انسخ api_id و api_hash إلى Joma.</string>
     <string name="onboarding_get_api_keys">احصل على مفاتيح API</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">إعداد لمرة واحدة. تبقى مفاتيحك على هذا الجهاز مشفرة.</string>
@@ -346,7 +346,7 @@
     <string name="onboarding_allow_media">السماح بالوصول إلى الوسائط</string>
     <string name="onboarding_files_access_covers_documents">يشمل الوصول إلى كل الملفات المستندات والتنزيلات ومجلدات بطاقة SD. بدونه لا يمكن نسخ هذه المجلدات احتياطيًا.</string>
     <string name="onboarding_storage_access">الوصول إلى التخزين</string>
-    <string name="onboarding_teledrive_needs_media_files">يحتاج TeleDrive إلى وسائطك وملفاتك لنسخها احتياطيًا، وإلى الإشعارات لعرض تقدم النقل.</string>
+    <string name="onboarding_teledrive_needs_media_files">يحتاج Joma إلى وسائطك وملفاتك لنسخها احتياطيًا، وإلى الإشعارات لعرض تقدم النقل.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d ملف في هذه القناة</string>
@@ -355,7 +355,7 @@
     <string name="onboarding_drive_ready">محرك الأقراص جاهز</string>
     <string name="onboarding_looking_for_drives">جارٍ البحث عن محركات الأقراص</string>
     <string name="onboarding_no_drive_yet">تعذر إنشاء محرك أقراص</string>
-    <string name="onboarding_pick_drive_desc">لدى حسابك قنوات TeleDrive بالفعل. اختر القناة التي ستفتحها على هذا الجهاز؛ يمكنك التبديل أو إضافة المزيد لاحقًا من الإعدادات.</string>
+    <string name="onboarding_pick_drive_desc">لدى حسابك قنوات Joma بالفعل. اختر القناة التي ستفتحها على هذا الجهاز؛ يمكنك التبديل أو إضافة المزيد لاحقًا من الإعدادات.</string>
     <string name="onboarding_single_drive_desc">تُنسخ الملفات احتياطيًا إلى هذه القناة الخاصة على حسابك. يمكنك إضافة محركات أقراص أخرى لاحقًا من الإعدادات.</string>
 
     <!-- Onboarding: backup setup -->
@@ -731,7 +731,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">أنشئ واحدًا وسيحفظ TeleDrive ملفاتك في تلك القناة الخاصة.</string>
+    <string name="channels_create_one_teledrive_store">أنشئ واحدًا وسيحفظ Joma ملفاتك في تلك القناة الخاصة.</string>
     <string name="channels_creates_private_channel_account">يُنشئ قناة خاصة على حسابك. يساعدك الاسم على التمييز بين محركات الأقراص.</string>
     <string name="channels_creating_drive">جارٍ إنشاء محرك الأقراص</string>
     <string name="channels_delete_confirm_hint">اكتب %1$s للتأكيد</string>
@@ -791,7 +791,7 @@
     <string name="settings_rebuild_index_telegram">إعادة بناء الفهرس من Telegram</string>
     <string name="settings_removes_session_stored_api">يزيل الجلسة وبيانات اعتماد API المحفوظة</string>
     <string name="settings_restores_file_list">يستعيد قائمة الملفات من قناة التخزين</string>
-    <string name="settings_shown_channels_private_owned">القنوات المعروضة خاصة ومملوكة لك وتحمل اسم TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">القنوات المعروضة خاصة ومملوكة لك وتحمل اسم Joma.</string>
     <string name="settings_state_connected">متصل</string>
     <string name="settings_state_connecting">جارٍ الاتصال</string>
     <string name="settings_state_syncing">جارٍ المزامنة</string>
@@ -840,7 +840,7 @@
     <string name="settings_clear_cache_action">مسح ذاكرة التخزين المؤقت</string>
     <string name="settings_clear_cache_title">مسح ذاكرة التخزين المؤقت؟</string>
     <string name="settings_download_location">موقع التنزيل</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">إعادة تعيين موقع التنزيل</string>
     <string name="settings_free_up_subtitle">%1$s من الملفات المنسوخة احتياطيًا مخزنة محليًا</string>
     <string name="settings_free_up_none">لا توجد ملفات منسوخة احتياطيًا تشغل مساحة محلية</string>
@@ -849,7 +849,7 @@
     <string name="settings_free_up_space_started">جارٍ تحرير المساحة في الخلفية</string>
     <string name="settings_free_up_space_title">تحرير %1$s؟</string>
     <string name="settings_keep_folder_structure">الحفاظ على بنية المجلدات</string>
-    <string name="settings_keep_folder_structure_summary">يعيد إنشاء مجلدات TeleDrive عند التنزيل. عند إيقافه، تُحفظ الملفات مباشرةً في مجلد TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">يعيد إنشاء مجلدات Joma عند التنزيل. عند إيقافه، تُحفظ الملفات مباشرةً في مجلد Joma.</string>
     <string name="settings_auto_download">التنزيل التلقائي عند الفتح</string>
     <string name="settings_auto_download_wifi_only">التنزيل التلقائي عبر Wi-Fi فقط</string>
     <string name="settings_delete_after_upload">حذف النسخة المحلية بعد النسخ الاحتياطي</string>
@@ -927,7 +927,7 @@
     <string name="settings_pure_black">أسود خالص</string>
     <string name="settings_pure_black_summary">استخدام خلفية سوداء في الوضع الداكن.</string>
     <string name="settings_app_icon_note_android">تزيل بعض المشغلات اختصار الشاشة الرئيسية عند تغيير الأيقونة.</string>
-    <string name="settings_app_icon_note_desktop">يغيّر أيقونة النافذة وشريط المهام أثناء تشغيل TeleDrive.</string>
+    <string name="settings_app_icon_note_desktop">يغيّر أيقونة النافذة وشريط المهام أثناء تشغيل Joma.</string>
     <string name="settings_export_icon">تصدير الأيقونة</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_light">فاتح</string>
@@ -1046,9 +1046,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">مطلوب لنسخ المستندات والتنزيلات ومجلدات بطاقة SD احتياطيًا</string>
     <string name="permission_all_files_title">الوصول إلى كل الملفات</string>
-    <string name="permission_battery_rationale">يبقي الرفع والمزامنة مستمرين بعد إغلاق TeleDrive</string>
+    <string name="permission_battery_rationale">يبقي الرفع والمزامنة مستمرين بعد إغلاق Joma</string>
     <string name="permission_battery_title">استخدام البطارية دون قيود</string>
-    <string name="permission_missing_message">لا يمكن لـ TeleDrive قراءة %1$s دون إذن.</string>
+    <string name="permission_missing_message">لا يمكن لـ Joma قراءة %1$s دون إذن.</string>
     <string name="permission_not_allowed">غير مسموح · %1$s</string>
     <string name="permission_notifications_rationale">يعرض تقدم النقل والنسخ الاحتياطي</string>
     <string name="permission_notifications_title">الإشعارات</string>

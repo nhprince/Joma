@@ -195,7 +195,7 @@ val desktopModule = module {
     single<TeleDriveDatabase> {
         val storagePaths = get<AppStoragePaths>()
         Room.databaseBuilder<TeleDriveDatabase>(
-            name = File(storagePaths.filesDir, "teledrive.db").absolutePath
+            name = File(storagePaths.filesDir, "joma.db").absolutePath
         )
             .addMigrations(
                 MIGRATION_1_2,

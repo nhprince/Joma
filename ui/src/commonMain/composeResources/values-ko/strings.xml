@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">백업됨</string>
     <string name="app_drive_recreated">Telegram에서 드라이브가 삭제되어 빈 드라이브를 새로 만들었습니다</string>
     <string name="app_no_results">결과 없음</string>
@@ -152,7 +152,7 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">이 기기에서는 화면 잠금을 사용할 수 없습니다. 잠금을 해제합니다.</string>
-    <string name="lock_prompt_title">TeleDrive 잠금 해제</string>
+    <string name="lock_prompt_title">Joma 잠금 해제</string>
     <string name="lock_screen_title">TeleDrive가 잠겨 있습니다</string>
     <string name="lock_too_many_attempts">시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.</string>
     <string name="lock_unlock">잠금 해제</string>
@@ -255,7 +255,7 @@
     <string name="onboarding_drive_ready">드라이브가 준비되었습니다</string>
     <string name="onboarding_looking_for_drives">드라이브를 찾는 중</string>
     <string name="onboarding_no_drive_yet">드라이브를 만들 수 없습니다</string>
-    <string name="onboarding_pick_drive_desc">계정에 이미 TeleDrive 채널이 있습니다. 이 기기에서 열 채널을 선택하세요. 설정에서 전환하거나 추가할 수 있습니다.</string>
+    <string name="onboarding_pick_drive_desc">계정에 이미 Joma 채널이 있습니다. 이 기기에서 열 채널을 선택하세요. 설정에서 전환하거나 추가할 수 있습니다.</string>
     <string name="onboarding_single_drive_desc">파일은 계정의 이 비공개 채널에 백업됩니다. 나중에 설정에서 드라이브를 더 추가할 수 있습니다.</string>
 
     <!-- Onboarding: backup setup -->
@@ -730,7 +730,7 @@
     <string name="settings_clear_cache_action">캐시 지우기</string>
     <string name="settings_clear_cache_title">캐시를 지울까요?</string>
     <string name="settings_download_location">다운로드 위치</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">다운로드 위치 초기화</string>
     <string name="settings_free_up_subtitle">백업된 파일 %1$s이(가) 기기에 저장됨</string>
     <string name="settings_free_up_none">기기 공간을 차지하는 백업된 파일이 없습니다</string>
@@ -739,7 +739,7 @@
     <string name="settings_free_up_space_started">백그라운드에서 공간을 확보하는 중</string>
     <string name="settings_free_up_space_title">%1$s을(를) 확보할까요?</string>
     <string name="settings_keep_folder_structure">폴더 구조 유지</string>
-    <string name="settings_keep_folder_structure_summary">다운로드할 때 TeleDrive 폴더 구조를 그대로 만듭니다. 끄면 파일이 TeleDrive 폴더에 바로 저장됩니다.</string>
+    <string name="settings_keep_folder_structure_summary">다운로드할 때 Joma 폴더 구조를 그대로 만듭니다. 끄면 파일이 Joma 폴더에 바로 저장됩니다.</string>
     <string name="settings_auto_download">열 때 자동 다운로드</string>
     <string name="settings_auto_download_wifi_only">Wi-Fi에서만 자동 다운로드</string>
     <string name="settings_delete_after_upload">백업 후 기기에서 삭제</string>

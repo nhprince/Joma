@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">Yedeklendi</string>
     <string name="app_drive_recreated">Sürücünüz Telegram'da silinmiş, bu yüzden yeni ve boş bir sürücü oluşturuldu</string>
     <string name="app_no_results">Sonuç yok</string>
@@ -172,8 +172,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Bu cihazda ekran kilidi yok. Kilit açılıyor.</string>
-    <string name="lock_prompt_title">TeleDrive kilidini aç</string>
-    <string name="lock_screen_title">TeleDrive kilitli</string>
+    <string name="lock_prompt_title">Joma kilidini aç</string>
+    <string name="lock_screen_title">Joma kilitli</string>
     <string name="lock_too_many_attempts">Çok fazla deneme. Daha sonra tekrar deneyin.</string>
     <string name="lock_unlock">Kilidi aç</string>
     <string name="session_broken_action">Tekrar giriş yap</string>
@@ -202,7 +202,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">API ID bir sayı olmalı</string>
     <string name="onboarding_choose_api_dev_tools">&quot;API development tools&quot; seçeneğini seçin ve bir uygulama oluşturun. Herhangi bir ad olur.</string>
-    <string name="onboarding_copy_api_keys">api_id ve api_hash değerlerini TeleDrive'a kopyalayın.</string>
+    <string name="onboarding_copy_api_keys">api_id ve api_hash değerlerini Joma'a kopyalayın.</string>
     <string name="onboarding_get_api_keys">API anahtarlarınızı alın</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">Tek seferlik kurulum. Anahtarlarınız şifreli olarak bu cihazda kalır.</string>
@@ -266,7 +266,7 @@
     <string name="onboarding_allow_media">Medya erişimine izin ver</string>
     <string name="onboarding_files_access_covers_documents">Tüm dosyalara erişim belgeleri, indirilenleri ve SD kart klasörlerini kapsar. Bu izin olmadan bu klasörler yedeklenemez.</string>
     <string name="onboarding_storage_access">Depolama erişimi</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive, medyanızı ve dosyalarınızı yedeklemek için onlara, aktarım ilerlemesini göstermek için de bildirimlere erişmeli.</string>
+    <string name="onboarding_teledrive_needs_media_files">Joma, medyanızı ve dosyalarınızı yedeklemek için onlara, aktarım ilerlemesini göstermek için de bildirimlere erişmeli.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">Bu kanalda %1$d dosya</string>
@@ -275,7 +275,7 @@
     <string name="onboarding_drive_ready">Sürücünüz hazır</string>
     <string name="onboarding_looking_for_drives">Sürücüleriniz aranıyor</string>
     <string name="onboarding_no_drive_yet">Sürücü oluşturulamadı</string>
-    <string name="onboarding_pick_drive_desc">Hesabınızda zaten TeleDrive kanalları var. Bu cihazda açılacak olanı seçin; Ayarlar'dan değiştirebilir veya yenilerini ekleyebilirsiniz.</string>
+    <string name="onboarding_pick_drive_desc">Hesabınızda zaten Joma kanalları var. Bu cihazda açılacak olanı seçin; Ayarlar'dan değiştirebilir veya yenilerini ekleyebilirsiniz.</string>
     <string name="onboarding_single_drive_desc">Dosyalar hesabınızdaki bu özel kanala yedeklenir. Daha sonra Ayarlar'dan başka sürücüler ekleyebilirsiniz.</string>
 
     <!-- Onboarding: backup setup -->
@@ -643,7 +643,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Bir tane oluşturun, TeleDrive dosyalarınızı o özel kanalda saklasın.</string>
+    <string name="channels_create_one_teledrive_store">Bir tane oluşturun, Joma dosyalarınızı o özel kanalda saklasın.</string>
     <string name="channels_creates_private_channel_account">Hesabınızda özel bir kanal oluşturur. Ad, sürücülerinizi ayırt etmenize yardımcı olur.</string>
     <string name="channels_creating_drive">Sürücü oluşturuluyor</string>
     <string name="channels_delete_confirm_hint">Onaylamak için %1$s yazın</string>
@@ -703,7 +703,7 @@
     <string name="settings_rebuild_index_telegram">Dizini Telegram'dan yeniden oluştur</string>
     <string name="settings_removes_session_stored_api">Oturumu ve kayıtlı API kimlik bilgilerini kaldırır</string>
     <string name="settings_restores_file_list">Dosya listesini depolama kanalınızdan geri yükler</string>
-    <string name="settings_shown_channels_private_owned">Gösterilen kanallar özeldir, size aittir ve TeleDrive olarak adlandırılmıştır.</string>
+    <string name="settings_shown_channels_private_owned">Gösterilen kanallar özeldir, size aittir ve Joma olarak adlandırılmıştır.</string>
     <string name="settings_state_connected">Bağlandı</string>
     <string name="settings_state_connecting">Bağlanıyor</string>
     <string name="settings_state_syncing">Senkronize ediliyor</string>
@@ -752,7 +752,7 @@
     <string name="settings_clear_cache_action">Önbelleği temizle</string>
     <string name="settings_clear_cache_title">Önbellek temizlensin mi?</string>
     <string name="settings_download_location">İndirme konumu</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">İndirme konumunu sıfırla</string>
     <string name="settings_free_up_subtitle">Yedeklenmiş dosyaların %1$s kadarı yerel olarak depolanıyor</string>
     <string name="settings_free_up_none">Yedeklenmiş dosyalar yerel alan kaplamıyor</string>
@@ -761,7 +761,7 @@
     <string name="settings_free_up_space_started">Arka planda yer açılıyor</string>
     <string name="settings_free_up_space_title">%1$s yer açılsın mı?</string>
     <string name="settings_keep_folder_structure">Klasör yapısını koru</string>
-    <string name="settings_keep_folder_structure_summary">İndirirken TeleDrive klasörlerinizi yeniden oluşturur. Kapalıyken dosyalar doğrudan TeleDrive klasörüne kaydedilir.</string>
+    <string name="settings_keep_folder_structure_summary">İndirirken Joma klasörlerinizi yeniden oluşturur. Kapalıyken dosyalar doğrudan Joma klasörüne kaydedilir.</string>
     <string name="settings_auto_download">Açarken otomatik indir</string>
     <string name="settings_auto_download_wifi_only">Yalnızca Wi-Fi ile otomatik indir</string>
     <string name="settings_delete_after_upload">Yedeklemeden sonra yerel kopyayı sil</string>
@@ -839,7 +839,7 @@
     <string name="settings_pure_black">Saf siyah</string>
     <string name="settings_pure_black_summary">Koyu modda siyah arka plan kullan.</string>
     <string name="settings_app_icon_note_android">Bazı başlatıcılar simge değiştiğinde ana ekran kısayolunu kaldırır.</string>
-    <string name="settings_app_icon_note_desktop">TeleDrive çalışırken pencere ve görev çubuğu simgesini değiştirir.</string>
+    <string name="settings_app_icon_note_desktop">Joma çalışırken pencere ve görev çubuğu simgesini değiştirir.</string>
     <string name="settings_export_icon">Simgeyi dışa aktar</string>
     <string name="theme_dark">Koyu</string>
     <string name="theme_light">Açık</string>
@@ -958,9 +958,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">Belgeleri, indirilenleri ve SD kart klasörlerini yedeklemek için gerekli</string>
     <string name="permission_all_files_title">Tüm dosyalara erişim</string>
-    <string name="permission_battery_rationale">TeleDrive'ı kapattıktan sonra da yüklemelerin ve senkronizasyonun sürmesini sağlar</string>
+    <string name="permission_battery_rationale">Joma'ı kapattıktan sonra da yüklemelerin ve senkronizasyonun sürmesini sağlar</string>
     <string name="permission_battery_title">Sınırsız pil kullanımı</string>
-    <string name="permission_missing_message">TeleDrive izin olmadan şunları okuyamaz: %1$s.</string>
+    <string name="permission_missing_message">Joma izin olmadan şunları okuyamaz: %1$s.</string>
     <string name="permission_not_allowed">İzin verilmedi \u00b7 %1$s</string>
     <string name="permission_notifications_rationale">Aktarım ve yedekleme ilerlemesini gösterir</string>
     <string name="permission_notifications_title">Bildirimler</string>

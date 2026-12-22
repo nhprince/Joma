@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">Резервну копію створено</string>
     <string name="app_drive_recreated">Ваш диск було видалено в Telegram, тому створено новий порожній</string>
     <string name="app_no_results">Нічого не знайдено</string>
@@ -212,8 +212,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">На цьому пристрої немає блокування екрана. Розблоковуємо.</string>
-    <string name="lock_prompt_title">Розблокувати TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive заблоковано</string>
+    <string name="lock_prompt_title">Розблокувати Joma</string>
+    <string name="lock_screen_title">Joma заблоковано</string>
     <string name="lock_too_many_attempts">Забагато спроб. Спробуйте пізніше.</string>
     <string name="lock_unlock">Розблокувати</string>
     <string name="session_broken_action">Увійти знову</string>
@@ -242,7 +242,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">API ID має бути числом</string>
     <string name="onboarding_choose_api_dev_tools">Виберіть &quot;API development tools&quot; і створіть застосунок. Назва може бути будь-якою.</string>
-    <string name="onboarding_copy_api_keys">Скопіюйте api_id та api_hash у TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">Скопіюйте api_id та api_hash у Joma.</string>
     <string name="onboarding_get_api_keys">Отримайте ключі API</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">Налаштування потрібне лише раз. Ключі зберігаються на цьому пристрої в зашифрованому вигляді.</string>
@@ -306,7 +306,7 @@
     <string name="onboarding_allow_media">Дозволити доступ до медіа</string>
     <string name="onboarding_files_access_covers_documents">Доступ до всіх файлів охоплює документи, завантаження та папки на SD-карті. Без нього для цих папок не можна створити резервну копію.</string>
     <string name="onboarding_storage_access">Доступ до сховища</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive потрібен доступ до медіа та файлів, щоб створювати їх резервні копії, і до сповіщень, щоб показувати хід передавання.</string>
+    <string name="onboarding_teledrive_needs_media_files">Joma потрібен доступ до медіа та файлів, щоб створювати їх резервні копії, і до сповіщень, щоб показувати хід передавання.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">Файлів у цьому каналі: %1$d</string>
@@ -315,7 +315,7 @@
     <string name="onboarding_drive_ready">Ваш диск готовий</string>
     <string name="onboarding_looking_for_drives">Шукаємо ваші диски</string>
     <string name="onboarding_no_drive_yet">Не вдалося створити диск</string>
-    <string name="onboarding_pick_drive_desc">У вашому акаунті вже є канали TeleDrive. Виберіть, який відкрити на цьому пристрої; змінити його або додати інші можна в Налаштуваннях.</string>
+    <string name="onboarding_pick_drive_desc">У вашому акаунті вже є канали Joma. Виберіть, який відкрити на цьому пристрої; змінити його або додати інші можна в Налаштуваннях.</string>
     <string name="onboarding_single_drive_desc">Резервні копії файлів зберігаються в цьому приватному каналі вашого акаунта. Інші диски можна додати пізніше в Налаштуваннях.</string>
 
     <!-- Onboarding: backup setup -->
@@ -687,7 +687,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Створіть його, і TeleDrive зберігатиме ваші файли в цьому приватному каналі.</string>
+    <string name="channels_create_one_teledrive_store">Створіть його, і Joma зберігатиме ваші файли в цьому приватному каналі.</string>
     <string name="channels_creates_private_channel_account">Створює приватний канал у вашому акаунті. Назва допоможе розрізняти диски.</string>
     <string name="channels_creating_drive">Створення диска</string>
     <string name="channels_delete_confirm_hint">Введіть %1$s для підтвердження</string>
@@ -747,7 +747,7 @@
     <string name="settings_rebuild_index_telegram">Перебудувати індекс із Telegram</string>
     <string name="settings_removes_session_stored_api">Видаляє сеанс і збережені облікові дані API</string>
     <string name="settings_restores_file_list">Відновлює список файлів із каналу сховища</string>
-    <string name="settings_shown_channels_private_owned">Показано приватні канали, власником яких є ви, з назвою TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Показано приватні канали, власником яких є ви, з назвою Joma.</string>
     <string name="settings_state_connected">Підключено</string>
     <string name="settings_state_connecting">Підключення</string>
     <string name="settings_state_syncing">Синхронізація</string>
@@ -796,7 +796,7 @@
     <string name="settings_clear_cache_action">Очистити кеш</string>
     <string name="settings_clear_cache_title">Очистити кеш?</string>
     <string name="settings_download_location">Папка завантажень</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">Скинути папку завантажень</string>
     <string name="settings_free_up_subtitle">%1$s файлів із резервною копією зберігається локально</string>
     <string name="settings_free_up_none">Файли з резервною копією не займають місця на пристрої</string>
@@ -805,7 +805,7 @@
     <string name="settings_free_up_space_started">Звільнення місця у фоні</string>
     <string name="settings_free_up_space_title">Звільнити %1$s?</string>
     <string name="settings_keep_folder_structure">Зберігати структуру папок</string>
-    <string name="settings_keep_folder_structure_summary">Відтворює папки TeleDrive під час завантаження. Якщо вимкнено, файли зберігаються просто в папці TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Відтворює папки Joma під час завантаження. Якщо вимкнено, файли зберігаються просто в папці Joma.</string>
     <string name="settings_auto_download">Автозавантаження під час відкриття</string>
     <string name="settings_auto_download_wifi_only">Автозавантаження лише через Wi-Fi</string>
     <string name="settings_delete_after_upload">Видаляти локальну копію після копіювання</string>
@@ -883,7 +883,7 @@
     <string name="settings_pure_black">Чистий чорний</string>
     <string name="settings_pure_black_summary">Чорний фон у темному режимі.</string>
     <string name="settings_app_icon_note_android">Деякі лаунчери прибирають ярлик із головного екрана після зміни значка.</string>
-    <string name="settings_app_icon_note_desktop">Змінює значок вікна й панелі завдань, поки TeleDrive запущено.</string>
+    <string name="settings_app_icon_note_desktop">Змінює значок вікна й панелі завдань, поки Joma запущено.</string>
     <string name="settings_export_icon">Експортувати значок</string>
     <string name="theme_dark">Темна</string>
     <string name="theme_light">Світла</string>
@@ -1002,9 +1002,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">Потрібно для копіювання документів, завантажень і папок на SD-карті</string>
     <string name="permission_all_files_title">Доступ до всіх файлів</string>
-    <string name="permission_battery_rationale">Вивантаження й синхронізація тривають після закриття TeleDrive</string>
+    <string name="permission_battery_rationale">Вивантаження й синхронізація тривають після закриття Joma</string>
     <string name="permission_battery_title">Необмежене використання батареї</string>
-    <string name="permission_missing_message">Без дозволу TeleDrive не може читати ваші %1$s.</string>
+    <string name="permission_missing_message">Без дозволу Joma не може читати ваші %1$s.</string>
     <string name="permission_not_allowed">Не дозволено \u00b7 %1$s</string>
     <string name="permission_notifications_rationale">Показує хід передавання й резервного копіювання</string>
     <string name="permission_notifications_title">Сповіщення</string>

@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
     <string name="app_backed_up">Đã sao lưu</string>
     <string name="app_drive_recreated">Ổ đĩa của bạn đã bị xóa trong Telegram, nên một ổ đĩa trống mới đã được tạo</string>
     <string name="app_no_results">Không có kết quả</string>
@@ -152,8 +152,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Thiết bị này không có khóa màn hình. Đang mở khóa.</string>
-    <string name="lock_prompt_title">Mở khóa TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive đang bị khóa</string>
+    <string name="lock_prompt_title">Mở khóa Joma</string>
+    <string name="lock_screen_title">Joma đang bị khóa</string>
     <string name="lock_too_many_attempts">Quá nhiều lần thử. Hãy thử lại sau.</string>
     <string name="lock_unlock">Mở khóa</string>
     <string name="session_broken_action">Đăng nhập lại</string>
@@ -182,7 +182,7 @@
     <string name="onboarding_api_id">ID API</string>
     <string name="onboarding_api_id_number">ID API phải là số</string>
     <string name="onboarding_choose_api_dev_tools">Chọn &quot;API development tools&quot; và tạo một ứng dụng. Tên nào cũng được.</string>
-    <string name="onboarding_copy_api_keys">Sao chép api_id và api_hash vào TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">Sao chép api_id và api_hash vào Joma.</string>
     <string name="onboarding_get_api_keys">Lấy khóa API</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">Chỉ thiết lập một lần. Khóa của bạn được lưu trên thiết bị này và được mã hóa.</string>
@@ -246,7 +246,7 @@
     <string name="onboarding_allow_media">Cho phép truy cập phương tiện</string>
     <string name="onboarding_files_access_covers_documents">Quyền truy cập mọi tệp bao gồm tài liệu, tải xuống và thư mục thẻ SD. Nếu không có quyền này, các thư mục đó không thể được sao lưu.</string>
     <string name="onboarding_storage_access">Quyền truy cập bộ nhớ</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive cần quyền truy cập phương tiện và tệp để sao lưu chúng, và quyền thông báo để hiển thị tiến trình truyền tải.</string>
+    <string name="onboarding_teledrive_needs_media_files">Joma cần quyền truy cập phương tiện và tệp để sao lưu chúng, và quyền thông báo để hiển thị tiến trình truyền tải.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d tệp trong kênh này</string>
@@ -255,7 +255,7 @@
     <string name="onboarding_drive_ready">Ổ đĩa của bạn đã sẵn sàng</string>
     <string name="onboarding_looking_for_drives">Đang tìm ổ đĩa của bạn</string>
     <string name="onboarding_no_drive_yet">Không thể tạo ổ đĩa</string>
-    <string name="onboarding_pick_drive_desc">Tài khoản của bạn đã có kênh TeleDrive. Chọn kênh để mở trên thiết bị này; bạn có thể chuyển hoặc thêm trong Cài đặt.</string>
+    <string name="onboarding_pick_drive_desc">Tài khoản của bạn đã có kênh Joma. Chọn kênh để mở trên thiết bị này; bạn có thể chuyển hoặc thêm trong Cài đặt.</string>
     <string name="onboarding_single_drive_desc">Tệp được sao lưu vào kênh riêng tư này trên tài khoản của bạn. Bạn có thể thêm ổ đĩa sau trong Cài đặt.</string>
 
     <!-- Onboarding: backup setup -->
@@ -621,7 +621,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Tạo một ổ đĩa và TeleDrive sẽ lưu tệp của bạn trong kênh riêng tư đó.</string>
+    <string name="channels_create_one_teledrive_store">Tạo một ổ đĩa và Joma sẽ lưu tệp của bạn trong kênh riêng tư đó.</string>
     <string name="channels_creates_private_channel_account">Tạo một kênh riêng tư trên tài khoản của bạn. Tên giúp bạn phân biệt các ổ đĩa.</string>
     <string name="channels_creating_drive">Đang tạo ổ đĩa</string>
     <string name="channels_delete_confirm_hint">Nhập %1$s để xác nhận</string>
@@ -681,7 +681,7 @@
     <string name="settings_rebuild_index_telegram">Tạo lại chỉ mục từ Telegram</string>
     <string name="settings_removes_session_stored_api">Xóa phiên và thông tin API đã lưu</string>
     <string name="settings_restores_file_list">Khôi phục danh sách tệp từ kênh lưu trữ của bạn</string>
-    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, do bạn sở hữu và có tên TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, do bạn sở hữu và có tên Joma.</string>
     <string name="settings_state_connected">Đã kết nối</string>
     <string name="settings_state_connecting">Đang kết nối</string>
     <string name="settings_state_syncing">Đang đồng bộ</string>
@@ -730,7 +730,7 @@
     <string name="settings_clear_cache_action">Xóa bộ nhớ đệm</string>
     <string name="settings_clear_cache_title">Xóa bộ nhớ đệm?</string>
     <string name="settings_download_location">Vị trí tải xuống</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Joma</string>
     <string name="settings_download_location_reset">Đặt lại vị trí tải xuống</string>
     <string name="settings_free_up_subtitle">%1$s tệp đã sao lưu đang nằm trên thiết bị</string>
     <string name="settings_free_up_none">Không có tệp đã sao lưu nào chiếm dung lượng trên thiết bị</string>
@@ -739,7 +739,7 @@
     <string name="settings_free_up_space_started">Đang giải phóng dung lượng trong nền</string>
     <string name="settings_free_up_space_title">Giải phóng %1$s?</string>
     <string name="settings_keep_folder_structure">Giữ cấu trúc thư mục</string>
-    <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục TeleDrive khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục Joma khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục Joma.</string>
     <string name="settings_auto_download">Tự động tải xuống khi mở</string>
     <string name="settings_auto_download_wifi_only">Chỉ tự động tải xuống qua Wi-Fi</string>
     <string name="settings_delete_after_upload">Xóa khỏi thiết bị sau khi sao lưu</string>
@@ -817,7 +817,7 @@
     <string name="settings_pure_black">Đen tuyền</string>
     <string name="settings_pure_black_summary">Dùng nền đen trong chế độ tối.</string>
     <string name="settings_app_icon_note_android">Một số trình khởi chạy sẽ xóa lối tắt trên màn hình chính khi biểu tượng thay đổi.</string>
-    <string name="settings_app_icon_note_desktop">Đổi biểu tượng cửa sổ và thanh tác vụ khi TeleDrive đang chạy.</string>
+    <string name="settings_app_icon_note_desktop">Đổi biểu tượng cửa sổ và thanh tác vụ khi Joma đang chạy.</string>
     <string name="settings_export_icon">Xuất biểu tượng</string>
     <string name="theme_dark">Tối</string>
     <string name="theme_light">Sáng</string>
@@ -936,9 +936,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">Cần để sao lưu tài liệu, tải xuống và thư mục thẻ SD</string>
     <string name="permission_all_files_title">Truy cập mọi tệp</string>
-    <string name="permission_battery_rationale">Giữ việc tải lên và đồng bộ chạy sau khi bạn đóng TeleDrive</string>
+    <string name="permission_battery_rationale">Giữ việc tải lên và đồng bộ chạy sau khi bạn đóng Joma</string>
     <string name="permission_battery_title">Dùng pin không hạn chế</string>
-    <string name="permission_missing_message">TeleDrive không thể đọc %1$s của bạn nếu không có quyền.</string>
+    <string name="permission_missing_message">Joma không thể đọc %1$s của bạn nếu không có quyền.</string>
     <string name="permission_not_allowed">Không được phép \u00b7 %1$s</string>
     <string name="permission_notifications_rationale">Hiển thị tiến trình truyền tải và sao lưu</string>
     <string name="permission_notifications_title">Thông báo</string>

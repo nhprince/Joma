@@ -1,6 +1,6 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">Joma</string>
 
     <!-- Shared labels and dialogs -->
     <string name="common_actions">Więcej opcji</string>
@@ -30,7 +30,7 @@
     <string name="transfer_error_verify_failed">Pobrany plik nie zgadza się z oryginałem. Spróbuj pobrać go ponownie.</string>
     <string name="transfer_error_unexpected">Transfer zatrzymał się z powodu nieoczekiwanego błędu. Spróbuj ponownie.</string>
     <string name="transfer_error_destination_full">Za mało wolnego miejsca w lokalizacji pobierania. Potrzeba %1$s.</string>
-    <string name="transfer_error_cache_full">Za mało wolnego miejsca na pliki tymczasowe TeleDrive. Potrzeba %1$s.</string>
+    <string name="transfer_error_cache_full">Za mało wolnego miejsca na pliki tymczasowe Joma. Potrzeba %1$s.</string>
     <string name="transfer_error_upload_ended">Przesyłanie nieoczekiwanie się zakończyło</string>
     <string name="transfer_error_upload_stalled">Przesyłanie przestało odpowiadać</string>
     <string name="transfer_error_upload_damaged">Przesłany plik nie zgadza się z oryginałem. Ponów, aby przesłać go jeszcze raz.</string>
