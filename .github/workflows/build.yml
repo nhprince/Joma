@@ -59,6 +59,28 @@ jobs:
       - name: Run shared and UI desktop tests
         run: ./gradlew :shared:desktopTest :ui:desktopTest --stacktrace
 
+      - name: Generate dependency inventory (SBOM baseline)
+        run: |
+          mkdir -p build/reports
+          {
+            echo "# Joma Resolved Dependency Inventory"
+            echo "# Generated on $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+            echo "## :shared (desktopRuntimeClasspath)"
+            ./gradlew :shared:dependencies --configuration desktopRuntimeClasspath --console=plain -q
+            echo ""
+            echo "## :ui (desktopRuntimeClasspath)"
+            ./gradlew :ui:dependencies --configuration desktopRuntimeClasspath --console=plain -q
+          } > build/reports/joma-dependency-inventory.txt
+
+      - name: Upload dependency inventory
+        uses: actions/upload-artifact@v7
+        with:
+          name: joma-dependency-inventory
+          path: build/reports/joma-dependency-inventory.txt
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Upload test reports on failure
         if: failure()
         uses: actions/upload-artifact@v7
