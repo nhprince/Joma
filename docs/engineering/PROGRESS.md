@@ -22,6 +22,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `72d4ee8e` | [`51114795737`](https://github.com/nhprince/Joma/actions/runs/51114795737) | **Batch 4 (Reliability):** `REL-08`, `REL-09` | Done (4/4 green) |
 | `a4415178` | [`51115922840`](https://github.com/nhprince/Joma/actions/runs/51115922840) | **DX & Governance:** `DX-05`, `CORE-07` (`CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`) | Done (4/4 green) |
 | `e0e38c1c` | [`51117477324`](https://github.com/nhprince/Joma/actions/runs/51117477324) | **Security Follow-up (`SEC-06`):** zero `passphrase` & `kek` buffers in `KeyBackupCodec` | Done (4/4 green) |
+| `931e6ada` | [`51118836416`](https://github.com/nhprince/Joma/actions/runs/51118836416) | **Diagnostics & `SEC-06` Complete:** `CORE-03` (`DiagnosticRedactor`, `exports/` log path), narrowed `file_paths.xml` | Done (4/4 green) |
 
 ---
 
@@ -57,7 +58,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 ### 4. Branding & Core Product Development
 - [x] **CORE-01** — Rebrand identity to Joma, isolate data dirs/`joma.db`/installer settings, warm yellow notebook theme (`ac858e5b`)
 - [ ] **CORE-02** — Add Bangla (`bn`) localization resources & `AppLanguage` entry
-- [ ] **CORE-03** — Add redacted diagnostic-bundle export
+- [x] **CORE-03** — Redacted diagnostic-bundle export via `DiagnosticRedactor` under `cacheDir/exports/joma-log.txt` (`931e6ada`)
 - [ ] **CORE-04** — Named backup profiles (Room migration v30→v31)
 - [ ] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts, metadata panel
 - [ ] **CORE-06** — Gallery/media polish (audio queue/shuffle, playback resume parity, HEIC validation, thumbnail rebuild)
@@ -69,7 +70,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **SEC-03** — Encrypt `IndexSnapshot` with `TDI1` header on encrypted drives & reject plaintext on encrypted drives (`IndexSnapshot.kt`)
 - [x] **SEC-04** — Remove silent plaintext fallbacks in `FolderStateSynchronizer.unseal()` (reject unsealed on encrypted drives) & `ProxyRepositoryImpl.unseal()` (reject unsealed pending migration)
 - [x] **SEC-05** — Complete logout/wipe: wipe `logs/` & `joma-log.txt`, `VACUUM` after desktop table clear, zero evicted/cleared keys in `FileWrappedKeyRepository`
-- [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()`, zero `passphrase`/`kek` buffers in `KeyBackupCodec` (`e0e38c1c`) *(follow-up: narrow `file_paths.xml` once `DebugLogRecorder` moves out of root `cacheDir` during `CORE-03`)*
+- [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()`, zero `passphrase`/`kek` buffers in `KeyBackupCodec` (`e0e38c1c`), narrow `file_paths.xml` `cache-path` to `clipboard/` & `exports/` (`931e6ada`)
 - [ ] **SEC-07** — Encrypted local staging/cache for mounted & encrypted transfers
 
 ### 6. Windows Filesystem Integration
