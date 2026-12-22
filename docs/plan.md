@@ -1,7 +1,7 @@
 # Joma — Product & Engineering Plan
 
 > **Status:** Product plan / implementation blueprint  
-> **Version:** 1.1  
+> **Version:** 1.2  
 > **Prepared:** 22 December 2026  
 > **Product name:** Joma (selected and locked; legal/domain/app-store clearance remains pending)  
 > **Primary foundation:** [`Mahmud0808/TeleDrive`](https://github.com/Mahmud0808/TeleDrive)  
@@ -573,13 +573,13 @@ Tasks:
 - Keep the original repository as the `upstream` remote; use a separate `origin` for the new fork.
 - Record upstream commit SHA and release version used as the baseline.
 - Clone cleanly and document JDK, Gradle, Android SDK/NDK, Node/tools if any, and platform prerequisites.
-- Build desktop on Windows and Android debug APK; run the documented shared, desktop and Android tests available in CI.
+- Verify Android debug APK, desktop builds, and the shared, UI, desktop, and Android unit tests through GitHub Actions (Joma's primary build and test environment).
 - Record all existing failures without changing product code.
 - Map the storage path from UI → use-case → repository → Telegram client → manifest/transfer → Room.
 - Inventory all license notices and native binaries.
 - Inspect current open issues/known limitations, especially sync, encryption cache, large files, Windows packaging and API rate limits.
 
-**Exit criteria:** a clean checkout builds on the primary development machine; baseline tests are reproducible; the agent has produced an architecture map and risk register.
+**Exit criteria:** a clean checkout builds and passes baseline verification in GitHub Actions; baseline tests are reproducible; the agent has produced an architecture map and risk register.
 
 ### Phase 1 — Branding shell and project hygiene (P0)
 
@@ -865,8 +865,8 @@ Create `docs/adr/` and record each decision before implementation.
 
 ```bash
 # Use the fork URL after creating it in GitHub.
-git clone https://github.com/<YOUR_ACCOUNT>/<NEW_REPO>.git
-cd <NEW_REPO>
+git clone https://github.com/nhprince/Joma.git
+cd Joma
 
 git remote add upstream https://github.com/Mahmud0808/TeleDrive.git
 git fetch upstream
@@ -877,7 +877,72 @@ git status
 
 Keep upstream history. Do not replace the repository with a fresh code dump. Sync upstream changes deliberately and resolve conflicts in a dedicated branch.
 
-### 12.2 Branch strategy
+### 12.2 Official CI-first development workflow
+
+Joma formally adopts a **CI-first development workflow**. This is the official project engineering policy unless changed later by the project owner.
+
+Because developer machines may have limited memory and no local Java/Android toolchain, all routine compilation, testing, and packaging are offloaded to **GitHub Actions** using standard GitHub-hosted runners.
+
+#### Tooling responsibilities
+
+| Category | Tools / Environment | Status |
+|---|---|---|
+| **MANDATORY (Local)** | Git, VS Code, GitHub repository access, GitHub CLI (`gh`), ability to push branches | Required for every contributor |
+| **PRIMARY (Remote CI)** | GitHub Actions (`ubuntu-latest`, `windows-latest`) running `./gradlew` | Official build, test, and verification environment |
+| **OPTIONAL (Local)** | Locally installed JDK 21, platform SDKs, or IDE Kotlin/Android language servers | Optional only for advanced local debugging or richer editor intelligence |
+
+Do **not** require contributors to install a JDK, standalone Gradle, Android Studio, Android SDK, Android emulator, or native desktop build toolchains on their local machine.
+
+#### Verified toolchain versions (from repository configuration)
+
+- **JDK:** Java 21 (Temurin on CI) — required by `jvmToolchain(21)` in `shared/build.gradle.kts`, `ui/build.gradle.kts`, `desktop/build.gradle.kts`, and `JavaVersion.VERSION_21` in `android/build.gradle.kts`.
+- **Gradle entry point:** Repository Gradle Wrapper (`./gradlew` / `gradlew.bat`) pinned to **Gradle 9.7.0** (`gradle/wrapper/gradle-wrapper.properties`). Do not require a standalone system Gradle installation.
+- **Android / Kotlin / KMP stack:** AGP `9.4.1`, Kotlin `2.4.21`, KSP `2.3.11`, Compose Multiplatform `1.13.0`, Room `2.8.5`, Android `compileSdk = 37` (minor `2`), `minSdk = 26`, `targetSdk = 37`.
+- **Automatic CI provisioning:** GitHub Actions installs JDK 21 via `actions/setup-java`, manages Gradle caching and wrapper distributions via `gradle/actions/setup-gradle`, and uses the runner-provided Android SDK (installing additional SDK components only if required by a build).
+
+#### Runner selection and caching strategy
+
+- **`ubuntu-latest`:** Shared KMP/UI tests (`:shared:desktopTest`, `:ui:desktopTest`), Android unit tests and debug APK assembly (`:android:testDebugUnitTest`, `:android:assembleDebug`), and Linux desktop tests/optional `.deb` packaging (`:desktop:test`, `:desktop:packageDebUser`).
+- **`windows-latest`:** Windows desktop tests (`:desktop:test`) and optional Windows installer packaging (`:desktop:packageMsi`, `:desktop:packageExe -PciBuild`).
+- **macOS:** Not mandatory in initial CI; macOS desktop packaging remains optional/deferred until needed for release milestones.
+- **Caching:** Rely on `gradle/actions/setup-gradle` for Gradle dependencies and wrapper distributions (do not add duplicate `~/.gradle` caches). Cache `desktop/build/vlc` only when packaging Windows installers. Note that Gradle build caching (`org.gradle.caching`) is intentionally disabled in `gradle.properties` due to a Windows file-mode packaging bug.
+
+#### Workflow triggers
+
+- **Push** to `master` (ignoring documentation-only/asset paths so prose updates do not consume CI minutes, while workflow `.yml` changes *do* run CI).
+- **Pull requests** targeting repository branches (same path filters).
+- **Manual `workflow_dispatch`** with opt-in inputs for artifact builds (`build_artifacts`), optional Android FFmpeg decoder cross-compilation (`build_ffmpeg_decoder`), and Linux `.deb` packaging (`package_linux`).
+
+#### CI security and secrets policy
+
+- Use minimum workflow permissions (`permissions: contents: read`) for standard CI workflows.
+- Never use `pull_request_target` to execute untrusted pull-request code.
+- Never expose repository secrets, signing keystores, Telegram credentials, or personal tokens to pull requests or normal build workflows.
+- Debug APK builds must work without any signing keystore secret (using Android's default debug keystore).
+- Never print secrets in logs or command-line arguments.
+- Never automatically publish releases or commit generated files from ordinary CI workflows.
+
+#### Artifact retention strategy
+
+- Do not upload build outputs on every push or pull request.
+- Upload purposeful installable artifacts (universal debug APK, Windows CI `.msi`/`.exe`, optional Linux `.deb`) only on explicit `workflow_dispatch` runs with `build_artifacts: true`.
+- Upload test HTML/XML reports only when a job fails (`if: failure()`).
+- Keep artifact retention short (**7 days** for CI artifacts and failure reports).
+
+#### Limitations — what CI does not replace
+
+GitHub Actions handles compilation, unit tests, KMP/Compose desktop tests, static checks, and packaging, but it does **not** replace:
+
+- Interactive UI/UX verification and visual QA on real screens.
+- Physical Android device testing (MediaStore, `MANAGE_EXTERNAL_STORAGE`, biometrics, Doze/background WorkManager, share sheets, PiP, `FLAG_SECURE`, TV/leanback).
+- Windows Explorer virtual-drive / WinFsp mount testing, Explorer shell behavior, sleep/resume, and real file-locking semantics.
+- Live Telegram end-to-end tests with real accounts (kept strictly opt-in outside public CI).
+
+#### Future release signing and deployment
+
+When Joma enters public beta/release (Phase 11), signing credentials (Android release keystore, Windows Authenticode certificate, Linux/macOS signing/notarization) must be stored in protected GitHub Environments/Secrets restricted exclusively to manual release workflows triggered by maintainers, never exposed to PRs or routine CI runs.
+
+### 12.3 Branch strategy
 
 - `main`: always buildable and releasable.
 - `develop`: optional integration branch if the team needs it.
@@ -888,7 +953,7 @@ Keep upstream history. Do not replace the repository with a fresh code dump. Syn
 
 Every feature PR should include tests, migration notes where applicable, UI screenshots for visible changes, and a statement about data-loss/security impact.
 
-### 12.3 Coding-agent rules
+### 12.4 Coding-agent rules
 
 - First inspect the repository; do not assume the README is the whole implementation.
 - Do not rewrite working subsystems merely to match personal preferences.
@@ -1053,8 +1118,8 @@ Measure quality rather than raw feature count.
 
 The recommended order is:
 
-1. Fork TeleDrive and complete the repository audit.
-2. Prove baseline builds/tests on Windows and Android.
+1. Fork TeleDrive, establish GitHub Actions as the CI-first build/test environment, and complete the repository audit.
+2. Verify baseline builds and tests in GitHub Actions (shared, UI, Android, Windows desktop, and Linux desktop).
 3. Harden transfer, encryption-cache, index-repair and recovery paths.
 4. Establish the independent brand and polished core UI.
 5. Implement the Windows virtual-drive adapter with safe staged writes.
