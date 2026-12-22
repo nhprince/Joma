@@ -17,7 +17,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `192cdfff` | [`51062405076`](https://github.com/nhprince/Joma/actions/runs/51062405076) | **Batch 2:** `REL-02`, `REL-07a` | Done (4/4 green) |
 | `ac858e5b` | [`51065754347`](https://github.com/nhprince/Joma/actions/runs/51065754347) | **Phase 1 Rebrand (`CORE-01`):** Joma branding (38 `strings.xml`), isolated data paths/DB (`joma.db`), warm yellow notebook theme; built `joma-android-debug` & `joma-windows-installers` | Done (4/4 green) |
 | `688ab540` | [`51072484771`](https://github.com/nhprince/Joma/actions/runs/51072484771) | **Batch 3:** `REL-04`, `REL-05`, `REL-06`, `REL-07b` | Done (4/4 green) |
-| *pending commit* | *pending* | **Security Quick Wins:** `SEC-03`, `SEC-04`, `SEC-05`, `SEC-06` (core subset) | Ready for CI |
+| `c93008c6` | [`51084710854`](https://github.com/nhprince/Joma/actions/runs/51084710854) | **Security Quick Wins:** `SEC-03`, `SEC-04`, `SEC-05`, `SEC-06` (core subset) (`5aa2db5f`, `5158a399`, `c93008c6`) | Done (4/4 green) |
 
 ---
 
