@@ -20,6 +20,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `c93008c6` | [`51084710854`](https://github.com/nhprince/Joma/actions/runs/51084710854) | **Security Quick Wins:** `SEC-03`, `SEC-04`, `SEC-05`, `SEC-06` (core subset) (`5aa2db5f`, `5158a399`, `c93008c6`) | Done (4/4 green) |
 | `b3251dfa` | [`51105227312`](https://github.com/nhprince/Joma/actions/runs/51105227312) | **Product & DX Quick Wins:** `FIX-04`, `DX-03`, `DX-04` | Done (4/4 green) |
 | `72d4ee8e` | [`51114795737`](https://github.com/nhprince/Joma/actions/runs/51114795737) | **Batch 4 (Reliability):** `REL-08`, `REL-09` | Done (4/4 green) |
+| `a4415178` | [`51115922840`](https://github.com/nhprince/Joma/actions/runs/51115922840) | **DX & Governance:** `DX-05`, `CORE-07` (`CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`) | Done (4/4 green) |
 
 ---
 
@@ -30,7 +31,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **DX-02** — Manual `workflow_dispatch` smoke build with `build_artifacts: true` (run `51065754347` uploaded Android debug APK & Windows installers)
 - [x] **DX-03** — Verified single `telephoto.zoomable` entry in `desktop/build.gradle.kts` & updated stale `DesktopPreviewScreen.kt` KDoc (`b3251dfa`)
 - [x] **DX-04** — Updated `.github/workflows/release.yml` for Joma branding, `environment: release`, and strict `KEYSTORE` secret check (`b3251dfa`)
-- [ ] **DX-05** — Add automated SBOM / license report step & `THIRD_PARTY_NOTICES.md`
+- [x] **DX-05** — Added `THIRD_PARTY_NOTICES.md` & CI `joma-dependency-inventory` artifact step (`a4415178`)
 
 ### 2. Immediate Fixes
 - [x] **FIX-01** — Wrap `TransferExecutor.uploadInParts()` in `.failWhenIdle(messages.uploadStalled)` (`f430b8ed`)
@@ -59,7 +60,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [ ] **CORE-04** — Named backup profiles (Room migration v30→v31)
 - [ ] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts, metadata panel
 - [ ] **CORE-06** — Gallery/media polish (audio queue/shuffle, playback resume parity, HEIC validation, thumbnail rebuild)
-- [ ] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, and `docs/adr/`
+- [ ] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md` *(done in `a4415178`)*, and `docs/adr/` *(remaining)*
 
 ### 5. Security & Privacy Hardening
 - [ ] **SEC-01** — Integrate macOS Keychain & Linux Secret Service/libsecret
