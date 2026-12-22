@@ -21,6 +21,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `b3251dfa` | [`51105227312`](https://github.com/nhprince/Joma/actions/runs/51105227312) | **Product & DX Quick Wins:** `FIX-04`, `DX-03`, `DX-04` | Done (4/4 green) |
 | `72d4ee8e` | [`51114795737`](https://github.com/nhprince/Joma/actions/runs/51114795737) | **Batch 4 (Reliability):** `REL-08`, `REL-09` | Done (4/4 green) |
 | `a4415178` | [`51115922840`](https://github.com/nhprince/Joma/actions/runs/51115922840) | **DX & Governance:** `DX-05`, `CORE-07` (`CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`) | Done (4/4 green) |
+| `e0e38c1c` | [`51117477324`](https://github.com/nhprince/Joma/actions/runs/51117477324) | **Security Follow-up (`SEC-06`):** zero `passphrase` & `kek` buffers in `KeyBackupCodec` | Done (4/4 green) |
 
 ---
 
@@ -68,7 +69,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **SEC-03** — Encrypt `IndexSnapshot` with `TDI1` header on encrypted drives & reject plaintext on encrypted drives (`IndexSnapshot.kt`)
 - [x] **SEC-04** — Remove silent plaintext fallbacks in `FolderStateSynchronizer.unseal()` (reject unsealed on encrypted drives) & `ProxyRepositoryImpl.unseal()` (reject unsealed pending migration)
 - [x] **SEC-05** — Complete logout/wipe: wipe `logs/` & `joma-log.txt`, `VACUUM` after desktop table clear, zero evicted/cleared keys in `FileWrappedKeyRepository`
-- [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()` *(follow-up: narrow `file_paths.xml` after auditing external share callers & zero passphrase `CharArray` buffers in `KeyBackupCodec`)*
+- [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()`, zero `passphrase`/`kek` buffers in `KeyBackupCodec` (`e0e38c1c`) *(follow-up: narrow `file_paths.xml` once `DebugLogRecorder` moves out of root `cacheDir` during `CORE-03`)*
 - [ ] **SEC-07** — Encrypted local staging/cache for mounted & encrypted transfers
 
 ### 6. Windows Filesystem Integration
