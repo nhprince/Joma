@@ -23,6 +23,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `a4415178` | [`51115922840`](https://github.com/nhprince/Joma/actions/runs/51115922840) | **DX & Governance:** `DX-05`, `CORE-07` (`CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`) | Done (4/4 green) |
 | `e0e38c1c` | [`51117477324`](https://github.com/nhprince/Joma/actions/runs/51117477324) | **Security Follow-up (`SEC-06`):** zero `passphrase` & `kek` buffers in `KeyBackupCodec` | Done (4/4 green) |
 | `931e6ada` | [`51118836416`](https://github.com/nhprince/Joma/actions/runs/51118836416) | **Diagnostics & `SEC-06` Complete:** `CORE-03` (`DiagnosticRedactor`, `exports/` log path), narrowed `file_paths.xml` | Done (4/4 green) |
+| `15f4c9cd` | [`51121266417`](https://github.com/nhprince/Joma/actions/runs/51121266417) | **Windows Mount Foundation:** `FS-01` (`ADR-004..007`), `FS-02` (`:shared` mount contracts) | Done (4/4 green) |
 
 ---
 
@@ -74,8 +75,8 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [ ] **SEC-07** — Encrypted local staging/cache for mounted & encrypted transfers
 
 ### 6. Windows Filesystem Integration
-- [ ] **FS-01** — Write/approve ADRs 004–007
-- [ ] **FS-02** — Define `MountService`, `FilesystemOperations`, `StagedWriteRepository` interfaces in `:shared`
+- [x] **FS-01** — Drafted ADRs 004–007 (`docs/adr/`, pending owner sign-off) (`15f4c9cd`)
+- [x] **FS-02** — Defined pure `MountService`, `FilesystemOperations`, `StagedWriteRepository` interfaces in `:shared` (`15f4c9cd`)
 - [ ] **FS-03** — Build authenticated loopback bridge (`127.0.0.1:0`, CSPRNG token, constant-time auth)
 - [ ] **FS-04** — Read-only Windows mount PoC (WinFsp)
 - [ ] **FS-05** — Durable staged read/write pipeline
