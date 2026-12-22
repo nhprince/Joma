@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.HashAccumulator
+import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -152,7 +153,10 @@ class PartUploader(
             throw IOException("Source file changed during upload")
         }
 
-        emit(PartUploadEvent.Completed(done.values.sortedBy { it.partIndex }, hasher?.result()))
+        val finalHash = hasher?.result() ?: withContext(dispatchers.io) {
+            Hashing.sha256(source)
+        }
+        emit(PartUploadEvent.Completed(done.values.sortedBy { it.partIndex }, finalHash))
     }
 
     suspend fun discardParts(fileId: String) {

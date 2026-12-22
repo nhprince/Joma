@@ -184,29 +184,28 @@ class TrashRepositoryImpl(
 
         val parts = ids.chunked(SQL_BATCH).flatMap { filePartDao.partsOfAll(it) }
         val sharedIcons = iconsKeptElsewhere(entities)
-        val remoteByChat = (
+        val remoteEntries = (
                 entities
                     .filter { it.chatId != null && it.messageId != null }
-                    .map { it.chatId!! to it.messageId!! } +
+                    .map { Triple(it.chatId!!, it.messageId!!, it.id) } +
                         parts
                             .filter { it.chatId != null && it.messageId != null }
-                            .map { it.chatId!! to it.messageId!! } +
+                            .map { Triple(it.chatId!!, it.messageId!!, it.fileId) } +
                         entities
                             .filter { it.chatId != null && it.iconFileId != null }
                             .filter { it.iconFileId !in sharedIcons }
                             .mapNotNull { entity ->
                                 val iconMsgId = entity.iconFileId?.let(PreviewUploader::messageIdOf)
-                                if (iconMsgId != null) entity.chatId!! to iconMsgId else null
+                                if (iconMsgId != null) Triple(entity.chatId!!, iconMsgId, entity.id) else null
                             }
                 )
-            .distinct()
-            .groupBy({ it.first }, { it.second })
+            .distinctBy { it.first to it.second }
+
+        val remoteByChat = remoteEntries.groupBy({ it.first }, { it.second })
 
         pendingDeleteDao.upsertAll(
-            remoteByChat.flatMap { (chatId, messageIds) ->
-                messageIds.map { messageId ->
-                    PendingDeleteEntity(chatId, messageId, ids.first())
-                }
+            remoteEntries.map { (chatId, messageId, fileId) ->
+                PendingDeleteEntity(chatId, messageId, fileId)
             }
         )
 
