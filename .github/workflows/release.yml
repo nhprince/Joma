@@ -38,6 +38,7 @@ jobs:
   android:
     name: Android
     runs-on: ubuntu-latest
+    environment: release
     needs: version
     steps:
       - uses: actions/checkout@v7
@@ -55,7 +56,14 @@ jobs:
         uses: ./.github/actions/build-ffmpeg-decoder
 
       - name: Decode keystore
-        run: echo "${{ secrets.KEYSTORE }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::KEYSTORE secret is not configured in the 'release' environment."
+            exit 1
+          fi
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/keystore.jks"
 
       - name: Assemble signed release APKs
         env:
@@ -67,7 +75,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: android-release
+          name: joma-android-release
           path: android/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
@@ -98,7 +106,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: windows-release
+          name: joma-windows-release
           path: desktop/build/compose/binaries/main/msi/*.msi
           if-no-files-found: error
 
@@ -107,7 +115,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: windows-exe-release
+          name: joma-windows-exe-release
           path: desktop/build/compose/binaries/main/exe/*.exe
           if-no-files-found: error
 
@@ -133,7 +141,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: linux-release
+          name: joma-linux-release
           path: desktop/build/deb/*.deb
           if-no-files-found: error
 
@@ -144,7 +152,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: linux-rpm-release
+          name: joma-linux-rpm-release
           path: desktop/build/rpm/*.rpm
           if-no-files-found: error
 
@@ -186,7 +194,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: appimage-release
+          name: joma-appimage-release
           path: desktop/build/appimage/*.AppImage
           if-no-files-found: error
 
@@ -212,7 +220,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: macos-release
+          name: joma-macos-release
           path: desktop/build/compose/binaries/main/dmg/*.dmg
           if-no-files-found: error
 
@@ -250,7 +258,7 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.version.outputs.tag }}
-          name: TeleDrive ${{ needs.version.outputs.tag }}
+          name: Joma ${{ needs.version.outputs.tag }}
           target_commitish: ${{ needs.version.outputs.sha }}
           draft: true
           files: |

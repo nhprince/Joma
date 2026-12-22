@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -51,6 +52,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.desktop.media.ExternalMediaPlayer
 import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
 import com.drdisagree.teledrive.desktop.resources.preview_open_failed
@@ -74,6 +76,7 @@ import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_rename
 import com.drdisagree.teledrive.resources.common_rename_file
+import com.drdisagree.teledrive.resources.note_edit_action
 import com.drdisagree.teledrive.resources.preview_confirm_trash_file_message
 import com.drdisagree.teledrive.resources.preview_copy_image_failed
 import com.drdisagree.teledrive.resources.preview_file_info
@@ -92,13 +95,14 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Media never plays in the window; anything the shared resolver cannot render inline opens in the
- * system viewer.
+ * Renders supported images, documents, text, and audio/video inline; anything the shared resolver
+ * cannot render opens in the system viewer.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DesktopPreviewScreen(
     onBack: () -> Unit,
+    onEditNote: (String, String) -> Unit = { _, _ -> },
     viewModel: PreviewViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -199,6 +203,23 @@ fun DesktopPreviewScreen(
                 },
                 actions = {
                     file?.let { currentFile ->
+                        if (MimeTypes.isText(currentFile.mimeType)) {
+                            IconTooltip(label = stringResource(Res.string.note_edit_action)) {
+                                IconButton(
+                                    onClick = {
+                                        onEditNote(
+                                            currentFile.id,
+                                            currentFile.name.substringBeforeLast('.')
+                                        )
+                                    }
+                                ) {
+                                    Icon(
+                                        Icons.Filled.Edit,
+                                        contentDescription = stringResource(Res.string.note_edit_action)
+                                    )
+                                }
+                            }
+                        }
                         IconTooltip(label = stringResource(Res.string.preview_file_info)) {
                             IconButton(onClick = { viewModel.showInfo(currentFile) }) {
                                 Icon(
