@@ -19,6 +19,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `688ab540` | [`51072484771`](https://github.com/nhprince/Joma/actions/runs/51072484771) | **Batch 3:** `REL-04`, `REL-05`, `REL-06`, `REL-07b` | Done (4/4 green) |
 | `c93008c6` | [`51084710854`](https://github.com/nhprince/Joma/actions/runs/51084710854) | **Security Quick Wins:** `SEC-03`, `SEC-04`, `SEC-05`, `SEC-06` (core subset) (`5aa2db5f`, `5158a399`, `c93008c6`) | Done (4/4 green) |
 | `b3251dfa` | [`51105227312`](https://github.com/nhprince/Joma/actions/runs/51105227312) | **Product & DX Quick Wins:** `FIX-04`, `DX-03`, `DX-04` | Done (4/4 green) |
+| `72d4ee8e` | [`51114795737`](https://github.com/nhprince/Joma/actions/runs/51114795737) | **Batch 4 (Reliability):** `REL-08`, `REL-09` | Done (4/4 green) |
 
 ---
 
@@ -47,8 +48,8 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **REL-06** — Add `ManifestCodec.encodeChecked()`, route oversized captions to `saveOverride()`, exclude `MEDIA_CAPTION_TOO_LONG` from silent permanent drops (`688ab540`)
 - [x] **REL-07a** — Store exact owning `fileId` on each `PendingDeleteEntity` in `TrashRepositoryImpl.deleteFilesPermanently()` (`192cdfff`)
 - [x] **REL-07b** — Record `PendingDeleteEntity(..., PendingDeleteEntity.NO_FILE)` in `FileRepositoryImpl.saveNote()` (`688ab540`)
-- [ ] **REL-08** — Surface `FolderStateSynchronizer` missing-key skip, `partial` 200k scan cap, and Desktop `onTerminalFailure` notifications
-- [ ] **REL-09** — Guard `CacheRepositoryImpl.clearThumbnails()` against active uploads
+- [x] **REL-08** — Surface `FolderStateSynchronizer` missing-key skip, `partial` 200k scan cap, and Desktop `onTerminalFailure` notifications (`72d4ee8e`)
+- [x] **REL-09** — Guard `CacheRepositoryImpl.clearThumbnails()` against active uploads (`72d4ee8e`)
 - [ ] **REL-10** — Read-only Storage Health audit & repair preview
 
 ### 4. Branding & Core Product Development
