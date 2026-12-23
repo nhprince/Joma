@@ -164,7 +164,7 @@ class StreamCrypto {
         return cipher.doFinal(frame, LENGTH_BYTES, sealedLength)
     }
 
-    fun encryptBytes(key: ByteArray, plaintext: ByteArray): ByteArray {
+    fun encryptBytes(key: ByteArray, plaintext: ByteArray, aad: ByteArray? = null): ByteArray {
         val nonce = ByteArray(NONCE_LENGTH).also(secureRandom::nextBytes)
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(
@@ -172,10 +172,11 @@ class StreamCrypto {
             SecretKeySpec(key, "AES"),
             GCMParameterSpec(TAG_BITS, nonce)
         )
+        if (aad != null) cipher.updateAAD(aad)
         return nonce + cipher.doFinal(plaintext)
     }
 
-    fun decryptBytes(key: ByteArray, blob: ByteArray): ByteArray {
+    fun decryptBytes(key: ByteArray, blob: ByteArray, aad: ByteArray? = null): ByteArray {
         require(blob.size > NONCE_LENGTH + TAG_BYTES) { "Blob too short" }
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(
@@ -183,6 +184,7 @@ class StreamCrypto {
             SecretKeySpec(key, "AES"),
             GCMParameterSpec(TAG_BITS, blob, 0, NONCE_LENGTH)
         )
+        if (aad != null) cipher.updateAAD(aad)
         return cipher.doFinal(blob, NONCE_LENGTH, blob.size - NONCE_LENGTH)
     }
 
