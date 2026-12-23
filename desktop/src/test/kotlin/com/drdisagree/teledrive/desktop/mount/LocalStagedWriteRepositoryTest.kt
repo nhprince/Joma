@@ -72,13 +72,15 @@ class LocalStagedWriteRepositoryTest {
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun `rejects traversal virtual path`() = runBlocking {
-        val dir = Files.createTempDirectory("joma-staged-invalid").toFile()
-        try {
-            val repo = LocalStagedWriteRepository(dir)
-            repo.beginWrite("/../secret.txt")
-        } finally {
-            dir.deleteRecursively()
+    fun `rejects traversal virtual path`() {
+        runBlocking {
+            val dir = Files.createTempDirectory("joma-staged-invalid").toFile()
+            try {
+                val repo = LocalStagedWriteRepository(dir)
+                repo.beginWrite("/../secret.txt")
+            } finally {
+                dir.deleteRecursively()
+            }
         }
     }
 }
