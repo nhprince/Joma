@@ -14,6 +14,8 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Durable local staging repository for virtual-drive writes (`FS-05`, `ADR-006`).
@@ -27,6 +29,7 @@ class LocalStagedWriteRepository(
     private val clock: () -> Long = System::currentTimeMillis
 ) : StagedWriteRepository {
 
+    private val mutex = Mutex()
     private val entries = ConcurrentHashMap<String, StagedWrite>()
     private val stateFlow = MutableStateFlow<List<StagedWrite>>(emptyList())
 
@@ -41,8 +44,7 @@ class LocalStagedWriteRepository(
                 .sortedByDescending { it.updatedAtMs }
         }
 
-    @Synchronized
-    override suspend fun beginWrite(virtualPath: String): StagedWrite {
+    override suspend fun beginWrite(virtualPath: String): StagedWrite = mutex.withLock {
         val normalized = MountPathValidator.normalize(virtualPath)
             ?: throw IllegalArgumentException("Invalid virtual path: $virtualPath")
         val id = UUID.randomUUID().toString()
@@ -58,11 +60,10 @@ class LocalStagedWriteRepository(
         persistMeta(entry)
         entries[id] = entry
         publish()
-        return entry
+        entry
     }
 
-    @Synchronized
-    override suspend fun writeChunk(id: String, offset: Long, data: ByteArray) {
+    override suspend fun writeChunk(id: String, offset: Long, data: ByteArray) = mutex.withLock {
         require(offset >= 0L) { "offset must be non-negative" }
         val current = entries[id] ?: throw IllegalStateException("Unknown staged write: $id")
         require(current.state == StagedWriteState.OPEN) {
@@ -80,8 +81,7 @@ class LocalStagedWriteRepository(
         publish()
     }
 
-    @Synchronized
-    override suspend fun commit(id: String, totalSizeBytes: Long) {
+    override suspend fun commit(id: String, totalSizeBytes: Long) = mutex.withLock {
         require(totalSizeBytes >= 0L) { "totalSizeBytes must be non-negative" }
         val current = entries[id] ?: throw IllegalStateException("Unknown staged write: $id")
         val file = partFile(id)
@@ -100,17 +100,15 @@ class LocalStagedWriteRepository(
         publish()
     }
 
-    @Synchronized
-    override suspend fun discard(id: String) {
+    override suspend fun discard(id: String) = mutex.withLock {
         entries.remove(id)
         runCatching { partFile(id).delete() }
         runCatching { metaFile(id).delete() }
         publish()
     }
 
-    @Synchronized
-    override suspend fun markUploaded(id: String) {
-        val current = entries[id] ?: return
+    override suspend fun markUploaded(id: String) = mutex.withLock {
+        val current = entries[id] ?: return@withLock
         val updated = current.copy(
             state = StagedWriteState.COMPLETED,
             updatedAtMs = clock(),
@@ -122,9 +120,8 @@ class LocalStagedWriteRepository(
         publish()
     }
 
-    @Synchronized
-    override suspend fun markFailed(id: String, reason: String) {
-        val current = entries[id] ?: return
+    override suspend fun markFailed(id: String, reason: String) = mutex.withLock {
+        val current = entries[id] ?: return@withLock
         val updated = current.copy(
             state = StagedWriteState.FAILED,
             updatedAtMs = clock(),

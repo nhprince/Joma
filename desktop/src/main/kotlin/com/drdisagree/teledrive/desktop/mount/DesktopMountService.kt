@@ -9,6 +9,8 @@ import java.io.Closeable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Coordinates the authenticated [MountBridgeServer] with the platform WinFsp backend (`FS-04`).
@@ -25,6 +27,7 @@ class DesktopMountService(
     private val onStopAdapter: () -> Unit = {}
 ) : MountService, Closeable {
 
+    private val mutex = Mutex()
     private val _state = MutableStateFlow<MountState>(MountState.Unmounted)
     override val state: StateFlow<MountState> = _state.asStateFlow()
 
@@ -34,11 +37,10 @@ class DesktopMountService(
 
     override suspend fun isBackendAvailable(): Boolean = detector.isAvailable()
 
-    @Synchronized
-    override suspend fun mount(config: MountConfig): MountResult {
+    override suspend fun mount(config: MountConfig): MountResult = mutex.withLock {
         if (!detector.isAvailable()) {
             _state.value = MountState.Failed("WinFsp is not installed")
-            return MountResult.BackendUnavailable
+            return@withLock MountResult.BackendUnavailable
         }
 
         val target = DriveLetterPicker.normalizeDriveLetter(config.mountPoint)
@@ -46,7 +48,7 @@ class DesktopMountService(
         if (!driveLetterPicker.isValidMountPoint(target)) {
             val message = "Drive letter $target is invalid or already in use"
             _state.value = MountState.Failed(message)
-            return MountResult.Error(message)
+            return@withLock MountResult.Error(message)
         }
 
         _state.value = MountState.Mounting(target)
@@ -56,7 +58,7 @@ class DesktopMountService(
             val message = "Failed to start mount bridge: ${t.message ?: t::class.simpleName}"
             SafeLog.w(TAG, message)
             _state.value = MountState.Failed(message)
-            return MountResult.Error(message)
+            return@withLock MountResult.Error(message)
         }
 
         val started = runCatching { onStartAdapter(config.copy(mountPoint = target), session) }
@@ -65,17 +67,16 @@ class DesktopMountService(
             bridgeServer.stop()
             val message = "Mount adapter failed to attach $target"
             _state.value = MountState.Failed(message)
-            return MountResult.Error(message)
+            return@withLock MountResult.Error(message)
         }
 
         activeSession = session
         _state.value = MountState.Mounted(mountPoint = target, readOnly = config.readOnly)
         SafeLog.d(TAG, "Mounted $target (readOnly=${config.readOnly})")
-        return MountResult.Success(target)
+        MountResult.Success(target)
     }
 
-    @Synchronized
-    override suspend fun unmount() {
+    override suspend fun unmount() = mutex.withLock {
         runCatching { onStopAdapter() }
         bridgeServer.stop()
         activeSession = null
