@@ -20,7 +20,8 @@ enum class AppLanguage(val code: String, val rightToLeft: Boolean = false) {
     HINDI("hi"),
     ARABIC("ar", rightToLeft = true),
     PERSIAN("fa", rightToLeft = true),
-    HEBREW("he", rightToLeft = true);
+    HEBREW("he", rightToLeft = true),
+    BANGLA("bn");
 
     companion object {
         private val LEGACY_CODES = mapOf("iw" to "he", "in" to "id")

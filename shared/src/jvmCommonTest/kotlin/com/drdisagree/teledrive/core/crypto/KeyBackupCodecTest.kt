@@ -54,9 +54,61 @@ class KeyBackupCodecTest {
     fun `version 1 backups still open as shared`() {
         val current = codec.encode(contentKey, "pw".toCharArray(), hint = "old")
         val legacy = current.copyOfRange(0, 4) + byteArrayOf(1) + current.copyOfRange(6, current.size)
-        assertArrayEquals(contentKey, codec.decode(legacy, "pw".toCharArray()))
+        assertNull(codec.decode(legacy, "pw".toCharArray()))
         assertEquals("old", codec.readInfo(legacy)?.hint)
         assertFalse(codec.readInfo(legacy)!!.ownKey)
+    }
+
+    @Test
+    fun `version 3 backups reject modified scope or hint`() {
+        val blob = codec.encode(contentKey, "pw".toCharArray(), hint = "work", ownKey = true)
+        assertEquals(3.toByte(), blob[4])
+
+        val flippedScope = blob.copyOf()
+        flippedScope[5] = 0 // SCOPE_DRIVE -> SCOPE_SHARED
+        assertNull(codec.decode(flippedScope, "pw".toCharArray()))
+
+        val flippedHint = blob.copyOf()
+        val hintStart = 4 + 2 + 4 + 16 + 2
+        flippedHint[hintStart] = (flippedHint[hintStart].toInt() xor 0x01).toByte()
+        assertNull(codec.decode(flippedHint, "pw".toCharArray()))
+    }
+
+    @Test
+    fun `legacy version 1 and 2 backups without AAD still open`() {
+        val kdf = PassphraseKdf()
+        val streamCrypto = StreamCrypto()
+        val salt = kdf.newSalt()
+        val passphrase = "pw".toCharArray()
+        val kek = kdf.deriveKey(passphrase, salt, PassphraseKdf.ITERATIONS)
+        val sealed = streamCrypto.encryptBytes(kek, contentKey)
+        kek.fill(0)
+        val hintBytes = "old".toByteArray(Charsets.UTF_8)
+
+        val v2Blob = java.nio.ByteBuffer.allocate(4 + 2 + 4 + salt.size + 2 + hintBytes.size + sealed.size)
+            .put(byteArrayOf(0x54, 0x44, 0x4B, 0x42))
+            .put(2.toByte())
+            .put(1.toByte())
+            .putInt(PassphraseKdf.ITERATIONS)
+            .put(salt)
+            .putShort(hintBytes.size.toShort())
+            .put(hintBytes)
+            .put(sealed)
+            .array()
+        assertArrayEquals(contentKey, codec.decode(v2Blob, passphrase.copyOf()))
+        assertTrue(codec.readInfo(v2Blob)!!.ownKey)
+
+        val v1Blob = java.nio.ByteBuffer.allocate(4 + 1 + 4 + salt.size + 2 + hintBytes.size + sealed.size)
+            .put(byteArrayOf(0x54, 0x44, 0x4B, 0x42))
+            .put(1.toByte())
+            .putInt(PassphraseKdf.ITERATIONS)
+            .put(salt)
+            .putShort(hintBytes.size.toShort())
+            .put(hintBytes)
+            .put(sealed)
+            .array()
+        assertArrayEquals(contentKey, codec.decode(v1Blob, passphrase.copyOf()))
+        assertFalse(codec.readInfo(v1Blob)!!.ownKey)
     }
 
     @Test

@@ -1126,6 +1126,7 @@
         <item>العربية</item>
         <item>فارسی</item>
         <item>עברית</item>
+        <item>বাংলা</item>
     </string-array>
     <string-array name="launcher_icon_labels">
         <item>Clásico</item>

@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">জমা</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">আরও কাজ</string>
+    <string name="common_back">পিছনে</string>
+    <string name="common_download">ডাউনলোড</string>
+    <string name="common_free_space">জায়গা খালি করুন</string>
+    <string name="common_move_trash">ট্র্যাশে সরান</string>
+    <string name="common_rename">নাম পরিবর্তন</string>
+    <string name="common_rename_file">ফাইলের নাম পরিবর্তন</string>
+    <string name="common_upload">আপলোড</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">টেক্সট সম্পাদনা</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">ডিক্রিপশন ব্যর্থ হয়েছে</string>
+    <string name="transfer_error_download_ended">ডাউনলোড অপ্রত্যাশিতভাবে বন্ধ হয়ে গেছে</string>
+    <string name="transfer_error_download_stalled">ডাউনলোড সাড়া দেওয়া বন্ধ করেছে</string>
+    <string name="transfer_error_downloaded_missing">ডাউনলোড করা ফাইল পাওয়া যায়নি</string>
+    <string name="transfer_error_file_record_missing">ফাইলের রেকর্ড পাওয়া যায়নি</string>
+    <string name="transfer_error_key_missing">এনক্রিপশন কী পাওয়া যায়নি। সেটিংস থেকে পুনরুদ্ধার করুন।</string>
+    <string name="transfer_error_local_file_gone">লোকাল ফাইলটি আর নেই</string>
+    <string name="transfer_error_no_file_reference">ট্রান্সফারে কোনো ফাইল রেফারেন্স নেই</string>
+    <string name="transfer_error_no_local_copy">আপলোড করার জন্য কোনো লোকাল কপি নেই</string>
+    <string name="transfer_error_no_remote_copy">ফাইলের কোনো রিমোট কপি নেই</string>
+    <string name="transfer_error_save_failed">ডাউনলোড সংরক্ষণ করা যায়নি</string>
+    <string name="transfer_error_verify_failed">ডাউনলোড করা ফাইলটি মূলের সাথে মেলেনি। আবার ডাউনলোড করার চেষ্টা করুন।</string>
+    <string name="transfer_error_unexpected">অপ্রত্যাশিত ত্রুটির কারণে ট্রান্সফার বন্ধ হয়ে গেছে। আবার চেষ্টা করুন।</string>
+    <string name="transfer_error_destination_full">ডাউনলোড সংরক্ষণের জায়গায় পর্যাপ্ত খালি স্থান নেই। প্রয়োজন %1$s।</string>
+    <string name="transfer_error_cache_full">Joma-এর অস্থায়ী ফাইলের জন্য পর্যাপ্ত খালি স্থান নেই। প্রয়োজন %1$s।</string>
+    <string name="transfer_error_upload_ended">আপলোড অপ্রত্যাশিতভাবে বন্ধ হয়ে গেছে</string>
+    <string name="transfer_error_upload_stalled">আপলোড সাড়া দেওয়া বন্ধ করেছে</string>
+    <string name="transfer_error_upload_damaged">আপলোড করা ফাইলটি মূলের সাথে মেলেনি। আবার আপলোড করতে পুনরায় চেষ্টা করুন।</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">ব্যাকআপ সম্পন্ন</string>
+    <string name="notification_backup_summary">%2$dটির মধ্যে %1$dটি ফাইল ব্যাকআপ হয়েছে</string>
+    <string name="notification_channel_backup">ব্যাকআপ</string>
+    <string name="notification_channel_backup_desc">ব্যাকআপের অগ্রগতি এবং ফলাফল</string>
+    <string name="notification_channel_failures">ব্যর্থতা</string>
+    <string name="notification_channel_failures_desc">ব্যর্থ ট্রান্সফার এবং ব্যাকআপ</string>
+    <string name="notification_channel_transfers">ট্রান্সফার</string>
+    <string name="notification_channel_transfers_desc">আপলোড এবং ডাউনলোডের অগ্রগতি</string>
+    <string name="notification_channel_updates">অ্যাপ আপডেট</string>
+    <string name="notification_channel_updates_desc">নতুন রিলিজ এলে জানায়</string>
+    <string name="notification_download_failed">ডাউনলোড ব্যর্থ হয়েছে</string>
+    <string name="notification_downloading_many">%2$dটির মধ্যে %1$dটি ফাইল ডাউনলোড হচ্ছে</string>
+    <string name="notification_downloading_one">একটি ফাইল ডাউনলোড হচ্ছে</string>
+    <string name="notification_publish_progress">%2$dটির মধ্যে %1$dটি ফাইল আপডেট হয়েছে</string>
+    <string name="notification_publish_waiting">Telegram-এর সীমায় বিরতি · %1$s পর আবার শুরু হবে</string>
+    <string name="notification_free_up_space_title">জায়গা খালি করা হচ্ছে</string>
+    <string name="notification_free_up_space_running">ব্যাকআপ করা ফাইলের লোকাল কপি সরানো হচ্ছে</string>
+    <string name="notification_publish_title">Telegram-এ পরিবর্তন সংরক্ষণ করা হচ্ছে</string>
+    <string name="notification_transfer_and_more">%1$s এবং আরও %2$dটি</string>
+    <string name="notification_transferring_many">%2$dটির মধ্যে %1$dটি ফাইল ট্রান্সফার হচ্ছে</string>
+    <string name="notification_transfers_active">ট্রান্সফার চলছে</string>
+    <string name="notification_update_message">%1$s %2$s ডাউনলোডের জন্য প্রস্তুত</string>
+    <string name="notification_update_skip">এই সংস্করণ বাদ দিন</string>
+    <string name="notification_update_title">আপডেট পাওয়া গেছে</string>
+    <string name="notification_upload_failed">আপলোড ব্যর্থ হয়েছে</string>
+    <string name="notification_upload_damaged">আপলোড ক্ষতিগ্রস্ত হয়েছে</string>
+    <string name="notification_streaming_title">%1$s স্ট্রিমিং হচ্ছে</string>
+    <string name="notification_streaming_stop">বন্ধ করুন</string>
+    <string name="notification_channel_streaming">স্ট্রিমিং</string>
+    <string name="notification_channel_streaming_desc">অন্য অ্যাপে ভিডিও চলার সময় দেখায়</string>
+    <string name="notification_uploading_many">%2$dটির মধ্যে %1$dটি ফাইল আপলোড হচ্ছে</string>
+    <string name="notification_uploading_one">একটি ফাইল আপলোড হচ্ছে</string>
+</resources>

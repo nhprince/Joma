@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">জমা</string>
+    <string name="app_already_running">Joma ইতিমধ্যেই চালু আছে।</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">ফাইল</string>
+    <string name="nav_gallery">গ্যালারি</string>
+    <string name="nav_transfers">ট্রান্সফার</string>
+    <string name="nav_trash">ট্র্যাশ</string>
+    <string name="nav_channels">ড্রাইভ</string>
+    <string name="nav_proxy">প্রক্সি</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">my.telegram.org থেকে আপনার Telegram API তথ্য লিখুন</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">এগিয়ে যান</string>
+    <string name="auth_connecting">Telegram-এর সাথে সংযুক্ত হচ্ছে</string>
+    <string name="auth_phone_number">ফোন নম্বর</string>
+    <string name="auth_send_code">কোড পাঠান</string>
+    <string name="auth_code_sent_to">%1$s-এ পাঠানো কোড লিখুন</string>
+    <string name="auth_code">কোড</string>
+    <string name="auth_verify">যাচাই করুন</string>
+    <string name="auth_email_address">ইমেইল ঠিকানা</string>
+    <string name="auth_password">পাসওয়ার্ড</string>
+    <string name="auth_password_prompt">টু-স্টেপ পাসওয়ার্ড</string>
+    <string name="auth_password_hint">টু-স্টেপ পাসওয়ার্ড (ইঙ্গিত: %1$s)</string>
+    <string name="auth_sign_in">সাইন ইন করুন</string>
+    <string name="auth_confirm_other_device">অন্য ডিভাইসে নিশ্চিত করুন</string>
+    <string name="auth_registration_required">এই নম্বরে কোনো Telegram অ্যাকাউন্ট নেই। প্রথমে ফোনে নিবন্ধন করুন।</string>
+    <string name="auth_signed_in_as">%1$s হিসেবে সাইন ইন করা হয়েছে</string>
+    <string name="auth_signing_out">সাইন আউট হচ্ছে</string>
+    <string name="auth_session_closed">সেশন বন্ধ হয়েছে। অ্যাপটি পুনরায় চালু করুন।</string>
+    <string name="auth_failed">সাইন ইন ব্যর্থ হয়েছে: %1$s</string>
+    <string name="auth_your_account">আপনার অ্যাকাউন্ট</string>
+    <string name="auth_sign_out">সাইন আউট</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">আপনার ড্রাইভগুলো লোড হচ্ছে</string>
+    <string name="drive_pick_title">একটি ড্রাইভ বেছে নিন</string>
+    <string name="drive_pick_subtitle">ফাইলগুলো একটি ব্যক্তিগত Telegram চ্যানেলে সংরক্ষিত থাকে</string>
+    <string name="drive_create">নতুন ড্রাইভ তৈরি করুন</string>
+    <string name="drive_open">খুলুন</string>
+    <string name="drive_file_count">%1$dটি ফাইল</string>
+    <string name="drive_syncing">Telegram-এর সাথে সিঙ্ক হচ্ছে</string>
+    <string name="drive_empty">এই ড্রাইভে এখনো কোনো ফাইল নেই</string>
+    <string name="drive_sync">সিঙ্ক</string>
+    <string name="drive_upload">আপলোড</string>
+    <string name="drive_download">ডাউনলোড</string>
+    <string name="drive_downloaded">ডাউনলোড হয়েছে</string>
+    <string name="drive_queued">সারিবদ্ধ</string>
+    <string name="drive_upload_chooser_title">আপলোড করার জন্য একটি ফাইল বেছে নিন</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">সিস্টেম অ্যাপ দিয়ে খুলুন</string>
+    <string name="preview_stream">সিস্টেম প্লেয়ারে চালান</string>
+    <string name="preview_open_failed">সিস্টেম অ্যাপ দিয়ে ফাইলটি খোলা যায়নি</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">এনক্রিপশন কী পাওয়া যায়নি। সেটিংস থেকে পুনরুদ্ধার করুন।</string>
+    <string name="transfer_error_no_file_reference">ট্রান্সফারে কোনো ফাইল রেফারেন্স নেই</string>
+    <string name="transfer_error_file_record_missing">ফাইলের রেকর্ড পাওয়া যায়নি</string>
+    <string name="transfer_error_no_local_copy">আপলোড করার জন্য কোনো লোকাল কপি নেই</string>
+    <string name="transfer_error_local_file_gone">লোকাল ফাইলটি আর নেই</string>
+    <string name="transfer_error_upload_ended">আপলোড অপ্রত্যাশিতভাবে বন্ধ হয়ে গেছে</string>
+    <string name="transfer_error_upload_stalled">আপলোড সাড়া দেওয়া বন্ধ করেছে</string>
+    <string name="transfer_error_upload_damaged">আপলোড করা ফাইলটি মূলের সাথে মেলেনি। আবার আপলোড করতে পুনরায় চেষ্টা করুন।</string>
+    <string name="transfer_error_download_ended">ডাউনলোড অপ্রত্যাশিতভাবে বন্ধ হয়ে গেছে</string>
+    <string name="transfer_error_download_stalled">ডাউনলোড সাড়া দেওয়া বন্ধ করেছে</string>
+    <string name="transfer_error_downloaded_missing">ডাউনলোড করা ফাইল পাওয়া যায়নি</string>
+    <string name="transfer_error_no_remote_copy">ফাইলের কোনো রিমোট কপি নেই</string>
+    <string name="transfer_error_decryption_failed">ডিক্রিপশন ব্যর্থ হয়েছে</string>
+    <string name="transfer_error_save_failed">ডাউনলোড সংরক্ষণ করা যায়নি</string>
+    <string name="transfer_error_verify_failed">ডাউনলোড করা ফাইলটি মূলের সাথে মেলেনি। আবার ডাউনলোড করার চেষ্টা করুন।</string>
+    <string name="transfer_error_unexpected">অপ্রত্যাশিত ত্রুটির কারণে ট্রান্সফার বন্ধ হয়ে গেছে। আবার চেষ্টা করুন।</string>
+    <string name="transfer_error_destination_full">ডাউনলোড সংরক্ষণের জায়গায় পর্যাপ্ত খালি স্থান নেই। প্রয়োজন %1$s।</string>
+    <string name="transfer_error_cache_full">Joma-এর অস্থায়ী ফাইলের জন্য পর্যাপ্ত খালি স্থান নেই। প্রয়োজন %1$s।</string>
+    <string name="tray_open">Joma খুলুন</string>
+    <string name="tray_back_up_now">এখনই ব্যাকআপ করুন</string>
+    <string name="tray_quit">প্রস্থান</string>
+    <string name="tray_running_title">Joma এখনো চলছে</string>
+    <string name="tray_running_message">ব্যাকআপ এবং ট্রান্সফার ব্যাকগ্রাউন্ডে চলতে থাকবে। খুলতে বা বন্ধ করতে ট্রে আইকন ব্যবহার করুন।</string>
+    <string name="tray_update_message">%1$s %2$s ডাউনলোডের জন্য প্রস্তুত</string>
+    <string name="tray_update_title">আপডেট পাওয়া গেছে</string>
+</resources>

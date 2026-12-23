@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">জমা</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_files">ফাইল</string>
+    <string name="nav_gallery">গ্যালারি</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Common -->
+    <string name="common_back">পিছনে</string>
+    <string name="common_cancel">বাতিল</string>
+    <string name="common_download">ডাউনলোড</string>
+    <string name="common_upload">আপলোড</string>
+    <string name="common_rename">নাম পরিবর্তন</string>
+    <string name="common_rename_file">ফাইলের নাম পরিবর্তন</string>
+    <string name="common_delete_forever">স্থায়ীভাবে মুছুন</string>
+    <string name="common_confirm_trash_count_title">%1$dটি ট্র্যাশে সরাবেন?</string>
+    <string name="common_retry">পুনরায় চেষ্টা</string>
+    <string name="common_save">সংরক্ষণ</string>
+    <string name="common_share">শেয়ার</string>
+    <string name="common_backup_failed">ব্যাকআপ ব্যর্থ হয়েছে</string>
+    <string name="common_backup_not_backed_up">ব্যাকআপ করা হয়নি</string>
+    <string name="common_backup_queued">সারিবদ্ধ</string>
+    <string name="common_backup_uploading">আপলোড হচ্ছে</string>
+
+    <!-- Settings -->
+    <string name="settings_theme">থিম</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_backup_folders_title">ব্যাকআপ ফোল্ডার</string>
+    <string name="settings_backup_interval">ব্যাকআপের বিরতি</string>
+    <string name="settings_backup_results">ব্যাকআপের ফলাফল</string>
+
+    <string-array name="language_labels">
+        <item>সিস্টেম ডিফল্ট</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+        <item>עברית</item>
+        <item>বাংলা</item>
+    </string-array>
+</resources>

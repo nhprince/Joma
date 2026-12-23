@@ -22,5 +22,6 @@ class AppLanguageTest {
     fun `unknown and stored names still resolve`() {
         assertEquals(AppLanguage.SYSTEM, AppLanguage.fromCode("xx"))
         assertEquals(AppLanguage.PERSIAN, AppLanguage.fromCode("PERSIAN"))
+        assertEquals(AppLanguage.BANGLA, AppLanguage.fromCode("bn"))
     }
 }
