@@ -2,10 +2,10 @@ package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.domain.repository.StorageHealthIssueKind
 import com.drdisagree.teledrive.domain.repository.StorageHealthSeverity
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 class StorageHealthAnalyzerTest {
 
