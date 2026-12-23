@@ -29,6 +29,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `b7ceb226` | [`51230584103`](https://github.com/nhprince/Joma/actions/runs/51230584103) | **Batch 5 (`SEC-01`, `SEC-02` `TDKB` v3, `CORE-07`, `CORE-02`):** OS keyring cipher (macOS/Linux), `TDKB` v3 header-bound AAD, `ADR-001..003`, Bangla (`bn`) localization (`38d92465`, `b7ceb226`) | Done (4/4 green) |
 | `3d206d7e` | [`51233547296`](https://github.com/nhprince/Joma/actions/runs/51233547296) | **Security Complete (`SEC-02` `TDE2`/`ManifestCodec` v2, `SEC-07`):** `StreamAadContext`, `tde2:`/`tdk2:` AAD binding, `EncryptedStagingStore` & tests | Done (4/4 green) |
 | `49cc3132` | [`51234839580`](https://github.com/nhprince/Joma/actions/runs/51234839580) | **Named Backup Profiles (`CORE-04`):** `BackupProfileEntity`, `BackupProfileDao`, `BackupProfileRepository`, Room `MIGRATION_30_31` & migration tests | Done (4/4 green) |
+| `228be000` | [`51235848958`](https://github.com/nhprince/Joma/actions/runs/51235848958) | **Metadata & Collections (`CORE-05`):** `TagEntity`, `FileTagEntity`, `FolderStyleEntity`, `SmartCollection`, `MetadataRepository`, Room `MIGRATION_31_32` & migration tests | Done (4/4 green) |
 
 ---
 
@@ -66,7 +67,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **CORE-02** — Add Bangla (`bn`) localization resources (`android`, `desktop`, `ui`), `AppLanguage.BANGLA`, & align `language_labels` across all 20 UI locales (`b7ceb226`)
 - [x] **CORE-03** — Redacted diagnostic-bundle export via `DiagnosticRedactor` under `cacheDir/exports/joma-log.txt` (`931e6ada`)
 - [x] **CORE-04** — Named backup profiles (Room migration v30→v31, DAO, repository & migration tests) (`49cc3132`)
-- [ ] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts, metadata panel
+- [x] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts (Room v31→v32, DAOs, repository & migration tests; UI wiring next) (`228be000`)
 - [ ] **CORE-06** — Gallery/media polish (audio queue/shuffle, playback resume parity, HEIC validation, thumbnail rebuild)
 - [x] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md` (`a4415178`), and `docs/adr/ADR-001..007` (`15f4c9cd`, `38d92465`)
 
