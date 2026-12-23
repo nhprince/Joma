@@ -26,6 +26,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `15f4c9cd` | [`51121266417`](https://github.com/nhprince/Joma/actions/runs/51121266417) | **Windows Mount Foundation:** `FS-01` (`ADR-004..007`), `FS-02` (`:shared` mount contracts) | Done (4/4 green) |
 | `cbf060c3` | [`51223233356`](https://github.com/nhprince/Joma/actions/runs/51223233356) | **Loopback Bridge (`FS-03`):** `MountPathValidator`, `MountBridgeServer`, security tests | Done (4/4 green) |
 | `19eaf5f2` | [`51226380529`](https://github.com/nhprince/Joma/actions/runs/51226380529) | **Storage Health Audit (`REL-10`):** `StorageHealthRepository`, `StorageHealthAnalyzer`, read-only DAO queries & unit tests | Done (4/4 green) |
+| `b7ceb226` | [`51230584103`](https://github.com/nhprince/Joma/actions/runs/51230584103) | **Batch 5 (`SEC-01`, `SEC-02` `TDKB` v3, `CORE-07`, `CORE-02`):** OS keyring cipher (macOS/Linux), `TDKB` v3 header-bound AAD, `ADR-001..003`, Bangla (`bn`) localization (`38d92465`, `b7ceb226`) | Done (4/4 green) |
 
 ---
 
@@ -60,16 +61,16 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 
 ### 4. Branding & Core Product Development
 - [x] **CORE-01** — Rebrand identity to Joma, isolate data dirs/`joma.db`/installer settings, warm yellow notebook theme (`ac858e5b`)
-- [ ] **CORE-02** — Add Bangla (`bn`) localization resources & `AppLanguage` entry
+- [x] **CORE-02** — Add Bangla (`bn`) localization resources (`android`, `desktop`, `ui`), `AppLanguage.BANGLA`, & align `language_labels` across all 20 UI locales (`b7ceb226`)
 - [x] **CORE-03** — Redacted diagnostic-bundle export via `DiagnosticRedactor` under `cacheDir/exports/joma-log.txt` (`931e6ada`)
 - [ ] **CORE-04** — Named backup profiles (Room migration v30→v31)
 - [ ] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts, metadata panel
 - [ ] **CORE-06** — Gallery/media polish (audio queue/shuffle, playback resume parity, HEIC validation, thumbnail rebuild)
-- [ ] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md` *(done in `a4415178`)*, and `docs/adr/` *(remaining)*
+- [x] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md` (`a4415178`), and `docs/adr/ADR-001..007` (`15f4c9cd`, `38d92465`)
 
 ### 5. Security & Privacy Hardening
-- [ ] **SEC-01** — Integrate macOS Keychain & Linux Secret Service/libsecret
-- [ ] **SEC-02** — Versioned AAD hardening (`TDKB` v3, `TDE2` / `ManifestCodec` AAD binding)
+- [x] **SEC-01** — Integrate macOS Keychain & Linux Secret Service/libsecret via `KeyringCredentialCipher` with explicit logged fallback (`38d92465`)
+- [ ] **SEC-02** — Versioned AAD hardening (`TDKB` v3 *done in `38d92465`*; `TDE2` / `ManifestCodec` AAD binding *remaining*)
 - [x] **SEC-03** — Encrypt `IndexSnapshot` with `TDI1` header on encrypted drives & reject plaintext on encrypted drives (`IndexSnapshot.kt`)
 - [x] **SEC-04** — Remove silent plaintext fallbacks in `FolderStateSynchronizer.unseal()` (reject unsealed on encrypted drives) & `ProxyRepositoryImpl.unseal()` (reject unsealed pending migration)
 - [x] **SEC-05** — Complete logout/wipe: wipe `logs/` & `joma-log.txt`, `VACUUM` after desktop table clear, zero evicted/cleared keys in `FileWrappedKeyRepository`
