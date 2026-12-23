@@ -470,6 +470,24 @@ interface FileDao {
     @Query("SELECT * FROM files WHERE messageId IS NOT NULL")
     suspend fun filesWithRemote(): List<FileEntity>
 
+    @Query("SELECT * FROM files WHERE partCount > 0 AND (:chatId IS NULL OR chatId = :chatId)")
+    suspend fun multipartFiles(chatId: Long?): List<FileEntity>
+
+    @Query(
+        """SELECT id FROM files
+           WHERE backupState = 'BACKED_UP' AND messageId IS NULL
+             AND (:chatId IS NULL OR chatId = :chatId)"""
+    )
+    suspend fun backedUpWithoutRemoteIds(chatId: Long?): List<String>
+
+    @Query(
+        """SELECT id FROM files
+           WHERE messageId IS NOT NULL
+             AND backupState NOT IN ('BACKED_UP', 'UPLOADING')
+             AND (:chatId IS NULL OR chatId = :chatId)"""
+    )
+    suspend fun remoteWithStaleStateIds(chatId: Long?): List<String>
+
     @Query("SELECT localPath FROM files WHERE localPath IS NOT NULL")
     suspend fun allLocalPaths(): List<String>
 

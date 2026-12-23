@@ -26,4 +26,7 @@ interface FilePartDao {
 
     @Query("SELECT * FROM file_parts WHERE remoteUniqueId = :uniqueId LIMIT 1")
     suspend fun byRemoteUniqueId(uniqueId: String): FilePartEntity?
+
+    @Query("SELECT DISTINCT fileId FROM file_parts WHERE fileId NOT IN (SELECT id FROM files)")
+    suspend fun orphanFileIds(): List<String>
 }
