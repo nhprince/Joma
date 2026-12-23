@@ -27,6 +27,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `cbf060c3` | [`51223233356`](https://github.com/nhprince/Joma/actions/runs/51223233356) | **Loopback Bridge (`FS-03`):** `MountPathValidator`, `MountBridgeServer`, security tests | Done (4/4 green) |
 | `19eaf5f2` | [`51226380529`](https://github.com/nhprince/Joma/actions/runs/51226380529) | **Storage Health Audit (`REL-10`):** `StorageHealthRepository`, `StorageHealthAnalyzer`, read-only DAO queries & unit tests | Done (4/4 green) |
 | `b7ceb226` | [`51230584103`](https://github.com/nhprince/Joma/actions/runs/51230584103) | **Batch 5 (`SEC-01`, `SEC-02` `TDKB` v3, `CORE-07`, `CORE-02`):** OS keyring cipher (macOS/Linux), `TDKB` v3 header-bound AAD, `ADR-001..003`, Bangla (`bn`) localization (`38d92465`, `b7ceb226`) | Done (4/4 green) |
+| `3d206d7e` | [`51233547296`](https://github.com/nhprince/Joma/actions/runs/51233547296) | **Security Complete (`SEC-02` `TDE2`/`ManifestCodec` v2, `SEC-07`):** `StreamAadContext`, `tde2:`/`tdk2:` AAD binding, `EncryptedStagingStore` & tests | Done (4/4 green) |
 
 ---
 
@@ -70,12 +71,12 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 
 ### 5. Security & Privacy Hardening
 - [x] **SEC-01** — Integrate macOS Keychain & Linux Secret Service/libsecret via `KeyringCredentialCipher` with explicit logged fallback (`38d92465`)
-- [ ] **SEC-02** — Versioned AAD hardening (`TDKB` v3 *done in `38d92465`*; `TDE2` / `ManifestCodec` AAD binding *remaining*)
+- [x] **SEC-02** — Versioned AAD hardening: `TDKB` v3 (`38d92465`), `TDE2` / `StreamAadContext` & `ManifestCodec` `tde2:`/`tdk2:` (`3d206d7e`)
 - [x] **SEC-03** — Encrypt `IndexSnapshot` with `TDI1` header on encrypted drives & reject plaintext on encrypted drives (`IndexSnapshot.kt`)
 - [x] **SEC-04** — Remove silent plaintext fallbacks in `FolderStateSynchronizer.unseal()` (reject unsealed on encrypted drives) & `ProxyRepositoryImpl.unseal()` (reject unsealed pending migration)
 - [x] **SEC-05** — Complete logout/wipe: wipe `logs/` & `joma-log.txt`, `VACUUM` after desktop table clear, zero evicted/cleared keys in `FileWrappedKeyRepository`
 - [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()`, zero `passphrase`/`kek` buffers in `KeyBackupCodec` (`e0e38c1c`), narrow `file_paths.xml` `cache-path` to `clipboard/` & `exports/` (`931e6ada`)
-- [ ] **SEC-07** — Encrypted local staging/cache for mounted & encrypted transfers
+- [x] **SEC-07** — Encrypted local staging/cache (`EncryptedStagingStore` with `TDE2` per-item AAD & `SecureFileDeleter`) (`3d206d7e`)
 
 ### 6. Windows Filesystem Integration
 - [x] **FS-01** — Drafted ADRs 004–007 (`docs/adr/`, pending owner sign-off) (`15f4c9cd`)
