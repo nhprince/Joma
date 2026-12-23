@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.desktop.tray
 
 import com.drdisagree.teledrive.core.media.LocalStreamServer
+import com.drdisagree.teledrive.core.mount.MountService
+import com.drdisagree.teledrive.core.mount.MountState
 import com.drdisagree.teledrive.desktop.media.MediaStreamServer
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
@@ -10,20 +12,23 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 class DesktopBackgroundPolicy(
     settingsRepository: SettingsRepository,
     transferRepository: TransferRepository,
     private val streamServer: LocalStreamServer,
-    private val mediaStreamServer: MediaStreamServer
+    private val mediaStreamServer: MediaStreamServer,
+    mountService: MountService? = null
 ) {
 
     val keepRunning: Flow<Boolean> = combine(
         settingsRepository.preferences.map { it.onboardingComplete && it.autoBackupEnabled },
         transferRepository.observeActiveCount().map { it > 0 },
-        streaming()
-    ) { backup, transfers, streams -> backup || transfers || streams }
+        streaming(),
+        mountService?.state?.map { it is MountState.Mounted } ?: flowOf(false)
+    ) { backup, transfers, streams, mounted -> backup || transfers || streams || mounted }
         .distinctUntilChanged()
 
     private fun streaming(): Flow<Boolean> = flow {

@@ -22,7 +22,7 @@ Review these carefully when redistributing binaries or installers:
 | **libVLC & plugins** | Bundled desktop VLC natives (`desktop/build/vlc`) | **LGPL-2.1-or-later** (some plugins **GPL-2.0-or-later** / **GPL-3.0-or-later**) | Check enabled plugins when packaging commercial or closed-source redistributions. |
 | **TDLight Java** | `it.tdlight:tdlight-java` (`3.5.5+td.1.8.66`) | **LGPL-3.0** | Desktop Telegram client binding; dynamically linked natives (`tdlightNatives 4.0.591`). |
 | **FFmpeg (optional Android decoder)** | `androidx.media3:media3-decoder-ffmpeg` + `.github/actions/build-ffmpeg-decoder` | **LGPL-2.1-or-later** (flag-dependent) | Disabled by default (`build_ffmpeg_decoder=false`). Only built with explicit `workflow_dispatch` opt-in. Inspect the action flags before distributing APKs built with `-PwithFfmpegDecoder`. |
-| **WinFsp** *(planned, Phase 4)* | Windows filesystem driver (not yet bundled) | **GPL-3.0 with FLOSS Exception** | Required only once Windows virtual-drive mounting (`FS-04`+) ships. Will remain an optional/separately attributed system dependency. |
+| **WinFsp** *(optional external driver, `FS-04`+)* | Windows filesystem driver ([winfsp.dev](https://winfsp.dev), not bundled) | **GPL-3.0 with FLOSS Exception** | Detected at runtime by `WinFspDetector` without bundling or linking GPL code; attributed via `WinFspDetector.ATTRIBUTION_NOTICE`. Users install WinFsp separately if enabling Windows virtual-drive mounting. |
 
 ---
 

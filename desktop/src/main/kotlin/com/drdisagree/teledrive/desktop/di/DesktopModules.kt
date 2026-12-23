@@ -189,7 +189,7 @@ val desktopModule = module {
     singleOf(::DesktopMaintenanceScheduler) bind MaintenanceScheduler::class
     singleOf(::DesktopFolderWatcher)
     singleOf(::DesktopAutoStart)
-    singleOf(::DesktopBackgroundPolicy)
+    single { DesktopBackgroundPolicy(get(), get(), get(), get(), getOrNull()) }
     singleOf(::DesktopLocalDataWiper) bind LocalDataWiper::class
     singleOf(::DesktopPublishScheduler) bind PublishScheduler::class
     single<TelegramClient> {
