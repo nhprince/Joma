@@ -30,6 +30,8 @@ import com.drdisagree.teledrive.presentation.settings.SettingsSliderRow
 import com.drdisagree.teledrive.presentation.settings.SettingsSwitchRow
 import com.drdisagree.teledrive.presentation.settings.SettingsUiState
 import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
+import com.drdisagree.teledrive.presentation.settings.components.StorageHealthCard
+import com.drdisagree.teledrive.presentation.settings.components.TagsAndMetadataCard
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_clear
 import com.drdisagree.teledrive.resources.auto_download_limit_labels
@@ -244,6 +246,8 @@ internal fun StorageSection(
             )
         }
     }
+    StorageHealthCard()
+    TagsAndMetadataCard()
 }
 
 private val autoDownloadOptions = listOf(AutoDownload.OFF, 5, 10, 25, 50, 100, AutoDownload.NO_LIMIT)

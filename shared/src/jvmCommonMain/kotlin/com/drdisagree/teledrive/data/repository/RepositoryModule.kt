@@ -3,15 +3,18 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.telegram.TelegramSession
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
+import com.drdisagree.teledrive.domain.repository.BackupProfileRepository
 import com.drdisagree.teledrive.domain.repository.BackupRepository
 import com.drdisagree.teledrive.domain.repository.CacheRepository
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.KeyBackupRepository
+import com.drdisagree.teledrive.domain.repository.MetadataRepository
 import com.drdisagree.teledrive.domain.repository.PlaybackPositionRepository
 import com.drdisagree.teledrive.domain.repository.ProxyRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import com.drdisagree.teledrive.domain.repository.StorageHealthRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
@@ -39,6 +42,11 @@ val repositoryModule = module {
     singleOf(::TrashRepositoryImpl) bind TrashRepository::class
     singleOf(::TransferRepositoryImpl) bind TransferRepository::class
     singleOf(::BackupRepositoryImpl) bind BackupRepository::class
+    singleOf(::BackupProfileRepositoryImpl) bind BackupProfileRepository::class
+    singleOf(::MetadataRepositoryImpl) bind MetadataRepository::class
+    single<StorageHealthRepository> {
+        StorageHealthRepositoryImpl(get(), get(), get(), get()) { System.currentTimeMillis() }
+    }
     singleOf(::ExclusionRepositoryImpl) bind ExclusionRepository::class
     singleOf(::TelegramAuthRepositoryImpl) bind TelegramAuthRepository::class
     singleOf(::TelegramSession)
