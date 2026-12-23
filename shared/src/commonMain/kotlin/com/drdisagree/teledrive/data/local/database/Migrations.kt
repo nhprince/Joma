@@ -7,6 +7,36 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_31_32 = object : Migration(31, 32) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `tags` (`id` TEXT NOT NULL, `chatId` INTEGER, " +
+                    "`name` TEXT NOT NULL, `colorHex` TEXT, `createdAt` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`id`))"
+        )
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_tags_chatId` ON `tags` (`chatId`)")
+        connection.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_tags_chatId_name` " +
+                    "ON `tags` (`chatId`, `name`)"
+        )
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `file_tags` (`fileId` TEXT NOT NULL, " +
+                    "`tagId` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`fileId`, `tagId`))"
+        )
+        connection.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_file_tags_fileId` ON `file_tags` (`fileId`)"
+        )
+        connection.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_file_tags_tagId` ON `file_tags` (`tagId`)"
+        )
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `folder_styles` (`folderId` TEXT NOT NULL, " +
+                    "`colorHex` TEXT, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`folderId`))"
+        )
+    }
+}
+
 val MIGRATION_30_31 = object : Migration(30, 31) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL(

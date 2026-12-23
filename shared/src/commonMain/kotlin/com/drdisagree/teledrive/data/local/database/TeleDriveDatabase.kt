@@ -5,6 +5,8 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.BackupProfileDao
+import com.drdisagree.teledrive.data.local.dao.FolderStyleDao
+import com.drdisagree.teledrive.data.local.dao.TagDao
 import com.drdisagree.teledrive.data.local.dao.CacheDao
 import com.drdisagree.teledrive.data.local.dao.CaptionOverrideDao
 import com.drdisagree.teledrive.data.local.dao.ExclusionDao
@@ -21,6 +23,9 @@ import com.drdisagree.teledrive.data.local.dao.TransferDao
 import com.drdisagree.teledrive.data.local.entity.BackupRecordEntity
 import com.drdisagree.teledrive.data.local.entity.BackupProfileEntity
 import com.drdisagree.teledrive.data.local.entity.BackupSessionEntity
+import com.drdisagree.teledrive.data.local.entity.FileTagEntity
+import com.drdisagree.teledrive.data.local.entity.FolderStyleEntity
+import com.drdisagree.teledrive.data.local.entity.TagEntity
 import com.drdisagree.teledrive.data.local.entity.CacheEntryEntity
 import com.drdisagree.teledrive.data.local.entity.CaptionOverrideEntity
 import com.drdisagree.teledrive.data.local.entity.ExclusionEntity
@@ -52,9 +57,12 @@ import com.drdisagree.teledrive.data.local.entity.TransferEntity
         FolderTombstoneEntity::class,
         PlaybackPositionEntity::class,
         CaptionOverrideEntity::class,
-        BackupProfileEntity::class
+        BackupProfileEntity::class,
+        TagEntity::class,
+        FileTagEntity::class,
+        FolderStyleEntity::class
     ],
-    version = 31,
+    version = 32,
     exportSchema = true
 )
 @ConstructedBy(TeleDriveDatabaseConstructor::class)
@@ -74,6 +82,8 @@ abstract class TeleDriveDatabase : RoomDatabase() {
     abstract fun playbackPositionDao(): PlaybackPositionDao
     abstract fun captionOverrideDao(): CaptionOverrideDao
     abstract fun backupProfileDao(): BackupProfileDao
+    abstract fun tagDao(): TagDao
+    abstract fun folderStyleDao(): FolderStyleDao
 
     companion object {
         const val NAME = "joma.db"
