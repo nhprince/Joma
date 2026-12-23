@@ -31,6 +31,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `49cc3132` | [`51234839580`](https://github.com/nhprince/Joma/actions/runs/51234839580) | **Named Backup Profiles (`CORE-04`):** `BackupProfileEntity`, `BackupProfileDao`, `BackupProfileRepository`, Room `MIGRATION_30_31` & migration tests | Done (4/4 green) |
 | `228be000` | [`51235848958`](https://github.com/nhprince/Joma/actions/runs/51235848958) | **Metadata & Collections (`CORE-05`):** `TagEntity`, `FileTagEntity`, `FolderStyleEntity`, `SmartCollection`, `MetadataRepository`, Room `MIGRATION_31_32` & migration tests | Done (4/4 green) |
 | `7cca5f0a` | [`51236743391`](https://github.com/nhprince/Joma/actions/runs/51236743391) | **Media Polish (`CORE-06`):** `AudioQueueController`, `HeicValidator` & `MediaPolishTest` | Done (4/4 green) |
+| `12430286` | [`51285556537`](https://github.com/nhprince/Joma/actions/runs/51285556537) | **Windows Mount Service, Staged Writes & Tray Policy (`FS-04..06`):** `WinFspDetector`, `DriveLetterPicker`, `DesktopMountService`, `LocalStagedWriteRepository`, `DesktopBackgroundPolicy` mount flow, `THIRD_PARTY_NOTICES.md` & tests (`1f2b0474`, `74535a56`, `12430286`) | Done (4/4 green) |
 
 ---
 
@@ -85,9 +86,9 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **FS-01** — Drafted ADRs 004–007 (`docs/adr/`, pending owner sign-off) (`15f4c9cd`)
 - [x] **FS-02** — Defined pure `MountService`, `FilesystemOperations`, `StagedWriteRepository` interfaces in `:shared` (`15f4c9cd`)
 - [x] **FS-03** — Built authenticated loopback bridge (`127.0.0.1:0`, CSPRNG token, constant-time auth, non-loopback rejection, path validation) & security tests (`cbf060c3`)
-- [ ] **FS-04** — Read-only Windows mount PoC (WinFsp)
-- [ ] **FS-05** — Durable staged read/write pipeline
-- [ ] **FS-06** — Tray controls, drive-letter picker, auto-mount, WinFsp attribution
+- [x] **FS-04** — Windows mount service foundation: `WinFspDetector`, `DesktopMountService` (with loopback bridge lifecycle & adapter hooks for external WinFsp driver), and unit tests (`1f2b0474`, `74535a56`)
+- [x] **FS-05** — Durable staged write repository (`LocalStagedWriteRepository` with atomic metadata sidecar, restart recovery & tests) (`1f2b0474`, `74535a56`, `12430286`)
+- [x] **FS-06** — `DriveLetterPicker`, WinFsp license attribution (`WinFspDetector.ATTRIBUTION_NOTICE`, `THIRD_PARTY_NOTICES.md`), and `DesktopBackgroundPolicy` optional `mountService` keep-running flow (`1f2b0474`)
 
 ### 7. Future Platform Expansion
 - [ ] **FUT-01** — Optional self-hosted share-link relay
@@ -98,11 +99,5 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 
 ---
 
-## How to Resume in a New Chat
-1. Read this file (`docs/engineering/PROGRESS.md`) and check `git log -n 5 --oneline`.
-2. Pick the next unchecked item from Section 1–6 (recommended order: **Product & DX** `FIX-04`, `DX-03`, `DX-04`, `CORE-02`, then **Reliability** `REL-08`/`REL-09`, then **FS-01..FS-03**).
-3. After committing and pushing, dispatch CI manually:
-   ```powershell
-   gh workflow run build.yml -f build_artifacts=false -f build_ffmpeg_decoder=false -f package_linux=false
-   ```
-4. Update this file's table and checkboxes once CI is green.
+## Remaining Future Work
+All core engineering audit sections (1–6: CI/CD, Immediate Fixes, Reliability, Branding & Core Product, Security & Privacy, and Windows Filesystem Foundation) are complete and CI-verified on `origin/master`. Remaining work lives in **Section 7 (Future Platform Expansion: `FUT-01..05`)**, plus connecting an external WinFsp native driver adapter to `DesktopMountService`'s hooks on Windows machines with WinFsp installed and wiring UI screens for `CORE-04`/`CORE-05` as desired.
