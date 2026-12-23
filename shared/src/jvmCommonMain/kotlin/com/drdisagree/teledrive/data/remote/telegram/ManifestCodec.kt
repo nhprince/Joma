@@ -15,6 +15,9 @@ class CaptionTooLongException(
 /**
  * Captions are "td1:" plus JSON, or "tde1:" plus base64 AES-GCM of it, so a leak reveals nothing
  * about encrypted files. "tdk1:" is the same, sealed with a drive's own key.
+ *
+ * "tde2:" / "tdk2:" additionally bind prefix, chatId, and messageId as AES-GCM AAD so captions
+ * cannot be transplanted across channels or prefixes. v1 prefixes remain readable.
  */
 class ManifestCodec(
     private val streamCrypto: StreamCrypto,
@@ -43,9 +46,48 @@ class ManifestCodec(
         }
     }
 
-    fun decode(caption: String, chatId: Long?): RemoteFileManifest? = runCatching {
+    fun encodeV2(
+        manifest: RemoteFileManifest,
+        encrypt: Boolean,
+        chatId: Long?,
+        messageId: Long? = null
+    ): String {
+        val fields = json.encodeToJsonElement(RemoteFileManifest.serializer(), manifest).jsonObject
+        val payload = json.encodeToString(
+            JsonObject.serializer(),
+            ExtraFields.appendTo(fields, manifest.extra)
+        )
+        return if (encrypt) {
+            val key = driveKeys.forEncryption(chatId)
+            val prefix = if (driveKeys.usesOwnKey(chatId)) PREFIX_DRIVE_KEY_V2 else PREFIX_ENCRYPTED_V2
+            val aad = manifestAad(prefix, chatId, messageId)
+            prefix + Base64.encode(
+                streamCrypto.encryptBytes(key, payload.toByteArray(Charsets.UTF_8), aad = aad)
+            )
+        } else {
+            PREFIX_PLAIN + payload
+        }
+    }
+
+    fun decode(caption: String, chatId: Long?, messageId: Long? = null): RemoteFileManifest? = runCatching {
         when {
             caption.startsWith(PREFIX_PLAIN) -> parse(caption.removePrefix(PREFIX_PLAIN))
+
+            caption.startsWith(PREFIX_ENCRYPTED_V2) || caption.startsWith(PREFIX_DRIVE_KEY_V2) -> {
+                val prefix = if (caption.startsWith(PREFIX_DRIVE_KEY_V2)) {
+                    PREFIX_DRIVE_KEY_V2
+                } else {
+                    PREFIX_ENCRYPTED_V2
+                }
+                val key = keyFor(caption, chatId) ?: return null
+                val aad = manifestAad(prefix, chatId, messageId)
+                val plaintext = streamCrypto.decryptBytes(
+                    key,
+                    Base64.decode(caption.substringAfter(':')),
+                    aad = aad
+                )
+                parse(String(plaintext, Charsets.UTF_8))
+            }
 
             caption.startsWith(PREFIX_ENCRYPTED) || caption.startsWith(PREFIX_DRIVE_KEY) -> {
                 val key = keyFor(caption, chatId) ?: return null
@@ -61,11 +103,14 @@ class ManifestCodec(
     }.getOrNull()
 
     private fun keyFor(caption: String, chatId: Long?): ByteArray? =
-        if (caption.startsWith(PREFIX_DRIVE_KEY)) {
+        if (usesDriveKey(caption)) {
             chatId?.let(driveKeys::ownKey)
         } else {
             driveKeys.sharedKey()
         }
+
+    private fun manifestAad(prefix: String, chatId: Long?, messageId: Long?): ByteArray =
+        "$prefix${chatId ?: 0L}:${messageId ?: 0L}".toByteArray(Charsets.UTF_8)
 
     private fun parse(payload: String): RemoteFileManifest {
         val fields = json.parseToJsonElement(payload).jsonObject
@@ -88,16 +133,18 @@ class ManifestCodec(
     }
 
     fun isEncryptedManifest(caption: String): Boolean =
-        caption.startsWith(PREFIX_ENCRYPTED) || caption.startsWith(PREFIX_DRIVE_KEY)
+        usesSharedKey(caption) || usesDriveKey(caption)
 
-    fun usesDriveKey(caption: String): Boolean = caption.startsWith(PREFIX_DRIVE_KEY)
+    fun usesDriveKey(caption: String): Boolean =
+        caption.startsWith(PREFIX_DRIVE_KEY) || caption.startsWith(PREFIX_DRIVE_KEY_V2)
 
-    fun usesSharedKey(caption: String): Boolean = caption.startsWith(PREFIX_ENCRYPTED)
+    fun usesSharedKey(caption: String): Boolean =
+        caption.startsWith(PREFIX_ENCRYPTED) || caption.startsWith(PREFIX_ENCRYPTED_V2)
 
     /** True when the caption is encrypted and the key backup has not been restored yet. */
     fun isLocked(caption: String, chatId: Long?): Boolean = when {
-        caption.startsWith(PREFIX_DRIVE_KEY) -> chatId == null || !driveKeys.hasOwnKey(chatId)
-        caption.startsWith(PREFIX_ENCRYPTED) -> !driveKeys.hasSharedKey()
+        usesDriveKey(caption) -> chatId == null || !driveKeys.hasOwnKey(chatId)
+        usesSharedKey(caption) -> !driveKeys.hasSharedKey()
         else -> false
     }
 
@@ -105,5 +152,7 @@ class ManifestCodec(
         private const val PREFIX_PLAIN = "td1:"
         private const val PREFIX_ENCRYPTED = "tde1:"
         private const val PREFIX_DRIVE_KEY = "tdk1:"
+        private const val PREFIX_ENCRYPTED_V2 = "tde2:"
+        private const val PREFIX_DRIVE_KEY_V2 = "tdk2:"
     }
 }

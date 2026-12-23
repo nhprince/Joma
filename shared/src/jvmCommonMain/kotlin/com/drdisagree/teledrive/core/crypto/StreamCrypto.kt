@@ -10,17 +10,51 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
+ * Binds an encrypted `TDE2` stream to its owning file/part/message metadata so ciphertext cannot
+ * be replayed or swapped across files, parts, or channels.
+ */
+data class StreamAadContext(
+    val fileId: String,
+    val partIndex: Int = 0,
+    val chatId: Long? = null,
+    val messageId: Long? = null
+)
+
+/**
  * Layout: MAGIC(4) VERSION(1) SALT(8), then length(4, top bit marks the last) and sealed bytes per
  * chunk; index and last flag are bound as AAD, so chunks cannot be dropped or reordered.
+ *
+ * `TDE2` (version 2) additionally binds [StreamAadContext] (`fileId`, `partIndex`, `chatId`,
+ * `messageId`) into every chunk's AES-GCM AAD. `TDE1` remains readable for backward compatibility.
  */
 class StreamCrypto {
 
     private val secureRandom = SecureRandom()
 
     fun encryptStream(key: ByteArray, input: InputStream, output: OutputStream) {
+        encryptStreamInternal(key, input, output, MAGIC, VERSION, context = null)
+    }
+
+    fun encryptStreamV2(
+        key: ByteArray,
+        input: InputStream,
+        output: OutputStream,
+        context: StreamAadContext
+    ) {
+        encryptStreamInternal(key, input, output, MAGIC_V2, VERSION_V2, context = context)
+    }
+
+    private fun encryptStreamInternal(
+        key: ByteArray,
+        input: InputStream,
+        output: OutputStream,
+        magic: ByteArray,
+        version: Int,
+        context: StreamAadContext?
+    ) {
         val salt = ByteArray(SALT_LENGTH).also(secureRandom::nextBytes)
-        output.write(MAGIC)
-        output.write(VERSION)
+        output.write(magic)
+        output.write(version)
         output.write(salt)
 
         val secretKey = SecretKeySpec(key, "AES")
@@ -31,7 +65,7 @@ class StreamCrypto {
         while (true) {
             val nextSize = if (currentSize < CHUNK_SIZE) 0 else readFully(input, next)
             val isFinal = nextSize <= 0
-            writeChunk(secretKey, salt, chunkIndex, current, currentSize, isFinal, output)
+            writeChunk(secretKey, salt, chunkIndex, current, currentSize, isFinal, output, context)
             if (isFinal) break
             val swap = current
             current = next
@@ -49,7 +83,8 @@ class StreamCrypto {
         chunk: ByteArray,
         size: Int,
         isFinal: Boolean,
-        output: OutputStream
+        output: OutputStream,
+        context: StreamAadContext?
     ) {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(
@@ -57,21 +92,30 @@ class StreamCrypto {
             secretKey,
             GCMParameterSpec(TAG_BITS, nonceFor(salt, chunkIndex))
         )
-        cipher.updateAAD(aadFor(chunkIndex, isFinal))
+        cipher.updateAAD(aadFor(chunkIndex, isFinal, context))
         val sealed = cipher.doFinal(chunk, 0, size.coerceAtLeast(0))
         val header = if (isFinal) sealed.size or FINAL_FLAG else sealed.size
         output.write(ByteBuffer.allocate(4).putInt(header).array())
         output.write(sealed)
     }
 
-    fun decryptStream(key: ByteArray, input: InputStream, output: OutputStream) {
+    fun decryptStream(
+        key: ByteArray,
+        input: InputStream,
+        output: OutputStream,
+        context: StreamAadContext? = null
+    ) {
         val header = ByteArray(MAGIC.size + 1 + SALT_LENGTH)
         if (readFully(input, header) != header.size) throw EOFException("Truncated header")
-        for (i in MAGIC.indices) {
-            if (header[i] != MAGIC[i]) throw IllegalArgumentException("Not an encrypted file")
-        }
-        if (header[MAGIC.size] != VERSION.toByte()) {
-            throw IllegalArgumentException("Unsupported encryption version")
+        val magic = header.copyOfRange(0, MAGIC.size)
+        val version = header[MAGIC.size].toInt()
+        val effectiveContext = when {
+            magic.contentEquals(MAGIC) && version == VERSION -> null
+            magic.contentEquals(MAGIC_V2) && version == VERSION_V2 ->
+                context ?: throw IllegalArgumentException("TDE2 stream requires StreamAadContext")
+            magic.contentEquals(MAGIC) || magic.contentEquals(MAGIC_V2) ->
+                throw IllegalArgumentException("Unsupported encryption version")
+            else -> throw IllegalArgumentException("Not an encrypted file")
         }
         val salt = header.copyOfRange(MAGIC.size + 1, header.size)
 
@@ -98,7 +142,7 @@ class StreamCrypto {
                 secretKey,
                 GCMParameterSpec(TAG_BITS, nonceFor(salt, chunkIndex))
             )
-            cipher.updateAAD(aadFor(chunkIndex, isFinal))
+            cipher.updateAAD(aadFor(chunkIndex, isFinal, effectiveContext))
             output.write(cipher.doFinal(sealed))
             sawFinalChunk = isFinal
             chunkIndex++
@@ -143,7 +187,8 @@ class StreamCrypto {
         key: ByteArray,
         salt: ByteArray,
         frameIndex: Int,
-        frame: ByteArray
+        frame: ByteArray,
+        context: StreamAadContext? = null
     ): ByteArray {
         require(frame.size > LENGTH_BYTES) { "Frame too short" }
         val marker = ByteBuffer.wrap(frame, 0, LENGTH_BYTES).int
@@ -160,7 +205,7 @@ class StreamCrypto {
             SecretKeySpec(key, "AES"),
             GCMParameterSpec(TAG_BITS, nonceFor(salt, frameIndex))
         )
-        cipher.updateAAD(aadFor(frameIndex, isFinal))
+        cipher.updateAAD(aadFor(frameIndex, isFinal, context))
         return cipher.doFinal(frame, LENGTH_BYTES, sealedLength)
     }
 
@@ -191,11 +236,30 @@ class StreamCrypto {
     private fun nonceFor(salt: ByteArray, chunkIndex: Int): ByteArray =
         ByteBuffer.allocate(NONCE_LENGTH).put(salt).putInt(chunkIndex).array()
 
-    private fun aadFor(chunkIndex: Int, isFinal: Boolean): ByteArray = ByteBuffer.allocate(9)
-        .putInt(VERSION)
-        .putInt(chunkIndex)
-        .put(if (isFinal) 1 else 0)
-        .array()
+    private fun aadFor(
+        chunkIndex: Int,
+        isFinal: Boolean,
+        context: StreamAadContext? = null
+    ): ByteArray {
+        if (context == null) {
+            return ByteBuffer.allocate(9)
+                .putInt(VERSION)
+                .putInt(chunkIndex)
+                .put(if (isFinal) 1 else 0)
+                .array()
+        }
+        val fileIdBytes = context.fileId.toByteArray(Charsets.UTF_8)
+        return ByteBuffer.allocate(4 + 4 + 1 + 4 + fileIdBytes.size + 4 + 8 + 8)
+            .putInt(VERSION_V2)
+            .putInt(chunkIndex)
+            .put(if (isFinal) 1 else 0)
+            .putInt(fileIdBytes.size)
+            .put(fileIdBytes)
+            .putInt(context.partIndex)
+            .putLong(context.chatId ?: 0L)
+            .putLong(context.messageId ?: 0L)
+            .array()
+    }
 
     private fun readFully(input: InputStream, buffer: ByteArray): Int {
         var offset = 0
@@ -210,7 +274,9 @@ class StreamCrypto {
     companion object {
         private const val TRANSFORMATION = "AES/GCM/NoPadding"
         private val MAGIC = byteArrayOf(0x54, 0x44, 0x45, 0x31) // "TDE1"
+        private val MAGIC_V2 = byteArrayOf(0x54, 0x44, 0x45, 0x32) // "TDE2"
         private const val VERSION = 1
+        private const val VERSION_V2 = 2
         private const val FINAL_FLAG = 1 shl 31
         const val CHUNK_SIZE = 1024 * 1024
         private const val LENGTH_BYTES = 4

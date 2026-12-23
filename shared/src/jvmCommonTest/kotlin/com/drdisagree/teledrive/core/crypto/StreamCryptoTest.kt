@@ -98,4 +98,49 @@ class StreamCryptoTest {
         val data = Random(11).nextBytes(2 * StreamCrypto.CHUNK_SIZE)
         assertArrayEquals(data, roundTrip(data))
     }
+
+    @Test
+    fun `tde2 stream round trips and rejects mismatched context`() {
+        val data = Random(99).nextBytes(128 * 1024)
+        val ctx = StreamAadContext(fileId = "file-123", partIndex = 2, chatId = -1001L, messageId = 55L)
+        val encrypted = ByteArrayOutputStream()
+        crypto.encryptStreamV2(key, ByteArrayInputStream(data), encrypted, ctx)
+        val sealed = encrypted.toByteArray()
+
+        val decrypted = ByteArrayOutputStream()
+        crypto.decryptStream(key, ByteArrayInputStream(sealed), decrypted, ctx)
+        assertArrayEquals(data, decrypted.toByteArray())
+
+        // Missing context
+        assertThrows(Exception::class.java) {
+            crypto.decryptStream(key, ByteArrayInputStream(sealed), ByteArrayOutputStream())
+        }
+        // Swapped partIndex
+        assertThrows(Exception::class.java) {
+            crypto.decryptStream(
+                key,
+                ByteArrayInputStream(sealed),
+                ByteArrayOutputStream(),
+                ctx.copy(partIndex = 3)
+            )
+        }
+        // Swapped fileId
+        assertThrows(Exception::class.java) {
+            crypto.decryptStream(
+                key,
+                ByteArrayInputStream(sealed),
+                ByteArrayOutputStream(),
+                ctx.copy(fileId = "other-file")
+            )
+        }
+        // Swapped chatId
+        assertThrows(Exception::class.java) {
+            crypto.decryptStream(
+                key,
+                ByteArrayInputStream(sealed),
+                ByteArrayOutputStream(),
+                ctx.copy(chatId = -1002L)
+            )
+        }
+    }
 }
