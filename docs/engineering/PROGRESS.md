@@ -1,6 +1,6 @@
 # Joma Engineering Progress Tracker
 
-> **Last updated:** 2026-12-22  
+> **Last updated:** 2026-12-23  
 > **Branch:** `master` (`origin/master` on `https://github.com/nhprince/Joma.git`)  
 > **Workflow policy:** CI-first via GitHub Actions (`gh workflow run build.yml` — note that `push` does not auto-trigger CI on this fork, so dispatch manually and verify all 4 jobs green).
 
@@ -25,6 +25,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `931e6ada` | [`51118836416`](https://github.com/nhprince/Joma/actions/runs/51118836416) | **Diagnostics & `SEC-06` Complete:** `CORE-03` (`DiagnosticRedactor`, `exports/` log path), narrowed `file_paths.xml` | Done (4/4 green) |
 | `15f4c9cd` | [`51121266417`](https://github.com/nhprince/Joma/actions/runs/51121266417) | **Windows Mount Foundation:** `FS-01` (`ADR-004..007`), `FS-02` (`:shared` mount contracts) | Done (4/4 green) |
 | `cbf060c3` | [`51223233356`](https://github.com/nhprince/Joma/actions/runs/51223233356) | **Loopback Bridge (`FS-03`):** `MountPathValidator`, `MountBridgeServer`, security tests | Done (4/4 green) |
+| `19eaf5f2` | [`51226380529`](https://github.com/nhprince/Joma/actions/runs/51226380529) | **Storage Health Audit (`REL-10`):** `StorageHealthRepository`, `StorageHealthAnalyzer`, read-only DAO queries & unit tests | Done (4/4 green) |
 
 ---
 
@@ -55,7 +56,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **REL-07b** — Record `PendingDeleteEntity(..., PendingDeleteEntity.NO_FILE)` in `FileRepositoryImpl.saveNote()` (`688ab540`)
 - [x] **REL-08** — Surface `FolderStateSynchronizer` missing-key skip, `partial` 200k scan cap, and Desktop `onTerminalFailure` notifications (`72d4ee8e`)
 - [x] **REL-09** — Guard `CacheRepositoryImpl.clearThumbnails()` against active uploads (`72d4ee8e`)
-- [ ] **REL-10** — Read-only Storage Health audit & repair preview
+- [x] **REL-10** — Read-only Storage Health audit & repair preview (`19eaf5f2`)
 
 ### 4. Branding & Core Product Development
 - [x] **CORE-01** — Rebrand identity to Joma, isolate data dirs/`joma.db`/installer settings, warm yellow notebook theme (`ac858e5b`)
