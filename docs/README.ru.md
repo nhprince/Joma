@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Иконка TeleDrive">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Иконка Joma">
 
-# TeleDrive
+# Joma
 
 Резервное копирование и просмотр файлов с приватным каналом Telegram в роли хранилища.
 
@@ -14,11 +14,9 @@
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#требования)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/nhprince/Joma?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/nhprince/Joma/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nhprince/Joma/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/nhprince/Joma/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
-<br><br>
-<a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
 
 ---
@@ -36,8 +34,8 @@
 
 ## О проекте
 
-TeleDrive хранит ваши файлы в приватном канале Telegram в вашем собственном
-аккаунте. Сервера TeleDrive нет, и создавать у нас аккаунт не нужно. Приложение
+Joma хранит ваши файлы в приватном канале Telegram в вашем собственном
+аккаунте. Сервера Joma нет, и создавать у нас аккаунт не нужно. Приложение
 ведёт локальный индекс, поэтому просмотр и поиск остаются быстрыми и работают
 офлайн.
 
@@ -70,11 +68,11 @@ TeleDrive хранит ваши файлы в приватном канале Te
 
 ### Windows
 
-Скачайте `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` со [страницы релизов](../../../releases) и
+Скачайте `Joma-<version>.msi` / `Joma-<version>.exe` со [страницы релизов](../../../releases) и
 запустите его. Установка идёт для текущего пользователя без запроса прав
 администратора, добавляет ярлыки в меню «Пуск» и на рабочий стол, а удаляется
 через Параметры Windows. Ваша сессия и настройки хранятся в
-`%APPDATA%\TeleDrive` и переживают переустановку.
+`%APPDATA%\Joma` и переживают переустановку.
 
 ### Linux (x86_64)
 
@@ -83,43 +81,43 @@ TeleDrive хранит ваши файлы в приватном канале Te
 
 **AppImage** (большинство дистрибутивов 2022 года и новее)
 
-1. Скачайте `TeleDrive-<version>-x86_64.AppImage`.
+1. Скачайте `Joma-<version>-x86_64.AppImage`.
 2. Сделайте файл исполняемым: правый клик → **Свойства** → **Разрешить
-   выполнение файла как программы**, либо `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   выполнение файла как программы**, либо `chmod +x Joma-<version>-x86_64.AppImage`.
 3. Запустите его двойным кликом.
 
 **.deb** (Ubuntu 24.04, Debian 13 или новее)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./joma_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./Joma-<version>.x86_64.rpm
 ```
 
-Затем откройте TeleDrive из меню приложений.
+Затем откройте Joma из меню приложений.
 
-Ваша сессия и настройки хранятся в `~/.local/share/TeleDrive`.
+Ваша сессия и настройки хранятся в `~/.local/share/Joma`.
 
 ### macOS (Apple Silicon)
 
-Скачайте `TeleDrive-<version>.dmg` со [страницы релизов](../../../releases),
-откройте его и перетащите TeleDrive в «Программы». Сборка только для Apple
+Скачайте `Joma-<version>.dmg` со [страницы релизов](../../../releases),
+откройте его и перетащите Joma в «Программы». Сборка только для Apple
 Silicon, потому что у нативной библиотеки Telegram, которую использует
-TeleDrive, нет сборки для Mac с Intel.
+Joma, нет сборки для Mac с Intel.
 
 Приложение не подписано Apple Developer ID, поэтому при первом запуске
 Gatekeeper его блокирует. Один раз снимите флаг карантина, и дальше оно будет
 открываться как обычно:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/Joma.app
 ```
 
-Ваша сессия и настройки хранятся в `~/Library/Application Support/TeleDrive`.
+Ваша сессия и настройки хранятся в `~/Library/Application Support/Joma`.
 
 Предпросмотр медиа работает сразу. Как и сборка для Windows, приложение
 содержит собственную копию libVLC, так что ничего больше ставить не нужно.
@@ -134,11 +132,11 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 
 | APK | Когда использовать |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Почти любой телефон последних лет |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Старые 32-битные устройства |
-| `TeleDrive-<version>-x86_64-release.apk` | 64-битные эмуляторы и Chromebook на x86 |
-| `TeleDrive-<version>-x86-release.apk` | 32-битный x86, редко встречается вне старых эмуляторов |
-| `TeleDrive-<version>-universal-release.apk` | Вы не уверены или устанавливаете на нетипичное устройство |
+| `Joma-<version>-arm64-v8a-release.apk` | Почти любой телефон последних лет |
+| `Joma-<version>-armeabi-v7a-release.apk` | Старые 32-битные устройства |
+| `Joma-<version>-x86_64-release.apk` | 64-битные эмуляторы и Chromebook на x86 |
+| `Joma-<version>-x86-release.apk` | 32-битный x86, редко встречается вне старых эмуляторов |
+| `Joma-<version>-universal-release.apk` | Вы не уверены или устанавливаете на нетипичное устройство |
 
 Универсальная сборка содержит сразу все архитектуры, поэтому лучше брать
 конкретную, если запасной вариант не нужен. Основную часть размера занимает
@@ -155,7 +153,7 @@ TDLib, официальная библиотека Telegram, на которой
 Чтобы получить ключи, войдите на [my.telegram.org](https://my.telegram.org),
 откройте *API development tools* и укажите название приложения и короткое имя.
 Подойдёт любое разумное значение, а платформа и описание не важны. Затем
-страница покажет **api_id** и **api_hash**, их TeleDrive запрашивает при
+страница покажет **api_id** и **api_hash**, их Joma запрашивает при
 первом запуске.
 
 API ID и hash вводятся во время работы и хранятся на устройстве в зашифрованном
@@ -167,8 +165,8 @@ API ID и hash вводятся во время работы и хранятся
 ## Быстрый старт
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/nhprince/Joma.git
+cd Joma
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -205,14 +203,14 @@ Linux и macOS на Apple Silicon), поэтому нативный тулчей
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` создаёт `desktop/build/deb/teledrive_<version>_amd64.deb`. Он
+`packageDebUser` создаёт `desktop/build/deb/joma_<version>_amd64.deb`. Он
 встраивает среду выполнения JVM через jlink и объявляет свои зависимости Debian,
 так что конечным пользователям достаточно
-`sudo apt install ./teledrive_<version>_amd64.deb`. libVLC в Linux не
+`sudo apt install ./joma_<version>_amd64.deb`. libVLC в Linux не
 включается, она подтягивается как зависимость пакета.
 
 `packageAppImage` создаёт
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` из той же папки
+`desktop/build/appimage/Joma-<version>-x86_64.AppImage` из той же папки
 приложения и включает libVLC, установленную на машине сборки, вместе с
 библиотеками, нужными её плагинам. Он запускает
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
@@ -228,20 +226,20 @@ Linux и macOS на Apple Silicon), поэтому нативный тулчей
 ## Перенос существующих файлов
 
 Уже есть файлы в канале, группе или «Избранном»? Перешлите их на диск,
-созданный TeleDrive, и они появятся в приложении после следующей
+созданный Joma, и они появятся в приложении после следующей
 синхронизации. Пересылка выполняется на серверах Telegram, поэтому ничего не
 скачивается и не загружается заново, а файлы любого размера переносятся за
 секунды.
 
-Выделите сообщения в приложении Telegram, перешлите их в ваш канал TeleDrive,
-затем потяните вниз для обновления в TeleDrive.
+Выделите сообщения в приложении Telegram, перешлите их в ваш канал Joma,
+затем потяните вниз для обновления в Joma.
 
 Чего ожидать от пересланных файлов:
 
 - Подхватываются только сообщения, отправленные **как документы**. Фото или
   видео, отправленное обычным способом, Telegram сжал в медиасообщение, и такие
   сообщения пропускаются. Пересылайте исходную версию файла.
-- **Подписи заменяются.** TeleDrive хранит имя, папку и флаги каждого файла в
+- **Подписи заменяются.** Joma хранит имя, папку и флаги каждого файла в
   подписи, поэтому первое переименование, перемещение или удаление в корзину
   перезапишет любой текст, который был в сообщении.
 - **Контрольная сумма не записывается**, так как файл никогда не читается
@@ -295,7 +293,7 @@ TDLib и tdlight.
 
 - Файл сверх лимита Telegram на один файл хранится как несколько сообщений,
   поэтому в приложении Telegram он покажется отдельными частями, а не целым
-  файлом. Собирает его обратно только TeleDrive.
+  файлом. Собирает его обратно только Joma.
 - Стриминг проверяет подлинность воспроизводимых кадров, а не всего файла.
   Скачивание проверяет всё, так что используйте его, когда целостность важнее
   быстрого старта.
@@ -333,5 +331,5 @@ TDLib распространяется под BSL-1.0. Предсобранна�
 ---
 
 <div align="center">
-<sub>TeleDrive является независимым проектом и не связан с Telegram и не одобрен им.</sub>
+<sub>Joma является независимым проектом и не связан с Telegram и не одобрен им.</sub>
 </div>

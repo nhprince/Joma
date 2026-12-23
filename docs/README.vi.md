@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Biểu tượng TeleDrive">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Biểu tượng Joma">
 
-# TeleDrive
+# Joma
 
 Sao lưu và duyệt tệp của bạn, dùng một kênh Telegram riêng tư làm nơi lưu trữ.
 
@@ -14,11 +14,9 @@ Sao lưu và duyệt tệp của bạn, dùng một kênh Telegram riêng tư l�
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#yêu-cầu)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/nhprince/Joma?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/nhprince/Joma/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nhprince/Joma/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/nhprince/Joma/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
-<br><br>
-<a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
 
 ---
@@ -36,8 +34,8 @@ Sao lưu và duyệt tệp của bạn, dùng một kênh Telegram riêng tư l�
 
 ## Giới thiệu
 
-TeleDrive lưu tệp của bạn trong một kênh Telegram riêng tư trên chính tài khoản
-của bạn. Không có máy chủ TeleDrive và không cần tạo tài khoản với chúng tôi. Ứng
+Joma lưu tệp của bạn trong một kênh Telegram riêng tư trên chính tài khoản
+của bạn. Không có máy chủ Joma và không cần tạo tài khoản với chúng tôi. Ứng
 dụng giữ một chỉ mục trên thiết bị nên việc duyệt và tìm kiếm luôn nhanh và hoạt động cả
 khi không có mạng.
 
@@ -69,10 +67,10 @@ hóa, truyền tải và toàn bộ lớp giao diện, và tất cả đều duy
 
 ### Windows
 
-Tải `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` từ [trang phát hành](../../../releases) và chạy
+Tải `Joma-<version>.msi` / `Joma-<version>.exe` từ [trang phát hành](../../../releases) và chạy
 nó. Ứng dụng được cài cho từng người dùng, không hỏi quyền quản trị, thêm lối tắt
 vào menu Start và màn hình nền, và gỡ cài đặt được từ Windows Settings. Phiên và
-cài đặt của bạn nằm trong `%APPDATA%\TeleDrive` và được giữ lại khi cài lại.
+cài đặt của bạn nằm trong `%APPDATA%\Joma` và được giữ lại khi cài lại.
 
 ### Linux (x86_64)
 
@@ -81,41 +79,41 @@ không cần cài thêm gì.
 
 **AppImage** (hầu hết các bản phân phối từ 2022 trở về sau)
 
-1. Tải `TeleDrive-<version>-x86_64.AppImage`.
+1. Tải `Joma-<version>-x86_64.AppImage`.
 2. Cấp quyền thực thi: nhấp chuột phải → **Properties** → **Allow executing file as
-   program**, hoặc `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   program**, hoặc `chmod +x Joma-<version>-x86_64.AppImage`.
 3. Nhấp đúp vào tệp.
 
 **.deb** (Ubuntu 24.04, Debian 13 trở lên)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./joma_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./Joma-<version>.x86_64.rpm
 ```
 
-Sau đó mở TeleDrive từ menu ứng dụng.
+Sau đó mở Joma từ menu ứng dụng.
 
-Phiên và cài đặt của bạn nằm trong `~/.local/share/TeleDrive`.
+Phiên và cài đặt của bạn nằm trong `~/.local/share/Joma`.
 
 ### macOS (Apple Silicon)
 
-Tải `TeleDrive-<version>.dmg` từ [trang phát hành](../../../releases), mở nó và
-kéo TeleDrive vào Applications. Bản dựng chỉ dành cho Apple Silicon, vì thư viện
-Telegram gốc mà TeleDrive dùng không có bản cho Mac Intel.
+Tải `Joma-<version>.dmg` từ [trang phát hành](../../../releases), mở nó và
+kéo Joma vào Applications. Bản dựng chỉ dành cho Apple Silicon, vì thư viện
+Telegram gốc mà Joma dùng không có bản cho Mac Intel.
 
 Ứng dụng không được ký bằng Apple Developer ID, nên Gatekeeper chặn nó ở lần mở
 đầu tiên. Xóa cờ cách ly một lần và từ đó ứng dụng mở bình thường:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/Joma.app
 ```
 
-Phiên và cài đặt của bạn nằm trong `~/Library/Application Support/TeleDrive`.
+Phiên và cài đặt của bạn nằm trong `~/Library/Application Support/Joma`.
 
 Xem trước phương tiện hoạt động ngay. Giống bản Windows, ứng dụng kèm sẵn bản
 libVLC riêng, nên không cần cài thêm gì. Nếu nó không tải được, VLC trong
@@ -130,11 +128,11 @@ trúc CPU, nên hãy chọn bản phù hợp với thiết bị của bạn:
 
 | APK | Dùng khi |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Gần như mọi điện thoại trong vài năm gần đây |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Thiết bị 32-bit đời cũ |
-| `TeleDrive-<version>-x86_64-release.apk` | Trình giả lập 64-bit và Chromebook x86 |
-| `TeleDrive-<version>-x86-release.apk` | x86 32-bit, hiếm gặp ngoài các trình giả lập cũ |
-| `TeleDrive-<version>-universal-release.apk` | Bạn không chắc, hoặc cài thủ công ở nơi khác thường |
+| `Joma-<version>-arm64-v8a-release.apk` | Gần như mọi điện thoại trong vài năm gần đây |
+| `Joma-<version>-armeabi-v7a-release.apk` | Thiết bị 32-bit đời cũ |
+| `Joma-<version>-x86_64-release.apk` | Trình giả lập 64-bit và Chromebook x86 |
+| `Joma-<version>-x86-release.apk` | x86 32-bit, hiếm gặp ngoài các trình giả lập cũ |
+| `Joma-<version>-universal-release.apk` | Bạn không chắc, hoặc cài thủ công ở nơi khác thường |
 
 Bản universal chứa mọi kiến trúc cùng lúc, nên hãy ưu tiên bản cụ thể trừ khi bạn
 cần phương án dự phòng. Phần lớn dung lượng đó là TDLib, thư viện Telegram chính
@@ -151,7 +149,7 @@ thức mà ứng dụng được xây dựng trên đó.
 Cách lấy thông tin: đăng nhập tại [my.telegram.org](https://my.telegram.org), mở
 *API development tools*, rồi điền tên ứng dụng và tên ngắn. Tên hợp lý nào cũng
 được, nền tảng và mô tả không quan trọng. Trang sẽ hiển thị **api_id** và
-**api_hash**, đó là những gì TeleDrive hỏi ở lần mở đầu tiên.
+**api_hash**, đó là những gì Joma hỏi ở lần mở đầu tiên.
 
 Bạn nhập ID và mã hash API khi chạy ứng dụng, và chúng được lưu mã hóa trên thiết
 bị. Chúng không bao giờ được đóng gói vào ứng dụng, ghi vào nhật ký, hay gửi đi
@@ -162,8 +160,8 @@ không thể ảnh hưởng đến bạn.
 ## Bắt đầu
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/nhprince/Joma.git
+cd Joma
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -200,13 +198,13 @@ Trỏ bản dựng đến một JDK đầy đủ bằng thuộc tính `desktopJa
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` tạo ra `desktop/build/deb/teledrive_<version>_amd64.deb`. Gói
+`packageDebUser` tạo ra `desktop/build/deb/joma_<version>_amd64.deb`. Gói
 này nhúng một JVM runtime qua jlink và khai báo các phụ thuộc Debian, nên người
-dùng cuối chỉ cần `sudo apt install ./teledrive_<version>_amd64.deb`. libVLC
+dùng cuối chỉ cần `sudo apt install ./joma_<version>_amd64.deb`. libVLC
 không được đóng gói kèm trên Linux mà được cài như một phụ thuộc của gói.
 
 `packageAppImage` tạo ra
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` từ cùng thư mục ứng
+`desktop/build/appimage/Joma-<version>-x86_64.AppImage` từ cùng thư mục ứng
 dụng và đóng gói libVLC đã cài trên máy dựng cùng các thư viện mà plugin của nó
 cần. Lệnh này chạy
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
@@ -222,19 +220,19 @@ bản phát hành dùng Ubuntu 22.04.
 ## Đưa tệp có sẵn vào
 
 Bạn đã có tệp nằm trong một kênh, nhóm hoặc Tin nhắn đã lưu? Chuyển tiếp chúng vào
-ổ đĩa mà TeleDrive đã tạo và chúng sẽ xuất hiện trong ứng dụng sau lần đồng bộ
+ổ đĩa mà Joma đã tạo và chúng sẽ xuất hiện trong ứng dụng sau lần đồng bộ
 tiếp theo. Việc chuyển tiếp diễn ra trên máy chủ Telegram, nên không có gì phải
 tải xuống hay tải lên lại, và tệp ở mọi kích thước đều được chuyển trong vài giây.
 
-Chọn tin nhắn trong ứng dụng Telegram, chuyển tiếp chúng vào kênh TeleDrive của
-bạn, rồi kéo xuống để làm mới trong TeleDrive.
+Chọn tin nhắn trong ứng dụng Telegram, chuyển tiếp chúng vào kênh Joma của
+bạn, rồi kéo xuống để làm mới trong Joma.
 
 Những điều cần biết với tệp được chuyển tiếp:
 
 - Chỉ những tin nhắn được gửi **dưới dạng tài liệu** mới được nhận. Ảnh hoặc video
   gửi theo cách thông thường đã bị Telegram nén thành tin nhắn phương tiện, và
   chúng sẽ bị bỏ qua. Hãy chuyển tiếp bản tệp gốc.
-- **Chú thích bị thay thế.** TeleDrive lưu tên, thư mục và cờ của mỗi tệp trong
+- **Chú thích bị thay thế.** Joma lưu tên, thư mục và cờ của mỗi tệp trong
   chú thích, nên lần đổi tên, di chuyển hoặc chuyển vào thùng rác đầu tiên sẽ ghi
   đè mọi văn bản mà tin nhắn có.
 - **Không có checksum được ghi lại**, vì tệp không bao giờ được đọc trên máy. Tính
@@ -286,7 +284,7 @@ hãy đặt gợi ý khi tạo và đừng ghi cụm mật khẩu vào gợi ý.
 ## Điều cần biết
 
 - Tệp vượt giới hạn mỗi tệp của Telegram được lưu thành nhiều tin nhắn, nên mở nó
-  trong ứng dụng Telegram sẽ thấy các phần thay vì toàn bộ tệp. Chỉ TeleDrive ghép
+  trong ứng dụng Telegram sẽ thấy các phần thay vì toàn bộ tệp. Chỉ Joma ghép
   chúng lại.
 - Phát trực tuyến xác thực các khung hình đang phát, không phải toàn bộ tệp. Tải
   xuống thì xác minh mọi thứ, nên hãy dùng nó khi tính toàn vẹn quan trọng hơn bắt
@@ -322,5 +320,5 @@ TDLib dùng giấy phép BSL-1.0. Wrapper Android dựng sẵn (`tdlibx/td`) dù
 ---
 
 <div align="center">
-<sub>TeleDrive là dự án độc lập, không liên kết với Telegram và không được Telegram bảo trợ.</sub>
+<sub>Joma là dự án độc lập, không liên kết với Telegram và không được Telegram bảo trợ.</sub>
 </div>

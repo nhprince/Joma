@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Joma icon">
 
-# TeleDrive
+# Joma
 
 Cadangkan dan jelajahi file Anda dengan channel Telegram privat sebagai penyimpanan.
 
@@ -14,11 +14,9 @@ Cadangkan dan jelajahi file Anda dengan channel Telegram privat sebagai penyimpa
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#persyaratan)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/nhprince/Joma?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/nhprince/Joma/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nhprince/Joma/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/nhprince/Joma/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
-<br><br>
-<a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
 
 ---
@@ -36,8 +34,8 @@ Cadangkan dan jelajahi file Anda dengan channel Telegram privat sebagai penyimpa
 
 ## Tentang
 
-TeleDrive menyimpan file Anda di channel Telegram privat pada akun Anda sendiri.
-Tidak ada server TeleDrive dan tidak perlu membuat akun dengan kami. Aplikasi
+Joma menyimpan file Anda di channel Telegram privat pada akun Anda sendiri.
+Tidak ada server Joma dan tidak perlu membuat akun dengan kami. Aplikasi
 menyimpan indeks lokal agar penelusuran dan pencarian tetap cepat dan bisa
 dipakai secara offline.
 
@@ -70,10 +68,10 @@ drive yang sama.
 
 ### Windows
 
-Unduh `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` dari [halaman rilis](../../../releases) lalu
+Unduh `Joma-<version>.msi` / `Joma-<version>.exe` dari [halaman rilis](../../../releases) lalu
 jalankan. Instalasi per pengguna tanpa permintaan admin, menambahkan pintasan di
 menu Start dan desktop, dan bisa dihapus dari Pengaturan Windows. Sesi dan
-pengaturan Anda disimpan di `%APPDATA%\TeleDrive` dan tetap ada setelah instal
+pengaturan Anda disimpan di `%APPDATA%\Joma` dan tetap ada setelah instal
 ulang.
 
 ### Linux (x86_64)
@@ -83,32 +81,32 @@ tidak ada lagi yang perlu diinstal.
 
 **AppImage** (sebagian besar distro 2022 atau lebih baru)
 
-1. Unduh `TeleDrive-<version>-x86_64.AppImage`.
+1. Unduh `Joma-<version>-x86_64.AppImage`.
 2. Jadikan dapat dieksekusi: klik kanan → **Properties** → **Allow executing
-   file as program**, atau `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   file as program**, atau `chmod +x Joma-<version>-x86_64.AppImage`.
 3. Klik dua kali.
 
 **.deb** (Ubuntu 24.04, Debian 13 atau lebih baru)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./joma_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./Joma-<version>.x86_64.rpm
 ```
 
-Lalu buka TeleDrive dari menu aplikasi.
+Lalu buka Joma dari menu aplikasi.
 
-Sesi dan pengaturan Anda disimpan di `~/.local/share/TeleDrive`.
+Sesi dan pengaturan Anda disimpan di `~/.local/share/Joma`.
 
 ### macOS (Apple Silicon)
 
-Unduh `TeleDrive-<version>.dmg` dari [halaman rilis](../../../releases), buka lalu
-seret TeleDrive ke Applications. Build ini hanya untuk Apple Silicon, karena
-library native Telegram yang dipakai TeleDrive tidak punya build untuk Mac
+Unduh `Joma-<version>.dmg` dari [halaman rilis](../../../releases), buka lalu
+seret Joma ke Applications. Build ini hanya untuk Apple Silicon, karena
+library native Telegram yang dipakai Joma tidak punya build untuk Mac
 Intel.
 
 Aplikasi ini tidak ditandatangani dengan Apple Developer ID, jadi Gatekeeper
@@ -116,10 +114,10 @@ memblokirnya saat pertama dibuka. Hapus flag karantina sekali saja dan aplikasi
 akan terbuka seperti biasa setelahnya:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/Joma.app
 ```
 
-Sesi dan pengaturan Anda disimpan di `~/Library/Application Support/TeleDrive`.
+Sesi dan pengaturan Anda disimpan di `~/Library/Application Support/Joma`.
 
 Pratinjau media langsung berfungsi. Seperti build Windows, aplikasi membawa
 libVLC sendiri, jadi tidak ada lagi yang perlu diinstal. Jika gagal dimuat, VLC
@@ -134,11 +132,11 @@ CPU, jadi pilih yang cocok dengan perangkat Anda:
 
 | APK | Gunakan saat |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Hampir semua ponsel dalam beberapa tahun terakhir |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Perangkat 32-bit yang lebih lama |
-| `TeleDrive-<version>-x86_64-release.apk` | Emulator 64-bit dan Chromebook x86 |
-| `TeleDrive-<version>-x86-release.apk` | x86 32-bit, jarang selain di emulator lama |
-| `TeleDrive-<version>-universal-release.apk` | Anda tidak yakin, atau memasang manual di perangkat yang tidak lazim |
+| `Joma-<version>-arm64-v8a-release.apk` | Hampir semua ponsel dalam beberapa tahun terakhir |
+| `Joma-<version>-armeabi-v7a-release.apk` | Perangkat 32-bit yang lebih lama |
+| `Joma-<version>-x86_64-release.apk` | Emulator 64-bit dan Chromebook x86 |
+| `Joma-<version>-x86-release.apk` | x86 32-bit, jarang selain di emulator lama |
+| `Joma-<version>-universal-release.apk` | Anda tidak yakin, atau memasang manual di perangkat yang tidak lazim |
 
 Versi universal membawa semua arsitektur sekaligus, jadi pilih build spesifik
 kecuali Anda butuh cadangan ini. Sebagian besar ukurannya berasal dari TDLib,
@@ -156,7 +154,7 @@ Untuk mendapatkan kredensial: masuk di [my.telegram.org](https://my.telegram.org
 buka *API development tools*, lalu isi nama aplikasi dan nama pendek. Apa pun
 yang masuk akal boleh, dan platform serta deskripsi tidak berpengaruh. Halaman
 tersebut kemudian menampilkan **api_id** dan **api_hash**, yang diminta
-TeleDrive saat pertama dibuka.
+Joma saat pertama dibuka.
 
 Anda memasukkan API ID dan hash saat aplikasi berjalan dan keduanya disimpan
 terenkripsi di perangkat. Keduanya tidak pernah disertakan dalam aplikasi,
@@ -167,8 +165,8 @@ orang lain, dan pembatasan laju pada orang lain tidak akan memengaruhi Anda.
 ## Memulai
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/nhprince/Joma.git
+cd Joma
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -206,14 +204,14 @@ di `~/.gradle/gradle.properties` global Anda, lalu:
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` menghasilkan `desktop/build/deb/teledrive_<version>_amd64.deb`.
+`packageDebUser` menghasilkan `desktop/build/deb/joma_<version>_amd64.deb`.
 Paket ini menyematkan runtime JVM lewat jlink dan mendeklarasikan dependensi
 Debian-nya, jadi pengguna akhir cukup menjalankan
-`sudo apt install ./teledrive_<version>_amd64.deb`. libVLC tidak dibundel di
+`sudo apt install ./joma_<version>_amd64.deb`. libVLC tidak dibundel di
 Linux, melainkan ditarik sebagai dependensi paket.
 
 `packageAppImage` menghasilkan
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` dari folder
+`desktop/build/appimage/Joma-<version>-x86_64.AppImage` dari folder
 aplikasi yang sama dan membundel libVLC yang terinstal di mesin build beserta
 library yang dibutuhkan plugin-nya. Perintah ini menjalankan
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
@@ -229,19 +227,19 @@ memakai Ubuntu 22.04.
 ## Memasukkan file yang sudah ada
 
 Sudah punya file di sebuah channel, grup, atau Saved Messages? Teruskan ke drive
-yang dibuat TeleDrive dan file tersebut muncul di aplikasi setelah sinkronisasi
+yang dibuat Joma dan file tersebut muncul di aplikasi setelah sinkronisasi
 berikutnya. Penerusan terjadi di server Telegram, jadi tidak ada yang diunduh
 atau diunggah ulang, dan file berukuran berapa pun masuk dalam hitungan detik.
 
-Pilih pesan di aplikasi Telegram, teruskan ke channel TeleDrive Anda, lalu tarik
-untuk menyegarkan di TeleDrive.
+Pilih pesan di aplikasi Telegram, teruskan ke channel Joma Anda, lalu tarik
+untuk menyegarkan di Joma.
 
 Yang perlu diperhatikan untuk file yang diteruskan:
 
 - Hanya pesan yang dikirim **sebagai dokumen** yang diambil. Foto atau video
   yang dikirim dengan cara biasa sudah dikompresi Telegram menjadi pesan media,
   dan itu dilewati. Teruskan versi file aslinya.
-- **Keterangan diganti.** TeleDrive menyimpan nama, folder dan flag setiap file
+- **Keterangan diganti.** Joma menyimpan nama, folder dan flag setiap file
   di keterangan, jadi penggantian nama, pemindahan atau pembuangan ke sampah
   yang pertama menimpa teks apa pun yang dibawa pesan.
 - **Tidak ada checksum yang dicatat**, karena file tidak pernah dibaca secara
@@ -296,7 +294,7 @@ petunjuk.
 
 - File yang melewati batas per file Telegram disimpan sebagai beberapa pesan,
   jadi membukanya di aplikasi Telegram menampilkan bagian-bagiannya, bukan file
-  utuh. Hanya TeleDrive yang menyatukannya kembali.
+  utuh. Hanya Joma yang menyatukannya kembali.
 - Streaming mengautentikasi frame yang diputar, bukan seluruh file. Mengunduh
   memverifikasi semuanya, jadi gunakan itu saat integritas lebih penting
   daripada mulai cepat.
@@ -333,5 +331,5 @@ Apache-2.0.
 ---
 
 <div align="center">
-<sub>TeleDrive adalah proyek independen, tidak berafiliasi atau didukung oleh Telegram.</sub>
+<sub>Joma adalah proyek independen, tidak berafiliasi atau didukung oleh Telegram.</sub>
 </div>

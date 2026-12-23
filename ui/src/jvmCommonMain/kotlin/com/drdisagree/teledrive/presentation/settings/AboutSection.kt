@@ -132,21 +132,25 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
                 onClick = { urlOpener.open(AppLinks.REPOSITORY) }
             )
         }
-        add {
-            SettingsClickRow(
-                title = stringResource(Res.string.about_telegram),
-                icon = Icons.AutoMirrored.Filled.Send,
-                subtitle = stringResource(Res.string.about_telegram_summary),
-                onClick = { urlOpener.open(AppLinks.TELEGRAM) }
-            )
+        if (AppLinks.TELEGRAM.isNotBlank()) {
+            add {
+                SettingsClickRow(
+                    title = stringResource(Res.string.about_telegram),
+                    icon = Icons.AutoMirrored.Filled.Send,
+                    subtitle = stringResource(Res.string.about_telegram_summary),
+                    onClick = { urlOpener.open(AppLinks.TELEGRAM) }
+                )
+            }
         }
-        add {
-            SettingsClickRow(
-                title = stringResource(Res.string.about_donate),
-                icon = Icons.Filled.Coffee,
-                subtitle = stringResource(Res.string.about_donate_summary),
-                onClick = { urlOpener.open(AppLinks.DONATE) }
-            )
+        if (AppLinks.DONATE.isNotBlank()) {
+            add {
+                SettingsClickRow(
+                    title = stringResource(Res.string.about_donate),
+                    icon = Icons.Filled.Coffee,
+                    subtitle = stringResource(Res.string.about_donate_summary),
+                    onClick = { urlOpener.open(AppLinks.DONATE) }
+                )
+            }
         }
     }
 

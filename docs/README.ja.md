@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive アイコン">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Joma アイコン">
 
-# TeleDrive
+# Joma
 
 非公開の Telegram チャンネルをストレージとして使い、ファイルをバックアップして閲覧できます。
 
@@ -14,11 +14,9 @@
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#動作要件)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/nhprince/Joma?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/nhprince/Joma/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nhprince/Joma/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/nhprince/Joma/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
-<br><br>
-<a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
 
 
@@ -37,8 +35,8 @@
 
 ## 概要
 
-TeleDrive は、あなた自身のアカウント上の非公開 Telegram チャンネルにファイルを保存します。
-TeleDrive のサーバーはなく、私たちのサービスでアカウントを作る必要もありません。
+Joma は、あなた自身のアカウント上の非公開 Telegram チャンネルにファイルを保存します。
+Joma のサーバーはなく、私たちのサービスでアカウントを作る必要もありません。
 アプリはローカルにインデックスを保持するため、閲覧や検索は高速で、オフラインでも動作します。
 
 Android アプリと、Windows、Linux x86_64、macOS のデスクトップアプリは、1 つの
@@ -69,10 +67,10 @@ Compose Multiplatform のコードベースから提供されます。ストレ�
 
 ### Windows
 
-[リリースページ](../../../releases)から `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` をダウンロードして
+[リリースページ](../../../releases)から `Joma-<version>.msi` / `Joma-<version>.exe` をダウンロードして
 実行します。管理者の確認なしでユーザーごとにインストールされ、スタートメニューと
 デスクトップにショートカットが追加されます。アンインストールは Windows の設定から行えます。
-セッションと設定は `%APPDATA%\TeleDrive` に保存され、再インストール後も残ります。
+セッションと設定は `%APPDATA%\Joma` に保存され、再インストール後も残ります。
 
 ### Linux (x86_64)
 
@@ -81,41 +79,41 @@ Compose Multiplatform のコードベースから提供されます。ストレ�
 
 **AppImage** (2022 年以降のほとんどのディストリビューション)
 
-1. `TeleDrive-<version>-x86_64.AppImage` をダウンロードします。
+1. `Joma-<version>-x86_64.AppImage` をダウンロードします。
 2. 実行可能にします: 右クリック → **プロパティ** → **プログラムとして実行可能**
-   にするか、`chmod +x TeleDrive-<version>-x86_64.AppImage` を実行します。
+   にするか、`chmod +x Joma-<version>-x86_64.AppImage` を実行します。
 3. ダブルクリックします。
 
 **.deb** (Ubuntu 24.04、Debian 13 以降)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./joma_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./Joma-<version>.x86_64.rpm
 ```
 
-その後、アプリケーションメニューから TeleDrive を開きます。
+その後、アプリケーションメニューから Joma を開きます。
 
-セッションと設定は `~/.local/share/TeleDrive` に保存されます。
+セッションと設定は `~/.local/share/Joma` に保存されます。
 
 ### macOS (Apple Silicon)
 
-[リリースページ](../../../releases)から `TeleDrive-<version>.dmg` をダウンロードして開き、
-TeleDrive をアプリケーションフォルダにドラッグします。TeleDrive が使う Telegram の
+[リリースページ](../../../releases)から `Joma-<version>.dmg` をダウンロードして開き、
+Joma をアプリケーションフォルダにドラッグします。Joma が使う Telegram の
 ネイティブライブラリに Intel Mac 版がないため、Apple Silicon 専用です。
 
 アプリは Apple Developer ID で署名されていないため、初回起動時に Gatekeeper に
 ブロックされます。隔離フラグを一度消去すれば、以後は通常どおり開けます:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/Joma.app
 ```
 
-セッションと設定は `~/Library/Application Support/TeleDrive` に保存されます。
+セッションと設定は `~/Library/Application Support/Joma` に保存されます。
 
 メディアのプレビューは追加設定なしで使えます。Windows 版と同様に libVLC を同梱して
 いるため、ほかにインストールするものはありません。万一読み込めない場合は
@@ -130,11 +128,11 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 
 | APK | 使う場面 |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | ここ数年のほぼすべてのスマートフォン |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | 古い 32 ビットデバイス |
-| `TeleDrive-<version>-x86_64-release.apk` | 64 ビットエミュレーターと x86 Chromebook |
-| `TeleDrive-<version>-x86-release.apk` | 32 ビット x86 (古いエミュレーター以外ではまれ) |
-| `TeleDrive-<version>-universal-release.apk` | どれか分からない場合や、特殊な環境にインストールする場合 |
+| `Joma-<version>-arm64-v8a-release.apk` | ここ数年のほぼすべてのスマートフォン |
+| `Joma-<version>-armeabi-v7a-release.apk` | 古い 32 ビットデバイス |
+| `Joma-<version>-x86_64-release.apk` | 64 ビットエミュレーターと x86 Chromebook |
+| `Joma-<version>-x86-release.apk` | 32 ビット x86 (古いエミュレーター以外ではまれ) |
+| `Joma-<version>-universal-release.apk` | どれか分からない場合や、特殊な環境にインストールする場合 |
 
 ユニバーサル版はすべてのアーキテクチャを含むため、予備として必要な場合を除き、
 特定のビルドを選んでください。サイズの大半は、アプリの基盤である Telegram 公式
@@ -151,7 +149,7 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 認証情報の取得方法: [my.telegram.org](https://my.telegram.org) にログインし、
 *API development tools* を開いて、アプリ名と短い名前を入力します。妥当な名前なら
 何でもよく、プラットフォームと説明は関係ありません。すると **api_id** と
-**api_hash** が表示されます。TeleDrive の初回起動時に求められるのはこの 2 つです。
+**api_hash** が表示されます。Joma の初回起動時に求められるのはこの 2 つです。
 
 API ID とハッシュは実行時に入力し、デバイス上に暗号化して保存されます。アプリに
 同梱されたり、ログに書き込まれたり、Telegram 以外に送信されたりすることはありません。
@@ -161,8 +159,8 @@ API ID とハッシュは実行時に入力し、デバイス上に暗号化し�
 ## はじめに
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/nhprince/Joma.git
+cd Joma
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -199,13 +197,13 @@ Android では JitPack 経由の [`tdlibx/td`](https://github.com/tdlibx/td) AAR
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` は `desktop/build/deb/teledrive_<version>_amd64.deb` を生成します。
+`packageDebUser` は `desktop/build/deb/joma_<version>_amd64.deb` を生成します。
 jlink で JVM ランタイムを組み込み、Debian の依存関係を宣言するため、エンド
-ユーザーは `sudo apt install ./teledrive_<version>_amd64.deb` を実行するだけです。
+ユーザーは `sudo apt install ./joma_<version>_amd64.deb` を実行するだけです。
 Linux では libVLC は同梱されず、パッケージの依存関係としてインストールされます。
 
 `packageAppImage` は同じアプリフォルダから
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` を生成し、ビルドマシンに
+`desktop/build/appimage/Joma-<version>-x86_64.AppImage` を生成し、ビルドマシンに
 インストールされた libVLC と、そのプラグインに必要なライブラリを同梱します。
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh)
 を実行するため、`patchelf`、`desktop-file-utils`、`libvlc5`、`libvlccore9`、
@@ -219,12 +217,12 @@ glibc の最小バージョンを決めるため、サポートしたい最も�
 
 ## 既存ファイルの取り込み
 
-チャンネル、グループ、保存済みメッセージにすでにファイルがありますか？ TeleDrive が
+チャンネル、グループ、保存済みメッセージにすでにファイルがありますか？ Joma が
 作成したドライブに転送すれば、次の同期後にアプリに表示されます。転送は Telegram の
 サーバー上で行われるため、再ダウンロードや再アップロードは発生せず、どんなサイズの
 ファイルも数秒で移せます。
 
-Telegram アプリでメッセージを選択して TeleDrive のチャンネルに転送し、TeleDrive で
+Telegram アプリでメッセージを選択して Joma のチャンネルに転送し、Joma で
 下にスワイプして更新します。
 
 転送したファイルについての注意点:
@@ -232,7 +230,7 @@ Telegram アプリでメッセージを選択して TeleDrive のチャンネル
 - 取り込まれるのは **ファイルとして** 送信されたメッセージだけです。通常の方法で
   送信した写真や動画は Telegram によって圧縮されたメディアメッセージになっており、
   スキップされます。代わりに元のファイル版を転送してください。
-- **キャプションは置き換えられます。** TeleDrive は各ファイルの名前、フォルダ、
+- **キャプションは置き換えられます。** Joma は各ファイルの名前、フォルダ、
   フラグをキャプションに保存するため、最初の名前変更、移動、ゴミ箱への移動で
   メッセージの元のテキストは上書きされます。
 - ファイルをローカルで読み取らないため、**チェックサムは記録されません**。重複の
@@ -285,7 +283,7 @@ TDLib、tdlight。
 
 - Telegram のファイルごとの上限を超えるファイルは複数のメッセージとして保存される
   ため、Telegram アプリで開くとファイル全体ではなく各パーツが表示されます。元に
-  戻せるのは TeleDrive だけです。
+  戻せるのは Joma だけです。
 - ストリーミングでは、ファイル全体ではなく再生するフレームを検証します。ダウンロード
   ではすべてを検証するため、すぐに再生を始めるより完全性が重要な場合はダウンロードを
   使ってください。
@@ -320,5 +318,5 @@ TDLib は BSL-1.0 です。ビルド済みの Android ラッパー (`tdlibx/td`)
 ---
 
 <div align="center">
-<sub>TeleDrive は独立したプロジェクトであり、Telegram との提携や承認を受けたものではありません。</sub>
+<sub>Joma は独立したプロジェクトであり、Telegram との提携や承認を受けたものではありません。</sub>
 </div>

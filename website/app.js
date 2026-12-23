@@ -1,8 +1,8 @@
 (() => {
-  const REPO = "Mahmud0808/TeleDrive";
+  const REPO = "nhprince/Joma";
   const API = `https://api.github.com/repos/${REPO}`;
   const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
-  const CACHE_KEY = "teledrive:releases:v1";
+  const CACHE_KEY = "joma:releases:v1";
   const CACHE_TTL = 10 * 60 * 1000;
 
   const root = document.documentElement;

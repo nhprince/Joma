@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
+<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Joma icon">
 
-# TeleDrive
+# Joma
 
 Back up and browse your files using a private Telegram channel as storage.
 
@@ -14,11 +14,9 @@ Back up and browse your files using a private Telegram channel as storage.
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#requirements)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/nhprince/Joma?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/nhprince/Joma/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nhprince/Joma/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/nhprince/Joma/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
-<br><br>
-<a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
 
 ---
@@ -36,8 +34,8 @@ Back up and browse your files using a private Telegram channel as storage.
 
 ## About
 
-TeleDrive stores your files in a private Telegram channel on your own account.
-There is no TeleDrive server and no account to create with us. The app keeps a
+Joma stores your files in a private Telegram channel on your own account.
+There is no Joma server and no account to create with us. The app keeps a
 local index so browsing and search stay fast and work offline.
 
 One Compose Multiplatform codebase ships the Android app and the Windows, Linux
@@ -68,10 +66,10 @@ transfers and the entire UI layer, and all of them browse the same drive.
 
 ### Windows
 
-Download `TeleDrive-<version>.msi` (or `TeleDrive-<version>.exe`) from the
+Download `Joma-<version>.msi` (or `Joma-<version>.exe`) from the
 [releases page](../../releases) and run it. It installs per user with no admin
 prompt, adds Start menu and desktop shortcuts, and uninstalls from Windows
-Settings. Your session and settings live in `%APPDATA%\TeleDrive` and survive
+Settings. Your session and settings live in `%APPDATA%\Joma` and survive
 reinstalls.
 
 ### Linux (x86_64)
@@ -81,41 +79,41 @@ there is nothing else to install.
 
 **AppImage** (most distros from 2022 or later)
 
-1. Download `TeleDrive-<version>-x86_64.AppImage`.
+1. Download `Joma-<version>-x86_64.AppImage`.
 2. Make it executable: right-click → **Properties** → **Allow executing file as
-   program**, or `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   program**, or `chmod +x Joma-<version>-x86_64.AppImage`.
 3. Double-click it.
 
 **.deb** (Ubuntu 24.04, Debian 13 or newer)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./joma_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./Joma-<version>.x86_64.rpm
 ```
 
-Then open TeleDrive from the applications menu.
+Then open Joma from the applications menu.
 
-Your session and settings live in `~/.local/share/TeleDrive`.
+Your session and settings live in `~/.local/share/Joma`.
 
 ### macOS (Apple Silicon)
 
-Download `TeleDrive-<version>.dmg` from the [releases page](../../releases), open
-it and drag TeleDrive to Applications. The build is Apple Silicon only, because
-the Telegram native library TeleDrive uses has no Intel Mac build.
+Download `Joma-<version>.dmg` from the [releases page](../../releases), open
+it and drag Joma to Applications. The build is Apple Silicon only, because
+the Telegram native library Joma uses has no Intel Mac build.
 
 The app is not signed with an Apple Developer ID, so Gatekeeper blocks it on
 first launch. Clear the quarantine flag once and it opens normally from then on:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/Joma.app
 ```
 
-Your session and settings live in `~/Library/Application Support/TeleDrive`.
+Your session and settings live in `~/Library/Application Support/Joma`.
 
 Media preview works out of the box. Like the Windows build, the app ships its
 own copy of libVLC, so there is nothing else to install. If it ever fails to
@@ -130,11 +128,11 @@ architecture, so pick the one that matches your device:
 
 | APK | Use it when |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Almost every phone from the last several years |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Older 32-bit devices |
-| `TeleDrive-<version>-x86_64-release.apk` | 64-bit emulators and x86 Chromebooks |
-| `TeleDrive-<version>-x86-release.apk` | 32-bit x86, rare outside older emulators |
-| `TeleDrive-<version>-universal-release.apk` | You are unsure, or sideloading somewhere unusual |
+| `Joma-<version>-arm64-v8a-release.apk` | Almost every phone from the last several years |
+| `Joma-<version>-armeabi-v7a-release.apk` | Older 32-bit devices |
+| `Joma-<version>-x86_64-release.apk` | 64-bit emulators and x86 Chromebooks |
+| `Joma-<version>-x86-release.apk` | 32-bit x86, rare outside older emulators |
+| `Joma-<version>-universal-release.apk` | You are unsure, or sideloading somewhere unusual |
 
 The universal one carries every architecture at once, so prefer a specific build
 unless you need the fallback. Most of that size is TDLib, the official Telegram
@@ -151,7 +149,7 @@ library the app is built on.
 To get credentials: sign in at [my.telegram.org](https://my.telegram.org), open
 *API development tools*, and fill in an app name and short name. Anything
 sensible works, and the platform and description do not matter. The page then
-shows an **api_id** and an **api_hash**, which is what TeleDrive asks for on
+shows an **api_id** and an **api_hash**, which is what Joma asks for on
 first launch.
 
 You enter the API ID and hash at runtime and they are stored encrypted on
@@ -162,8 +160,8 @@ pooled with anyone else's, and a rate limit on someone else cannot affect you.
 ## Getting started
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/nhprince/Joma.git
+cd Joma
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -199,13 +197,13 @@ Point the build at a full JDK with a `desktopJavaHome` property in your global
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` produces `desktop/build/deb/teledrive_<version>_amd64.deb`. It
+`packageDebUser` produces `desktop/build/deb/joma_<version>_amd64.deb`. It
 embeds a JVM runtime via jlink and declares its Debian dependencies, so end
-users only need `sudo apt install ./teledrive_<version>_amd64.deb`. libVLC is
+users only need `sudo apt install ./joma_<version>_amd64.deb`. libVLC is
 not bundled on Linux, it is pulled in as a package dependency instead.
 
 `packageAppImage` produces
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` from the same app
+`desktop/build/appimage/Joma-<version>-x86_64.AppImage` from the same app
 folder and bundles the libVLC installed on the build machine along with the
 libraries its plugins need. It runs
 [`desktop/packaging/linux/build-appimage.sh`](desktop/packaging/linux/build-appimage.sh),
@@ -221,19 +219,19 @@ Ubuntu 22.04.
 ## Bringing existing files in
 
 Already have files sitting in a channel, a group, or Saved Messages? Forward
-them into the drive TeleDrive created and they appear in the app after the next
+them into the drive Joma created and they appear in the app after the next
 sync. Forwarding happens on Telegram's servers, so nothing is downloaded or
 uploaded again, and files of any size come across in seconds.
 
-Select the messages in the Telegram app, forward them to your TeleDrive
-channel, then pull to refresh in TeleDrive.
+Select the messages in the Telegram app, forward them to your Joma
+channel, then pull to refresh in Joma.
 
 What to expect for forwarded files:
 
 - Only messages sent **as documents** are picked up. A photo or video sent the
   normal way was compressed by Telegram into a media message, and those are
   skipped. Forward the original file version instead.
-- **Captions are replaced.** TeleDrive stores each file's name, folder and
+- **Captions are replaced.** Joma stores each file's name, folder and
   flags in the caption, so the first rename, move or trash overwrites whatever
   text the message carried.
 - **No checksum is recorded**, since the file is never read locally. Duplicate
@@ -286,7 +284,7 @@ set a hint when you create it and keep the passphrase out of the hint.
 
 - A file past Telegram's per-file cap is stored as several messages, so opening
   it in the Telegram app shows the parts rather than the whole file. Only
-  TeleDrive puts it back together.
+  Joma puts it back together.
 - Streaming authenticates the frames it plays, not the whole file. Downloading
   verifies everything, so use it when integrity matters more than starting fast.
 - Telegram cannot rename a document inside a sent message, so a rename updates
@@ -313,12 +311,12 @@ packages of `shared/`.
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](LICENSE). Joma is a derivative fork of upstream TeleDrive, with original Apache-2.0 copyright and license notices preserved in [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 TDLib is BSL-1.0. The prebuilt Android wrapper (`tdlibx/td`) is Apache-2.0.
 
 ---
 
 <div align="center">
-<sub>TeleDrive is an independent project, not affiliated with or endorsed by Telegram.</sub>
+<sub>Joma is an independent project, not affiliated with or endorsed by Telegram.</sub>
 </div>
