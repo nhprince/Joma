@@ -7,6 +7,27 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_30_31 = object : Migration(30, 31) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `backup_profiles` (`id` TEXT NOT NULL, " +
+                    "`name` TEXT NOT NULL, `chatId` INTEGER NOT NULL, " +
+                    "`sourcePathsJson` TEXT NOT NULL, `targetFolderId` TEXT, " +
+                    "`enabled` INTEGER NOT NULL, `wifiOnly` INTEGER NOT NULL, " +
+                    "`chargingOnly` INTEGER NOT NULL, `intervalMinutes` INTEGER NOT NULL, " +
+                    "`lastRunAt` INTEGER, `createdAt` INTEGER NOT NULL, " +
+                    "`updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))"
+        )
+        connection.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_backup_profiles_chatId` ON `backup_profiles` (`chatId`)"
+        )
+        connection.execSQL(
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_backup_profiles_chatId_name` " +
+                    "ON `backup_profiles` (`chatId`, `name`)"
+        )
+    }
+}
+
 val MIGRATION_29_30 = object : Migration(29, 30) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL(

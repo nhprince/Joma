@@ -17,4 +17,5 @@ val daosModule = module {
     single { get<TeleDriveDatabase>().folderTombstoneDao() }
     single { get<TeleDriveDatabase>().playbackPositionDao() }
     single { get<TeleDriveDatabase>().captionOverrideDao() }
+    single { get<TeleDriveDatabase>().backupProfileDao() }
 }
