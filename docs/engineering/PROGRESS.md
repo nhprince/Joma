@@ -24,6 +24,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `e0e38c1c` | [`51117477324`](https://github.com/nhprince/Joma/actions/runs/51117477324) | **Security Follow-up (`SEC-06`):** zero `passphrase` & `kek` buffers in `KeyBackupCodec` | Done (4/4 green) |
 | `931e6ada` | [`51118836416`](https://github.com/nhprince/Joma/actions/runs/51118836416) | **Diagnostics & `SEC-06` Complete:** `CORE-03` (`DiagnosticRedactor`, `exports/` log path), narrowed `file_paths.xml` | Done (4/4 green) |
 | `15f4c9cd` | [`51121266417`](https://github.com/nhprince/Joma/actions/runs/51121266417) | **Windows Mount Foundation:** `FS-01` (`ADR-004..007`), `FS-02` (`:shared` mount contracts) | Done (4/4 green) |
+| `cbf060c3` | [`51223233356`](https://github.com/nhprince/Joma/actions/runs/51223233356) | **Loopback Bridge (`FS-03`):** `MountPathValidator`, `MountBridgeServer`, security tests | Done (4/4 green) |
 
 ---
 
@@ -77,7 +78,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 ### 6. Windows Filesystem Integration
 - [x] **FS-01** — Drafted ADRs 004–007 (`docs/adr/`, pending owner sign-off) (`15f4c9cd`)
 - [x] **FS-02** — Defined pure `MountService`, `FilesystemOperations`, `StagedWriteRepository` interfaces in `:shared` (`15f4c9cd`)
-- [ ] **FS-03** — Build authenticated loopback bridge (`127.0.0.1:0`, CSPRNG token, constant-time auth)
+- [x] **FS-03** — Built authenticated loopback bridge (`127.0.0.1:0`, CSPRNG token, constant-time auth, non-loopback rejection, path validation) & security tests (`cbf060c3`)
 - [ ] **FS-04** — Read-only Windows mount PoC (WinFsp)
 - [ ] **FS-05** — Durable staged read/write pipeline
 - [ ] **FS-06** — Tray controls, drive-letter picker, auto-mount, WinFsp attribution
