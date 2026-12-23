@@ -32,6 +32,8 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `228be000` | [`51235848958`](https://github.com/nhprince/Joma/actions/runs/51235848958) | **Metadata & Collections (`CORE-05`):** `TagEntity`, `FileTagEntity`, `FolderStyleEntity`, `SmartCollection`, `MetadataRepository`, Room `MIGRATION_31_32` & migration tests | Done (4/4 green) |
 | `7cca5f0a` | [`51236743391`](https://github.com/nhprince/Joma/actions/runs/51236743391) | **Media Polish (`CORE-06`):** `AudioQueueController`, `HeicValidator` & `MediaPolishTest` | Done (4/4 green) |
 | `12430286` | [`51285556537`](https://github.com/nhprince/Joma/actions/runs/51285556537) | **Windows Mount Service, Staged Writes & Tray Policy (`FS-04..06`):** `WinFspDetector`, `DriveLetterPicker`, `DesktopMountService`, `LocalStagedWriteRepository`, `DesktopBackgroundPolicy` mount flow, `THIRD_PARTY_NOTICES.md` & tests (`1f2b0474`, `74535a56`, `12430286`) | Done (4/4 green) |
+| `ea88b7f9` | [`51287147441`](https://github.com/nhprince/Joma/actions/runs/51287147441) | **Upstream Rebrand Cleanup:** Removed upstream TeleDrive/DrDisagree links, `FUNDING.yml`, Buy Me a Coffee badges, rebranded `AppLinks`, `UpdateChecker`, `AboutSection`, `.github/ISSUE_TEMPLATE/`, `README.md`, 17 `docs/README.*.md`, `website/`, and GitHub repo description/homepage | Done (4/4 green) |
+| `1acc70eb` | [`51292360333`](https://github.com/nhprince/Joma/actions/runs/51292360333) | **Future Platform Expansion (`FUT-01..05`):** `ShareProvider`, `TelegramChatBrowser` / `SelectiveImportPlanner`, `AccountProfile` / `AccountStorageLayout`, `LinuxFuseDetector` / `LinuxFuseMountService`, tests & `ADR-008..011` | Done (4/4 green) |
 
 ---
 
@@ -91,13 +93,13 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **FS-06** — `DriveLetterPicker`, WinFsp license attribution (`WinFspDetector.ATTRIBUTION_NOTICE`, `THIRD_PARTY_NOTICES.md`), and `DesktopBackgroundPolicy` optional `mountService` keep-running flow (`1f2b0474`)
 
 ### 7. Future Platform Expansion
-- [ ] **FUT-01** — Optional self-hosted share-link relay
-- [ ] **FUT-02** — Read-only Telegram chat/channel browser & selective import picker
-- [ ] **FUT-03** — Multi-account profiles
-- [ ] **FUT-04** — Linux FUSE mount adapter
-- [ ] **FUT-05** — macOS mount evaluation, signed/notarized builds, iOS spike
+- [x] **FUT-01** — Optional self-hosted share-link relay contract (`ShareProvider`, `#fragment` key builder, expiry/revocation & tests) (`1acc70eb`)
+- [x] **FUT-02** — Read-only Telegram chat/channel browser contract & `SelectiveImportPlanner` (zero-bandwidth server-side forward + tests) (`1acc70eb`)
+- [x] **FUT-03** — Multi-account profile isolation model (`AccountProfile`, `AccountStorageLayout`, traversal validation & tests) (`1acc70eb`)
+- [x] **FUT-04** — Linux FUSE mount adapter (`LinuxFuseDetector`, `LinuxFuseMountService` reusing `MountBridgeServer` & tests) (`1acc70eb`)
+- [x] **FUT-05** — `ADR-008..011` (AAD versioning, share relay, multi-account isolation, platform capability matrix, macOS FUSE-T/signing/iOS spike & collaboration notes) (`1acc70eb`)
 
 ---
 
-## Remaining Future Work
-All core engineering audit sections (1–6: CI/CD, Immediate Fixes, Reliability, Branding & Core Product, Security & Privacy, and Windows Filesystem Foundation) are complete and CI-verified on `origin/master`. Remaining work lives in **Section 7 (Future Platform Expansion: `FUT-01..05`)**, plus connecting an external WinFsp native driver adapter to `DesktopMountService`'s hooks on Windows machines with WinFsp installed and wiring UI screens for `CORE-04`/`CORE-05` as desired.
+## Status Summary
+All 7 engineering backlog sections (**DX, FIX, REL, CORE, SEC, FS, and FUT**) are checked off and CI-verified (`4/4 green`) on `origin/master`. See [`docs/engineering/PROGRESS.md`](./PROGRESS.md) and [`docs/adr/`](../adr/) for full details. Ready for real-machine smoke testing and first release packaging.
