@@ -24,6 +24,7 @@ class UploadVerifier(
 
     suspend fun verify(source: File, pieces: List<UploadedPiece>, encrypted: Boolean): UploadCheck {
         var unverified = false
+        var sampled = false
         for (piece in pieces) {
             val check = try {
                 checkPiece(source, piece, encrypted)
@@ -36,10 +37,15 @@ class UploadVerifier(
             when (check) {
                 UploadCheck.DAMAGED -> return UploadCheck.DAMAGED
                 UploadCheck.UNVERIFIED -> unverified = true
+                UploadCheck.SAMPLED -> sampled = true
                 UploadCheck.VERIFIED -> Unit
             }
         }
-        return if (unverified) UploadCheck.UNVERIFIED else UploadCheck.VERIFIED
+        return when {
+            unverified -> UploadCheck.UNVERIFIED
+            sampled -> UploadCheck.SAMPLED
+            else -> UploadCheck.VERIFIED
+        }
     }
 
     private suspend fun checkPiece(
@@ -53,6 +59,10 @@ class UploadVerifier(
             SafeLog.w(TAG, "Uploaded ${document.sizeBytes} bytes, expected ${piece.storedSize}")
             return UploadCheck.DAMAGED
         }
+
+        // An empty, unencrypted document has no content bytes to sample; the remote size check above
+        // verifies its complete payload.
+        if (!encrypted && piece.plainSize == 0L) return UploadCheck.VERIFIED
 
         val sampleSize = minOf(StreamCrypto.CHUNK_SIZE.toLong(), piece.plainSize).toInt()
         val fetchSize = if (encrypted) {
@@ -69,7 +79,13 @@ class UploadVerifier(
             remote
         }
         return if (plain.contentEquals(readLocal(source, piece.plainOffset, sampleSize))) {
-            UploadCheck.VERIFIED
+            if (sampleSize.toLong() == piece.plainSize) {
+                UploadCheck.VERIFIED
+            } else {
+                // A matching prefix detects some corruption, but does not prove the complete piece.
+                // Keep this distinct so it can never authorize destructive local-copy cleanup.
+                UploadCheck.SAMPLED
+            }
         } else {
             SafeLog.w(TAG, "Uploaded bytes do not match the local file")
             UploadCheck.DAMAGED
