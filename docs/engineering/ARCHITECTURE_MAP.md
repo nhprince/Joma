@@ -1,8 +1,9 @@
 # Joma Architecture Map
 
-> **Audit date:** 22 December 2026  
-> **Baseline:** `Mahmud0808/TeleDrive` at `10a6ab7b` (HEAD `81efee4f`)  
-> **Purpose:** Source-verified map of modules, layers, data flow, storage engine, database schema, security boundaries, and platform integrations.
+> **Audit date:** 25 December 2026  
+> **Reviewed source branch:** `audit-fixes` (application source at `c5088783`)  
+> **Upstream common ancestor:** `Mahmud0808/TeleDrive` at `10a6ab7b`  
+> **Purpose:** Current source map. For known gaps and remediation priority, see [`AUDIT-2026-12-25.md`](./AUDIT-2026-12-25.md).
 
 ---
 
@@ -38,13 +39,13 @@ Architectural rule: `presentation -> domain <- data`, with `core` shared across 
 - **Entry point:** `TeleDriveApp` (`ui/src/jvmCommonMain/.../presentation/TeleDriveApp.kt`) manages lifecycle (`ON_START`/`ON_STOP`), theme (`MaterialExpressiveTheme` + `materialKolor` + Liquid Glass shaders), locale/RTL, `LockScreen` gating, `MainScaffold`, and global dialogs (`SessionBrokenDialog`, `DamagedUploadsDialog`, `UpdateDialog`).
 - **Navigation:** Type-safe Compose Navigation (`Route.kt`, `AppNavHost.kt`) with adaptive rail vs floating bottom bar (`MainScaffold.kt`).
 - **Routes:** `Onboarding`, `Home`, `Files`, `Gallery`, `GalleryAlbum`, `Preview` (delegated to `LocalPlatformScreens.current.Preview`), `Transfers`, `Search`, `Trash`, `Channels`, `NoteEditor`, `Collection`, `Settings`, `SettingsSection` (10 sections), `Exclusions`, `Proxy`.
-- **Localization:** English default + 18 locales (`ar`, `de`, `es`, `fa`, `fr`, `he`, `hi`, `id`→`values-in`, `it`, `ja`, `ko`, `pl`, `pt-rBR`, `ru`, `tr`, `uk`, `vi`, `zh-rCN`). RTL enabled for `ar`, `fa`, `he`. Bangla (`bn`) is not yet added.
+- **Localization:** English plus the existing translated locales, including the newly added Bangla (`bn`) resources across Android, Desktop and shared UI. RTL is enabled for `ar`, `fa`, and `he`.
 
 ---
 
-## 3. Local Database (`TeleDriveDatabase` v30)
+## 3. Local Database (`TeleDriveDatabase` v32)
 
-- **Class:** `shared/src/commonMain/.../data/local/database/TeleDriveDatabase.kt` (`teledrive.db`, `exportSchema = true`, all 30 schema JSONs in `shared/schemas/`).
+- **Class:** `shared/src/commonMain/.../data/local/database/TeleDriveDatabase.kt` (`joma.db`, `exportSchema = true`, 19 entities, database version 32). Migrations `30→31` and `31→32` are present, but only schema snapshots `1.json`–`30.json` are currently tracked; `31.json` and `32.json` still need to be exported and committed.
 - **Migrations:** `MIGRATION_1_2` through `MIGRATION_29_30` in `Migrations.kt`, wired on both Android and Desktop without destructive fallback.
 - **Driver:** Platform default on Android; `BundledSQLiteDriver` with `Dispatchers.IO` on Desktop.
 
@@ -60,6 +61,8 @@ Architectural rule: `presentation -> domain <- data`, with `core` shared across 
 | `pending_deletes` (`PendingDeleteEntity`) | PK `(chatId, messageId)` | Durable remote delete outbox (replayed on startup/sync) |
 | `storage_channels` (`StorageChannelEntity`) | PK `chatId` | Per-drive settings (`ownKey`, `sharedKey`, `encryptUploads`, backup folders, paused/replacing flags) |
 | `cache_entries` / `thumbnails` | File cache metadata | LRU cache & encrypted thumbnail index |
+| `backup_profiles` | Named profile metadata | Data-layer profile records exist; the backup engine does not yet consume them, so the related UI is hidden |
+| `tags`, `file_tags`, `folder_styles` | User metadata | Entities/repositories exist; assignment and styling are not yet fully wired into file/folder workflows |
 | `exclusions` / `proxies` / `playback_positions` | Policy & state | Backup exclusions, sealed proxy configs, media resume positions |
 
 **Query Layer:** `FileQueryBuilder.kt` generates `RoomRawQuery` SQL with recursive CTEs for nested hidden/archived/offline folder semantics, gallery day grouping, albums, natural sort via `nameKey`, and escaped `LIKE` search.
@@ -104,10 +107,10 @@ flowchart LR
 
 ### 4.3 Remote Metadata, Manifests & Sync
 
-- **`ManifestCodec`** encodes captions as `td1:<json>` (plain), `tde1:<b64>` (shared key), or `tdk1:<b64>` (drive key), preserving unknown fields via `ExtraFields`.
+- **`ManifestCodec`** supports plain `td1:<json>` plus versioned encrypted `tde1`/`tdk1` and newer AAD-bound `tde2`/`tdk2` formats, preserving unknown fields via `ExtraFields`.
 - **`FileManifestPublisher`** edits captions; on `400 MESSAGE_ID_INVALID` for an existing message, falls back to `caption_overrides` (`72159264`).
 - **`FolderStateSynchronizer`** publishes/pulls `teledrive.folders.json` (prefix `"TDFS"` when encrypted) carrying folders, 180-day tombstones, caption overrides, and `indexMessageId`.
-- **`IndexSnapshot`** publishes gzipped `teledrive.index.json.gz` (when >= 100 docs, >= 24h old, **unencrypted**) to accelerate fresh-device rebuilds.
+- **`IndexSnapshot`** publishes gzipped `teledrive.index.json.gz` (when >= 100 docs and >= 24h old). Encrypted drives wrap the snapshot with the `TDI1` marker and drive key; unencrypted drives store the gzip payload without that wrapper.
 - **`SyncRepositoryImpl`** performs paginated scans (cap `MAX_PAGES = 2000`, i.e., 200k messages), live updates via `followRemoteChanges()` + `ChangeBatcher(2s)`, and 3-way field merges (`FieldChoice` + `FileBase`).
 - **`PublishOutboxDrainer`** replays `pending_deletes`, pushes dirty file captions (re-read guarded against double-publish, `7d2ef3cf`), and pushes dirty folder state/overrides.
 
@@ -119,7 +122,7 @@ flowchart LR
   - Stream (`TDE1`): `MAGIC(4) | VER(1) | SALT(8) | [len(4, MSB=isFinal) | ciphertext+tag(16)]*` with `CHUNK_SIZE = 1 MiB`, nonce `salt(8) || chunkIndex(4)`, AAD `version(4) || chunkIndex(4) || isFinal(1)`.
   - Single-blob (`encryptBytes`/`decryptBytes`): `nonce(12) || ciphertext+tag` (no AAD).
 - **Per-drive key isolation (`DriveKeys.kt`):** Shared key (`content.bin`) or per-drive key (`content-<chatId>.bin`), wrapped by platform `CredentialCipher` in `filesDir/keys/`.
-- **Key backup (`PassphraseKdf.kt`, `KeyBackupCodec.kt`):** `PBKDF2WithHmacSHA256` (600,000 iterations, 16-byte salt, 256-bit key), format `TDKB` v2 (header not bound by AAD).
+- **Key backup (`PassphraseKdf.kt`, `KeyBackupCodec.kt`):** `PBKDF2WithHmacSHA256` (600,000 iterations, 16-byte salt, 256-bit key), versioned `TDKB` v3 with authenticated header binding.
 - **Platform `CredentialCipher`:**
   - Android: `KeystoreManager` (AES-256-GCM in `AndroidKeyStore`, no `setUserAuthenticationRequired`).
   - Windows: `DpapiCredentialCipher` (Win32 DPAPI bound to OS user).
@@ -134,8 +137,10 @@ flowchart LR
 
 - **Android (`:android`):** `TeleDriveApplication` runs startup recovery & scheduling. 10 WorkManager workers (`TransferQueueWorker` expedited `dataSync` FG service, `ScheduledBackupWorker`, `MediaSweepWorker`, `MediaWatchWorker`, `BackupResumeWorker`, `CacheCleanupWorker`, `TrashCleanupWorker`, `FreeUpSpaceWorker`, `PublishOutboxWorker`, `UpdateCheckWorker`). `MediaStoreWatcher` (`ContentObserver` 2s debounce), `MediaStoreDownloadWriter`, `AndroidFileImporter`, `AndroidPendingShare`, `StreamingService`, `PipController`, `BiometricGate`, `BootCompletedReceiver`.
 - **Desktop (`:desktop`):** `Main.kt` manages `SingleInstanceLock` (`app.lock`), `InstanceSignal` (`show.request`), `--background` tray launch, `WindowsTitleBar`/`WindowsFullscreen`, `DesktopAutoStart` (Win Run key / macOS LaunchAgent / Linux XDG), `DesktopFolderWatcher` (`WatchService`, 30s debounce), `DesktopMaintenanceScheduler`, `DesktopTransferScheduler`, `VlcPlayback`/`ExternalMediaPlayer`, `DesktopThumbnailStore` (PDFBox + VLC frame grabber).
-  - **Known wiring mismatch:** `DesktopBackgroundPolicy.keepRunning` observes `LocalStreamServer`, whereas desktop VLC playback uses `MediaStreamServer`.
-- **Reusable seams for future Windows mount adapter (`MountService` / `FilesystemProvider`):**
+  - `DesktopBackgroundPolicy` now observes both `LocalStreamServer` and `MediaStreamServer`, fixing the prior tray/exit mismatch. Its optional `MountService` dependency is not currently registered in Desktop Koin.
+- **Mount implementation status:** current mount files are scaffolding, not a usable OS mount. There is no registered concrete `MountService`, no real WinFsp/FUSE adapter or user-facing mount UI; adapter hooks default to success. `MountBridgeServer` currently exposes stat/list/range-read/mkdir/trash/rename, not content write/flush/commit. See the 25 December audit before treating any mount milestone as complete.
+
+- **Reusable seams for a future Windows mount adapter (`MountService` / `FilesystemProvider`):`
   1. `MediaSourceFactory.sourceFor(file): MediaByteSource?` — already provides random-access decrypted range reads across single/multipart/encrypted objects.
   2. `FileDao`, `FolderDao`, `FilePartDao`, `FileRepository`, `FolderRepository`, `ChannelRepository`, `SyncRepository` (`followRemoteChanges()`).
   3. `FileImporter` + `TransferRepository` / `TransferScheduler` — reuse existing durable upload pipeline.

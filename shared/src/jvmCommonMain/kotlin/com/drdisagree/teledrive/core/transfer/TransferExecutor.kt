@@ -272,7 +272,19 @@ class TransferExecutor(
                         val check = if (encrypt) {
                             verifySealed(document, sourceFile, uploadSize, stagingFile)
                         } else {
-                            UploadCheck.VERIFIED
+                            uploadVerifier.verify(
+                                sourceFile,
+                                listOf(
+                                    UploadedPiece(
+                                        chatId = document.chatId,
+                                        messageId = document.messageId,
+                                        plainOffset = 0,
+                                        plainSize = uploadSize,
+                                        storedSize = uploadSize
+                                    )
+                                ),
+                                encrypted = false
+                            )
                         }
                         if (check == UploadCheck.DAMAGED) {
                             runCatching {

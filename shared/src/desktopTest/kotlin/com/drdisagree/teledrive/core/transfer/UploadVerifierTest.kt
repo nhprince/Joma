@@ -38,8 +38,15 @@ class UploadVerifierTest {
     }
 
     @Test
-    fun `an encrypted part that decrypts to the local bytes is verified`() = runBlocking {
+    fun `a large encrypted part with a matching prefix is only sample verified`() = runBlocking {
         val piece = store(offset = 1024 * 1024, size = 2L * 1024 * 1024, encrypt = true)
+
+        assertEquals(UploadCheck.SAMPLED, verifier().verify(source, listOf(piece), true))
+    }
+
+    @Test
+    fun `an encrypted part no larger than one frame is fully verified`() = runBlocking {
+        val piece = store(offset = 0, size = 1024 * 1024, encrypt = true)
 
         assertEquals(UploadCheck.VERIFIED, verifier().verify(source, listOf(piece), true))
     }
@@ -72,10 +79,25 @@ class UploadVerifierTest {
     }
 
     @Test
-    fun `a plain part matching the local bytes is verified`() = runBlocking {
+    fun `a large plain part matching the local prefix is only sample verified`() = runBlocking {
         val piece = store(offset = 2L * 1024 * 1024, size = 1024 * 1024 + 99, encrypt = false)
 
+        assertEquals(UploadCheck.SAMPLED, verifier().verify(source, listOf(piece), false))
+    }
+
+    @Test
+    fun `a small plain part is fully verified`() = runBlocking {
+        val piece = store(offset = 0, size = 1024 * 1024, encrypt = false)
+
         assertEquals(UploadCheck.VERIFIED, verifier().verify(source, listOf(piece), false))
+    }
+
+    @Test
+    fun `corruption after the sampled prefix cannot be called fully verified`() = runBlocking {
+        val piece = store(offset = 0, size = 2L * 1024 * 1024, encrypt = false)
+        stored[stored.lastIndex] = (stored[stored.lastIndex].toInt() xor 0x01).toByte()
+
+        assertEquals(UploadCheck.SAMPLED, verifier().verify(source, listOf(piece), false))
     }
 
     @Test

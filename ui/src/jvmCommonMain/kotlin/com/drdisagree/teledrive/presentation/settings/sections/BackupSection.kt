@@ -42,7 +42,6 @@ import com.drdisagree.teledrive.presentation.settings.SettingsSectionTitle
 import com.drdisagree.teledrive.presentation.settings.SettingsSwitchRow
 import com.drdisagree.teledrive.presentation.settings.SettingsUiState
 import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
-import com.drdisagree.teledrive.presentation.settings.components.BackupProfilesCard
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.backup_folder_keep_versions
 import com.drdisagree.teledrive.resources.backup_folder_remove_message
@@ -391,7 +390,6 @@ internal fun BackupSection(
             )
         }
     }
-    BackupProfilesCard()
 }
 
 @Composable
