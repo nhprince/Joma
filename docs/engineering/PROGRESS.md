@@ -1,8 +1,8 @@
 # Joma Engineering Progress Tracker
 
-> **Last updated:** 2026-12-23  
-> **Branch:** `master` (`origin/master` on `https://github.com/nhprince/Joma.git`)  
-> **Workflow policy:** CI-first via GitHub Actions (`gh workflow run build.yml` — note that `push` does not auto-trigger CI on this fork, so dispatch manually and verify all 4 jobs green).
+> **Last updated:** 2026-12-25  
+> **Default branch:** `master`; this progress tracker and the current audit commit are on `audit-fixes`.  
+> **Workflow policy:** CI-first via GitHub Actions. `push` is configured for `master` only; feature branches are validated through pull requests to `master` or manual `workflow_dispatch`. The latest manual run on `audit-fixes` (run `51724020032`) passed all 4 jobs.
 
 This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG.md`](./AGENT_BACKLOG.md) so any AI agent or chat session can resume accurately without repeating work.
 
@@ -34,7 +34,7 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 | `12430286` | [`51285556537`](https://github.com/nhprince/Joma/actions/runs/51285556537) | **Windows Mount Service, Staged Writes & Tray Policy (`FS-04..06`):** `WinFspDetector`, `DriveLetterPicker`, `DesktopMountService`, `LocalStagedWriteRepository`, `DesktopBackgroundPolicy` mount flow, `THIRD_PARTY_NOTICES.md` & tests (`1f2b0474`, `74535a56`, `12430286`) | Done (4/4 green) |
 | `ea88b7f9` | [`51287147441`](https://github.com/nhprince/Joma/actions/runs/51287147441) | **Upstream Rebrand Cleanup:** Removed upstream TeleDrive/DrDisagree links, `FUNDING.yml`, Buy Me a Coffee badges, rebranded `AppLinks`, `UpdateChecker`, `AboutSection`, `.github/ISSUE_TEMPLATE/`, `README.md`, 17 `docs/README.*.md`, `website/`, and GitHub repo description/homepage | Done (4/4 green) |
 | `1acc70eb` | [`51292360333`](https://github.com/nhprince/Joma/actions/runs/51292360333) | **Future Platform Expansion (`FUT-01..05`):** `ShareProvider`, `TelegramChatBrowser` / `SelectiveImportPlanner`, `AccountProfile` / `AccountStorageLayout`, `LinuxFuseDetector` / `LinuxFuseMountService`, tests & `ADR-008..011` | Done (4/4 green) |
-| `54802dc4` | [`51295575457`](https://github.com/nhprince/Joma/actions/runs/51295575457) | **UI Wiring, Koin DI & ADRs (`REL-10`, `CORE-04`, `CORE-05`):** Wired `StorageHealthRepository`, `BackupProfileRepository`, `MetadataRepository` in `RepositoryModule`; added `StorageHealthCard`, `BackupProfilesCard`, `TagsAndMetadataCard` in Settings; completed `ADR-012` & `ADR-013` | Done (4/4 green) |
+| `54802dc4` | [`51295575457`](https://github.com/nhprince/Joma/actions/runs/51295575457) | **UI scaffolding & ADRs:** wired repositories and added settings cards. Storage Health remains available; Backup Profiles and Tags/Metadata cards are now intentionally hidden because their end-to-end user workflows are not complete. `ADR-012` & `ADR-013` added. | CI passed; feature work remains open |
 
 ---
 
