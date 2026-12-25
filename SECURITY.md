@@ -15,7 +15,7 @@ Instead, report it privately via GitHub Security Advisories on the repository:
 - **Encrypted drives:** When encryption is enabled, file contents, captions/manifests, folder state (`TDFS`), and index snapshots (`TDI1`) are encrypted client-side before upload to Telegram. Plaintext folder states or index snapshots are rejected on encrypted drives.
 - **Key storage:**
   - Android uses the Android Keystore and `BiometricGate` (fail-closed when enabled and no host activity is available).
-  - Desktop currently relies on local key wrapping; OS keyring integration (macOS Keychain / Linux Secret Service) is tracked as `SEC-01` in [`docs/engineering/PROGRESS.md`](docs/engineering/PROGRESS.md).
+  - Desktop (macOS/Linux) wraps keys through the OS keyring (Keychain / Secret Service) and falls back, with a log entry, to a local key file when none is available.
 - **Local streaming:** `LocalStreamServer` binds to loopback and uses constant-time token comparison.
 - **Storage chat verification:** `TdLibTelegramClient.isStorageChat()` checks `isOwnPrivateChannel` before trusting `STORAGE_CHAT_MARKER`.
 - **Logout / Wipe:** Logging out wipes local `logs/` (`joma-log.txt`), clears and `VACUUM`s the local database, and zeroes in-memory wrapped keys.

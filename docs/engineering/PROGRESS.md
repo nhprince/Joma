@@ -71,9 +71,9 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **CORE-01** — Rebrand identity to Joma, isolate data dirs/`joma.db`/installer settings, warm yellow notebook theme (`ac858e5b`)
 - [x] **CORE-02** — Add Bangla (`bn`) localization resources (`android`, `desktop`, `ui`), `AppLanguage.BANGLA`, & align `language_labels` across all 20 UI locales (`b7ceb226`)
 - [x] **CORE-03** — Redacted diagnostic-bundle export via `DiagnosticRedactor` under `cacheDir/exports/joma-log.txt` (`931e6ada`)
-- [x] **CORE-04** — Named backup profiles (Room migration v30→v31, DAO, repository & migration tests) (`49cc3132`)
-- [x] **CORE-05** — Tags, folder colors, smart collections, folder sizes/counts (Room v31→v32, DAOs, repository & migration tests; UI wiring next) (`228be000`)
-- [x] **CORE-06** — Gallery/media polish: `AudioQueueController` (shuffle/repeat/remove) & `HeicValidator` (ISO BMFF `ftyp` check) + tests (`7cca5f0a`)
+- [ ] **CORE-04** (code exists, not usable in the app) — Named backup profiles (Room migration v30→v31, DAO, repository & migration tests) (`49cc3132`)
+- [ ] **CORE-05** (code exists, not usable in the app) — Tags, folder colors, smart collections, folder sizes/counts (Room v31→v32, DAOs, repository & migration tests; UI wiring next) (`228be000`)
+- [ ] **CORE-06** (code exists, not usable in the app) — Gallery/media polish: `AudioQueueController` (shuffle/repeat/remove) & `HeicValidator` (ISO BMFF `ftyp` check) + tests (`7cca5f0a`)
 - [x] **CORE-07** — Add `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md` (`a4415178`), and `docs/adr/ADR-001..007` (`15f4c9cd`, `38d92465`)
 
 ### 5. Security & Privacy Hardening
@@ -83,24 +83,24 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 - [x] **SEC-04** — Remove silent plaintext fallbacks in `FolderStateSynchronizer.unseal()` (reject unsealed on encrypted drives) & `ProxyRepositoryImpl.unseal()` (reject unsealed pending migration)
 - [x] **SEC-05** — Complete logout/wipe: wipe `logs/` & `joma-log.txt`, `VACUUM` after desktop table clear, zero evicted/cleared keys in `FileWrappedKeyRepository`
 - [x] **SEC-06** — Fail-closed `BiometricGate` when activity is null, constant-time token lookup in `LocalStreamServer`, verify `isOwnPrivateChannel` before `STORAGE_CHAT_MARKER` in `TdLibTelegramClient.isStorageChat()`, zero `passphrase`/`kek` buffers in `KeyBackupCodec` (`e0e38c1c`), narrow `file_paths.xml` `cache-path` to `clipboard/` & `exports/` (`931e6ada`)
-- [x] **SEC-07** — Encrypted local staging/cache (`EncryptedStagingStore` with `TDE2` per-item AAD & `SecureFileDeleter`) (`3d206d7e`)
+- [ ] **SEC-07** (code exists, not usable in the app) — Encrypted local staging/cache (`EncryptedStagingStore` with `TDE2` per-item AAD & `SecureFileDeleter`) (`3d206d7e`)
 
 ### 6. Windows Filesystem Integration
 - [x] **FS-01** — Drafted ADRs 004–007 (`docs/adr/`, pending owner sign-off) (`15f4c9cd`)
 - [x] **FS-02** — Defined pure `MountService`, `FilesystemOperations`, `StagedWriteRepository` interfaces in `:shared` (`15f4c9cd`)
 - [x] **FS-03** — Built authenticated loopback bridge (`127.0.0.1:0`, CSPRNG token, constant-time auth, non-loopback rejection, path validation) & security tests (`cbf060c3`)
-- [x] **FS-04** — Windows mount service foundation: `WinFspDetector`, `DesktopMountService` (with loopback bridge lifecycle & adapter hooks for external WinFsp driver), and unit tests (`1f2b0474`, `74535a56`)
-- [x] **FS-05** — Durable staged write repository (`LocalStagedWriteRepository` with atomic metadata sidecar, restart recovery & tests) (`1f2b0474`, `74535a56`, `12430286`)
-- [x] **FS-06** — `DriveLetterPicker`, WinFsp license attribution (`WinFspDetector.ATTRIBUTION_NOTICE`, `THIRD_PARTY_NOTICES.md`), and `DesktopBackgroundPolicy` optional `mountService` keep-running flow (`1f2b0474`)
+- [ ] **FS-04** (code exists, not usable in the app) — Windows mount service foundation: `WinFspDetector`, `DesktopMountService` (with loopback bridge lifecycle & adapter hooks for external WinFsp driver), and unit tests (`1f2b0474`, `74535a56`)
+- [ ] **FS-05** (code exists, not usable in the app) — Durable staged write repository (`LocalStagedWriteRepository` with atomic metadata sidecar, restart recovery & tests) (`1f2b0474`, `74535a56`, `12430286`)
+- [ ] **FS-06** (code exists, not usable in the app) — `DriveLetterPicker`, WinFsp license attribution (`WinFspDetector.ATTRIBUTION_NOTICE`, `THIRD_PARTY_NOTICES.md`), and `DesktopBackgroundPolicy` optional `mountService` keep-running flow (`1f2b0474`)
 
 ### 7. Future Platform Expansion
-- [x] **FUT-01** — Optional self-hosted share-link relay contract (`ShareProvider`, `#fragment` key builder, expiry/revocation & tests) (`1acc70eb`)
-- [x] **FUT-02** — Read-only Telegram chat/channel browser contract & `SelectiveImportPlanner` (zero-bandwidth server-side forward + tests) (`1acc70eb`)
-- [x] **FUT-03** — Multi-account profile isolation model (`AccountProfile`, `AccountStorageLayout`, traversal validation & tests) (`1acc70eb`)
-- [x] **FUT-04** — Linux FUSE mount adapter (`LinuxFuseDetector`, `LinuxFuseMountService` reusing `MountBridgeServer` & tests) (`1acc70eb`)
+- [ ] **FUT-01** (code exists, not usable in the app) — Optional self-hosted share-link relay contract (`ShareProvider`, `#fragment` key builder, expiry/revocation & tests) (`1acc70eb`)
+- [ ] **FUT-02** (code exists, not usable in the app) — Read-only Telegram chat/channel browser contract & `SelectiveImportPlanner` (zero-bandwidth server-side forward + tests) (`1acc70eb`)
+- [ ] **FUT-03** (code exists, not usable in the app) — Multi-account profile isolation model (`AccountProfile`, `AccountStorageLayout`, traversal validation & tests) (`1acc70eb`)
+- [ ] **FUT-04** (code exists, not usable in the app) — Linux FUSE mount adapter (`LinuxFuseDetector`, `LinuxFuseMountService` reusing `MountBridgeServer` & tests) (`1acc70eb`)
 - [x] **FUT-05** — `ADR-008..011` (AAD versioning, share relay, multi-account isolation, platform capability matrix, macOS FUSE-T/signing/iOS spike & collaboration notes) (`1acc70eb`)
 
 ---
 
 ## Status Summary
-All 7 engineering backlog sections (**DX, FIX, REL, CORE, SEC, FS, and FUT**) are checked off and CI-verified (`4/4 green`) on `origin/master`. See [`docs/engineering/PROGRESS.md`](./PROGRESS.md) and [`docs/adr/`](../adr/) for full details. Ready for real-machine smoke testing and first release packaging.
+Not release ready. Unchecked items have code that users cannot use yet. See [`AUDIT-2026-12-25.md`](./AUDIT-2026-12-25.md).
