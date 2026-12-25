@@ -944,7 +944,7 @@ When Joma enters public beta/release (Phase 11), signing credentials (Android re
 
 ### 12.3 Branch strategy
 
-- `main`: always buildable and releasable.
+- `master`: current default branch; keep it buildable and releasable unless the repository default is deliberately changed.
 - `develop`: optional integration branch if the team needs it.
 - `feat/<area>-<short-name>`: feature work.
 - `fix/<area>-<short-name>`: bug fixes.
@@ -968,11 +968,9 @@ Every feature PR should include tests, migration notes where applicable, UI scre
 
 ---
 
-## 13. First AI-agent kickoff task
+## 13. Historical first AI-agent kickoff task (completed)
 
-The first agent task should be an **audit and baseline report**, not implementation of all features at once.
-
-Copy this prompt into the coding agent after creating the fork and opening the repository:
+This was the original onboarding task. Its baseline audit, architecture map, filesystem proposal, risk register and agent backlog were created on 22 December 2026. Do not rerun it unchanged. The current source review and prioritized remediation list are in [`docs/engineering/AUDIT-2026-12-25.md`](./engineering/AUDIT-2026-12-25.md). The original prompt is retained below as historical context:
 
 ```text
 You are the lead engineer onboarding to a new project called Joma.
@@ -1116,17 +1114,16 @@ Measure quality rather than raw feature count.
 
 ## 17. Final execution order
 
-The recommended order is:
+The repository fork, branding baseline and CI-first workflow are already in place. Continue in small, test-backed increments using this order:
 
-1. Fork TeleDrive, establish GitHub Actions as the CI-first build/test environment, and complete the repository audit.
-2. Verify baseline builds and tests in GitHub Actions (shared, UI, Android, Windows desktop, and Linux desktop).
-3. Harden transfer, encryption-cache, index-repair and recovery paths.
-4. Establish the independent brand and polished core UI.
-5. Implement the Windows virtual-drive adapter with safe staged writes.
-6. Complete backup profiles, gallery and storage-health UX.
-7. Deliver the first trustworthy branded beta.
-8. Add advanced vault controls, self-hosted sharing and linked-chat imports.
-9. Add multi-account and collaborative-drive capabilities.
-10. Expand mount and client support across Linux, macOS and (if feasible) iOS.
+1. Export and commit the missing Room schema snapshots `31.json` and `32.json` using GitHub Actions.
+2. Review upstream drift and selectively port data-integrity and backup fixes; begin with deleted-folder reconciliation and backup cancellation/notification behavior. Do not merge upstream wholesale.
+3. Strengthen upload verification so destructive source cleanup requires a clearly defined full-remote verification result, not a sample check or local-only hash.
+4. Resolve the `vlcj`/GPL distribution decision and correct installer/package license metadata before publishing desktop binaries.
+5. Build a genuinely read-only Windows WinFsp vertical slice with a real adapter, Koin binding, user-visible mount state and physical Explorer testing.
+6. Add encrypted durable staged writes and remote commit semantics only after read-only mounting is proven.
+7. Implement backup-profile scheduling/rules and file/folder metadata workflows end to end before restoring their hidden settings cards.
+8. Complete real-device, live Telegram opt-in, Windows mount and Linux FUSE smoke testing; keep CI green after each batch.
+9. Choose a Joma-owned version/tag scheme and complete notices, signing and release checks before beta distribution.
 
-**The first coding-agent session must produce the audit documents and a proposed first PR. It must not attempt to build the entire product in one pass.** This gives us a verified map of the real source before we start changing the code and protects the existing storage engine from an unnecessary rewrite.
+See [`docs/engineering/PROGRESS.md`](./engineering/PROGRESS.md) for implementation status and [`docs/engineering/AUDIT-2026-12-25.md`](./engineering/AUDIT-2026-12-25.md) for confirmed findings. The original kickoff prompt above is historical; future agents should start from the current audit and backlog rather than repeating Task 0.
