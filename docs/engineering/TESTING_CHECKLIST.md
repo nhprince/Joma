@@ -35,10 +35,10 @@ Use this checklist to validate Joma builds downloaded from GitHub Actions (`joma
 - [ ] Start a larger upload, cancel it mid-way (`REL-04`), and verify it leaves no stuck/broken entry.
 - [ ] Move a file to Trash, restore it, then delete a test file permanently.
 
-## 4. New Settings UI Cards (`REL-10`, `CORE-04`, `CORE-05`)
-- [ ] **Settings → Storage → Storage Health:** click **Run Audit**; confirm healthy/issue summary displays without modifying any files.
-- [ ] **Settings → Storage → Tags:** create a tag, verify it appears as a chip, and delete it.
-- [ ] **Settings → Backup → Backup Profiles:** create a named profile (name + folder + Wi-Fi/charging checkboxes), toggle it off/on, and delete it.
+## 4. Available Settings UI (`REL-10`)
+- [ ] **Settings → Storage → Storage Health:** click **Run Audit**; confirm the healthy/issue summary displays without modifying any files.
+
+**Not currently testable:** Backup Profiles and Tags/Metadata settings cards are intentionally hidden on `audit-fixes`. Their data-layer scaffolding exists, but profiles are not yet consumed by the backup engine and tags/styles are not yet wired into file/folder workflows. Do not treat these as beta features until the cards are restored after end-to-end implementation.
 
 ## 5. Diagnostics & Wipe (`CORE-03`, `SEC-05`)
 - [ ] Enable Debug logging in **Settings → Advanced**, trigger a couple of actions, export the diagnostic log (`cacheDir/exports/joma-log.txt`), and inspect it to confirm tokens/API hash/secrets are redacted.
