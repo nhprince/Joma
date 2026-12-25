@@ -104,3 +104,12 @@ This file tracks completed, in-progress, and remaining work from [`AGENT_BACKLOG
 
 ## Status Summary
 Not release ready. Unchecked items have code that users cannot use yet. See [`AUDIT-2026-12-25.md`](./AUDIT-2026-12-25.md).
+
+
+## Latest follow-up — 25 December 2026
+
+- **Upload-integrity guard implemented:** commit [c898eea](https://github.com/nhprince/Joma/commit/c898eea19c55efaf035bba6161ba7781ee057fc9) routes plain single-file uploads through UploadVerifier and adds SAMPLED so prefix-only checks cannot authorize automatic source deletion.
+- **Safety behavior:** all bytes in a piece must be read back and compared before it is classified VERIFIED. Large pieces that only have their first 1 MiB checked remain SAMPLED; uploads still complete, but the original local copy is retained.
+- **Tests added:** full verification of small plain/encrypted pieces, sample-only classification of larger pieces, and a regression case where corruption occurs after the sampled prefix.
+- **CI status:** the existing green run predates this source commit. The PR has queued third-party GitHub-app checks, but no Joma Actions workflow run is visible for this commit yet. Do not mark the source patch CI-verified.
+- **Next:** implement bounded-memory, chunked full remote read-back verification and its cancellation/cache-cleanup tests. Only then can large-file deleteAfterUpload safely be re-enabled. After that, export Room schema snapshots 31/32 through CI.
